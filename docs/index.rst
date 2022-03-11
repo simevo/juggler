@@ -12,7 +12,7 @@ Welcome to Juggler's documentation!
 
    howto
    users
-   README-cc.md
+   development.md
 
 
 

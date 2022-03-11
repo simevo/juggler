@@ -5,21 +5,37 @@ Manages multi-instance apps hosted on a Kubernetes cluster
 [![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)
 [![Black code style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/ambv/black)
 
-License: MIT
+License: GNU AGPLv3
 
 ## Settings
 
-Moved to [settings](http://cookiecutter-django.readthedocs.io/en/latest/settings.html).
+See the [Cookiecutter Django settings reference](http://cookiecutter-django.readthedocs.io/en/latest/settings.html)
 
 ## Basic Commands
+
+### Starting the web-app
+
+To start the web-app in development mode, run:
+
+    docker-compose -f local.yml up
+
+Now you can:
+
+- Open the web-app: [http://localhost:8000](http://localhost:8000)
+
+- Open the Django REST framework API Root: [http://localhost:8000/api/](http://localhost:8000/api/)
+
+- Open the Django administration Site (use superuser account credentials, see below): [http://localhost:8000/admin/](http://localhost:8000/admin/)
+
+- Open the project documentation: [http://localhost:9000/](http://localhost:9000/)
 
 ### Setting Up Your Users
 
 -   To create a **normal user account**, just go to Sign Up and fill out the form. Once you submit it, you'll see a "Verify Your E-mail Address" page. Go to your console to see a simulated email verification message. Copy the link into your browser. Now the user's email should be verified and ready to go.
 
--   To create a **superuser account**, use this command:
+-   To create a **superuser account**, use this command [inside the django service](https://docs.docker.com/compose/reference/exec/):
 
-        $ python manage.py createsuperuser
+        docker-compose -f local.yml run --rm django python manage.py createsuperuser --email root@example.com --username root
 
 For convenience, you can keep your normal user logged in on Chrome and your superuser logged in on Firefox (or similar), so that you can see how the site behaves for both kinds of users.
 
@@ -27,23 +43,23 @@ For convenience, you can keep your normal user logged in on Chrome and your supe
 
 Running type checks with mypy:
 
-    $ mypy juggler
+    docker-compose -f local.yml run --rm django mypy juggler
 
 ### Test coverage
 
 To run the tests, check your test coverage, and generate an HTML coverage report:
 
-    $ coverage run -m pytest
-    $ coverage html
-    $ open htmlcov/index.html
+    docker-compose -f local.yml run --rm django coverage run -m pytest
+    docker-compose -f local.yml run --rm django coverage html
+    open htmlcov/index.html
 
 #### Running tests with pytest
 
-    $ pytest
+    docker-compose -f local.yml run --rm django pytest
 
 ### Live reloading and Sass CSS compilation
 
-Moved to [Live reloading and SASS compilation](http://cookiecutter-django.readthedocs.io/en/latest/live-reloading-and-sass-compilation.html).
+See [Live reloading and SASS compilation](http://cookiecutter-django.readthedocs.io/en/latest/live-reloading-and-sass-compilation.html).
 
 ## Deployment
 
