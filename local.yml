@@ -49,3 +49,12 @@ services:
     ports:
       - "9000:9000"
     command: /start-docs
+
+  adminer:
+    image: adminer
+    ports:
+      - 8090:8080
+    links:
+      - postgres
+    depends_on:
+      - postgres
