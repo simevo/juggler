@@ -54,11 +54,10 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 COPY --from=python-build-stage /usr/src/app/wheels /wheels
 
 # use wheels to install python dependencies
-RUN pip install --no-cache /wheels/* \
+RUN pip install --no-cache-dir /wheels/* \
   && rm -rf /wheels
 
 COPY ./compose/local/docs/start /start-docs
-RUN sed -i 's/\r$//g' /start-docs
-RUN chmod +x /start-docs
+RUN sed -i 's/\r$//g' /start-docs && chmod +x /start-docs
 
 WORKDIR /docs

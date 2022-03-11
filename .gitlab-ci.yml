@@ -8,6 +8,16 @@ variables:
   POSTGRES_DB: 'test_juggler'
   POSTGRES_HOST_AUTH_METHOD: trust
 
+lint-dockerfile:
+  stage: lint
+  image: hadolint/hadolint:latest-debian
+  script:
+    - hadolint --ignore DL3008 --ignore DL3006 compose/local/django/Dockerfile
+    # https://github.com/hadolint/hadolint/issues/389
+    # - hadolint --ignore DL3008 --ignore DL3006 compose/local/docs/Dockerfile
+    - hadolint --ignore DL3008 --ignore DL3006 compose/production/django/Dockerfile
+    - hadolint --ignore DL3008 --ignore DL3006 compose/production/postgres/Dockerfile
+    - hadolint --ignore DL3008 --ignore DL3006 compose/production/traefik/Dockerfile
 
 lint-python:
   stage: lint
