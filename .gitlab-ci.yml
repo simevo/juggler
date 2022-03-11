@@ -7,15 +7,20 @@ variables:
   POSTGRES_PASSWORD: ''
   POSTGRES_DB: 'test_juggler'
   POSTGRES_HOST_AUTH_METHOD: trust
-  
 
-flake8:
+
+lint-python:
   stage: lint
-  image: python:3.9-alpine
+  image: debian:bullseye-slim
   before_script:
-    - pip install -q flake8
+    - apt update && apt install -y --no-install-recommends
+        black
+        flake8
+        isort
   script:
-    - flake8
+    - black . --check --diff
+    - flake8 --config=setup.cfg
+    - isort . --check-only --diff --profile black
 
 pytest:
   stage: test

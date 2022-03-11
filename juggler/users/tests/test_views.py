@@ -11,11 +11,7 @@ from django.urls import reverse
 from juggler.users.forms import UserAdminChangeForm
 from juggler.users.models import User
 from juggler.users.tests.factories import UserFactory
-from juggler.users.views import (
-    UserRedirectView,
-    UserUpdateView,
-    user_detail_view,
-)
+from juggler.users.views import UserRedirectView, UserUpdateView, user_detail_view
 
 pytestmark = pytest.mark.django_db
 
