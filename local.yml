@@ -33,6 +33,8 @@ services:
       - juggler_local_postgres_data_backups:/backups:z
     env_file:
       - ./.envs/.local/.postgres
+    ports:
+      - "5433:5432"
 
   docs:
     image: juggler_local_docs
