@@ -22,4 +22,4 @@ Juggler is a server-side-rendered web-app implemented with Django 4 + ASGI that 
 
 If you want to hack on this code, read the docs:
 
-- [Developer Guide](docs/README-cc.md)
+- [Developer Guide](docs/development.md)
