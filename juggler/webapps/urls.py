@@ -1,6 +1,6 @@
 from django.urls import path
 
-from juggler.webapps.views import IndexPageView, SpinnerView
+from juggler.webapps.views import IndexPageView
 
 app_name = "webapps"
 urlpatterns = [

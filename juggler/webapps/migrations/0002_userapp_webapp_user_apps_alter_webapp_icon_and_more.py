@@ -9,49 +9,69 @@ import uuid
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0001_initial'),
+        ("users", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ('webapps', '0001_initial'),
+        ("webapps", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Userapp',
+            name="Userapp",
             fields=[
-                ('id', models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False)),
-                ('nodeport', models.IntegerField()),
-                ('appname', models.TextField(max_length=100)),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.UUIDField(
+                        default=uuid.uuid4,
+                        editable=False,
+                        primary_key=True,
+                        serialize=False,
+                    ),
+                ),
+                ("nodeport", models.IntegerField()),
+                ("appname", models.TextField(max_length=100)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
         migrations.AddField(
-            model_name='webapp',
-            name='user_apps',
-            field=models.ManyToManyField(through='webapps.Userapp', to=settings.AUTH_USER_MODEL),
+            model_name="webapp",
+            name="user_apps",
+            field=models.ManyToManyField(
+                through="webapps.Userapp", to=settings.AUTH_USER_MODEL
+            ),
         ),
         migrations.AlterField(
-            model_name='webapp',
-            name='icon',
-            field=models.FileField(upload_to='icons/'),
+            model_name="webapp",
+            name="icon",
+            field=models.FileField(upload_to="icons/"),
         ),
         migrations.AlterField(
-            model_name='webapp',
-            name='id',
-            field=models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID'),
+            model_name="webapp",
+            name="id",
+            field=models.BigAutoField(
+                auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+            ),
         ),
         migrations.AlterField(
-            model_name='webapp',
-            name='template',
-            field=models.FileField(upload_to='deployments/'),
+            model_name="webapp",
+            name="template",
+            field=models.FileField(upload_to="deployments/"),
         ),
         migrations.AlterField(
-            model_name='webapp',
-            name='url',
-            field=models.FileField(upload_to='docs/'),
+            model_name="webapp",
+            name="url",
+            field=models.FileField(upload_to="docs/"),
         ),
         migrations.AddField(
-            model_name='userapp',
-            name='webapp',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='webapps.webapp'),
+            model_name="userapp",
+            name="webapp",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to="webapps.webapp"
+            ),
         ),
     ]

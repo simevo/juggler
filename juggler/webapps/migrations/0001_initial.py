@@ -7,24 +7,28 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Webapp',
+            name="Webapp",
             fields=[
-                ('id', models.IntegerField(editable=False, primary_key=True, serialize=False)),
-                ('name', models.CharField(max_length=20)),
-                ('icon', models.CharField(max_length=100)),
-                ('url', models.CharField(max_length=100)),
-                ('duration', models.IntegerField()),
-                ('template', models.CharField(max_length=100)),
-                ('public_boolean', models.BooleanField()),
-                ('selector', models.CharField(max_length=100)),
+                (
+                    "id",
+                    models.IntegerField(
+                        editable=False, primary_key=True, serialize=False
+                    ),
+                ),
+                ("name", models.CharField(max_length=20)),
+                ("icon", models.CharField(max_length=100)),
+                ("url", models.CharField(max_length=100)),
+                ("duration", models.IntegerField()),
+                ("template", models.CharField(max_length=100)),
+                ("public_boolean", models.BooleanField()),
+                ("selector", models.CharField(max_length=100)),
             ],
             options={
-                'unique_together': {('name',)},
+                "unique_together": {("name",)},
             },
         ),
     ]
