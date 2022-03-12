@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block content %}
+    {% if request.user.is_authenticated %}
+        <meta HTTP-EQUIV="REFRESH" content="3; url={{url}}">
+        <h4>Spinner</h4>
+        <h2>Please wait.</h2>
+        <div>KJGISBABO</div>
+        
+        {{ app_id }}
+        {{ app_template }}
+    
+    {% endif %}
+
+{% endblock %}
