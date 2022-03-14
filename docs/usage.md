@@ -43,7 +43,7 @@ Connect the docker container where the juggler backend is running with the minik
     chmod u+x kubectl
     mv kubectl /usr/bin/.
     kubectl get po -A
-    
+
 ### Populate the webapp table
 
 Before you can use the webapp, you as a superuser must publish some secondary web-apps that users can play with. We have a couple you can use as playground:
@@ -57,14 +57,14 @@ Create the secondary web-app in the Django admin (log in with the superuser acco
 
 ## Usage
 
-Log in to juggler as a normal user at [https://localhost:8000](https://localhost:8000); you'll be offered a list of secondary web-apps that you can run.
+Log in to juggler as a normal user at [http://localhost:8000](http://localhost:8000); you'll be offered a list of secondary web-apps that you can run.
 
 When you selects a web-app for the first time, juggler starts showing a spinner and does some preparation in the background.
 
-After a while, the spinner disappears and your browser changes location to [https://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c](https://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c) (example address), where you can use your own reserved instance of the chosen web-app.
+After a while, the spinner disappears and your browser changes location to [http://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c](http://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c) (example address), where you can use your own reserved instance of the chosen web-app.
 
 If the secondary webapp allows it, you can also freely share links to your instance with your colleagues.
 
-If you go back to the juggler homepage at [https://localhost:8000](https://localhost:8000), you can see the list of live web-app instances you have. Upon clicking on one of them, for example the one you started before, you'll be brough to the same address and see again your reserved instance. 
+If you go back to the juggler homepage at [http://localhost:8000](http://localhost:8000), you can see the list of live web-app instances you have. Upon clicking on one of them, for example the one you started before, you'll be brough to the same address and see again your reserved instance. 
 
 Reserved instances are alive for a predefined amount of time. If you try to open a reserved instance after that, the link will return "502 Bad Gateway". Luckily you can start from scratch again and spin a new one!
