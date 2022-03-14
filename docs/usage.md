@@ -30,9 +30,10 @@ For convenience, you can keep your normal user logged in on Chrome and your supe
 
 ### Connect juggler to minikube
 
-Connect the docker container where the juggler backend is running with the minikube cluster using the command:
+Connect the docker containers where the **juggler backend** and **nginx** are running with the minikube cluster using the command:
 
     docker network connect minikube juggler_local_django
+    docker network connect minikube juggler_local_front
 
 (optional) now verify that you can connect to the k8s cluster from within the docker container where the juggler backend is running with:
 

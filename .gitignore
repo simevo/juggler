@@ -276,3 +276,4 @@ juggler/media/
 .env
 .envs/*
 !.envs/.local/
+webapps/

@@ -14,6 +14,7 @@ services:
       - django
     volumes:
       - ./compose/local/front/conf.d:/etc/nginx/conf.d
+      - ./webapps:/etc/nginx/webapps
 
   django:
     build:
@@ -27,6 +28,7 @@ services:
       - .:/app:z
       - ~/.kube:/root/.kube
       - ~/.minikube:/root/.minikube
+      - ./webapps:/webapps
     env_file:
       - ./.envs/.local/.django
       - ./.envs/.local/.postgres
