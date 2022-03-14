@@ -5,6 +5,16 @@ volumes:
   juggler_local_postgres_data_backups: {}
 
 services:
+  front:
+    image: nginx
+    container_name: juggler_local_front
+    ports:
+      - "8000:80"
+    depends_on:
+      - django
+    volumes:
+      - ./compose/local/front/conf.d:/etc/nginx/conf.d
+
   django:
     build:
       context: .
@@ -20,8 +30,6 @@ services:
     env_file:
       - ./.envs/.local/.django
       - ./.envs/.local/.postgres
-    ports:
-      - "8000:8000"
     command: /start
 
   postgres:
