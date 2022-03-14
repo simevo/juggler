@@ -1,9 +1,6 @@
-# Juggler
+# Juggler Developer Guide
 
 Manages multi-instance apps hosted on a Kubernetes cluster
-
-[![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)
-[![Black code style](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/ambv/black)
 
 License: GNU AGPLv3
 
@@ -32,16 +29,6 @@ Now you can:
 - Browse the database schema and tables with [Adminer](https://www.adminer.org/): [http://localhost:8090](http://localhost:8090/?pgsql=postgres&username=KKwSIxdDqCvoiQSrDfXGOqIBApCddGfr&db=juggler&ns=public) (use credentials from `.envs/.local/.postgres`)
 
 - Access the PostgreSQL database with `PGPASSWORD=1jhwmhpM192HgVkdcC9r4oqe1uPhc2NJOrsQdQtThxEe1byN0hFd2XGluDBk9JoO psql -p 5433 -h localhost -U KKwSIxdDqCvoiQSrDfXGOqIBApCddGfr juggler`.
-
-### Setting Up Your Users
-
--   To create a **normal user account**, just go to Sign Up and fill out the form. Once you submit it, you'll see a "Verify Your E-mail Address" page. Go to your console to see a simulated email verification message. Copy the link into your browser. Now the user's email should be verified and ready to go.
-
--   To create a **superuser account**, use this command [inside the django service](https://docs.docker.com/compose/reference/exec/):
-
-        docker-compose -f local.yml run --rm django python manage.py createsuperuser --email root@example.com --username root
-
-For convenience, you can keep your normal user logged in on Chrome and your superuser logged in on Firefox (or similar), so that you can see how the site behaves for both kinds of users.
 
 ### Type checks
 

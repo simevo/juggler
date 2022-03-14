@@ -13,6 +13,7 @@ Welcome to Juggler's documentation!
    howto
    users
    development.md
+   usage.md
 
 
 

@@ -20,6 +20,6 @@ Juggler is a server-side-rendered web-app implemented with Django 4 + ASGI that 
 
 ## Getting Started
 
-If you want to hack on this code, read the docs:
+To run juggler locally, read the [User Guide](docs/usage.md).
 
-- [Developer Guide](docs/development.md)
+If you want to hack on this code, read the [Developer Guide](docs/development.md).
