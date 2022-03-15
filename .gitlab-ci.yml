@@ -3,6 +3,7 @@ stages:
   - build deps images
   - build final images
   - test
+  - tag
 
 variables:
   POSTGRES_USER: 'juggler'
@@ -55,12 +56,7 @@ lint-dockerfile:
 
 lint-python:
   stage: prepare and lint
-  image: debian:bullseye-slim
-  before_script:
-    - apt update && apt install -y --no-install-recommends
-        black
-        flake8
-        isort
+  image: registry.gitlab.com/simevo/juggler/lint-python
   script:
     - black . --check --diff
     - flake8 --config=setup.cfg
@@ -136,3 +132,25 @@ pytest:
   script:
     - docker ps
     - docker-compose -f test.yml run django pytest
+
+tag-latest-docker-image:
+  stage: tag
+  image: registry.gitlab.com/simevo/juggler/skopeo
+  variables:
+    AUTH: $CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD
+    TAG_NEW: latest
+  script:
+    - |
+      for I in frontend backend tester
+      do
+        IMAGE="${CI_REGISTRY_IMAGE}/${I}"
+        echo Tagging "${IMAGE}:${TAG}"
+        skopeo copy --src-creds "$AUTH" --dest-creds "$AUTH" docker://"${IMAGE}:${TAG}" docker://"${IMAGE}:${TAG_NEW}"
+        echo 🏷️ Tagged "${IMAGE}:${TAG_NEW}"
+      done
+  rules:
+    - if: '$CI_MERGE_REQUEST_ID'
+      when: never
+    - if: '$CI_DEFAULT_BRANCH == $CI_COMMIT_BRANCH'
+      when: on_success
+    - when: never
