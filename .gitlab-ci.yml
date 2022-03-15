@@ -135,11 +135,7 @@ pytest:
 
 tag-latest-docker-image:
   stage: tag
-  image: debian:bullseye-slim
-  before_script:
-    - apt update && apt install -y --no-install-recommends
-        skopeo
-        openssh-client
+  image: registry.gitlab.com/simevo/juggler/skopeo
   variables:
     AUTH: $CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD
     TAG_NEW: latest
