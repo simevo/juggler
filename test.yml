@@ -1,0 +1,28 @@
+version: '3'
+
+volumes:
+  juggler_local_postgres_data: {}
+  juggler_local_postgres_data_backups: {}
+
+services:
+  django:
+    image: registry.gitlab.com/simevo/juggler/backend:${TAG:-latest}
+    depends_on:
+      - postgres
+    volumes:
+      - ~/.kube:/root/.kube
+      - ~/.minikube:/root/.minikube
+      - ./webapps:/webapps
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    command: /start
+
+  postgres:
+    image: postgres:13.6
+    restart: unless-stopped
+    volumes:
+      - juggler_local_postgres_data:/var/lib/postgresql/data:Z
+      - juggler_local_postgres_data_backups:/backups:z
+    env_file:
+      - ./.envs/.local/.postgres

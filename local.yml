@@ -35,10 +35,7 @@ services:
     command: /start
 
   postgres:
-    build:
-      context: .
-      dockerfile: ./compose/production/postgres/Dockerfile
-    image: juggler_production_postgres
+    image: postgres:13.6
     container_name: juggler_local_postgres
     volumes:
       - juggler_local_postgres_data:/var/lib/postgresql/data:Z

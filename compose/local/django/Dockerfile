@@ -1,3 +1,4 @@
+ARG BASE_IMAGE=python-run-stage
 ARG PYTHON_VERSION=3.9-slim-bullseye
 
 # define an alias for the specfic python version used in this file.
@@ -59,7 +60,7 @@ RUN sed -i 's/\r$//g' /entrypoint && chmod +x /entrypoint
 COPY ./compose/local/django/start /start
 RUN sed -i 's/\r$//g' /start && chmod +x /start
 
-
+FROM ${BASE_IMAGE} AS backend
 
 # copy application code to WORKDIR
 COPY . ${APP_HOME}

@@ -1,5 +1,7 @@
 stages:
-  - lint
+  - prepare and lint
+  - build deps images
+  - build final images
   - test
 
 variables:
@@ -7,9 +9,41 @@ variables:
   POSTGRES_PASSWORD: ''
   POSTGRES_DB: 'test_juggler'
   POSTGRES_HOST_AUTH_METHOD: trust
+  # bump this if you want to force rebuilding the deps images;
+  # they get rebuilt automatically when touching files under `compose/` or `requirements/`
+  # or `package.json` or `yarn.lock`
+  DEPS_STAMP: '20220314-0'
+
+prepare:
+  stage: prepare and lint
+  image:
+    name: alpine/git
+    entrypoint: [""]
+  variables:
+    # disable shallow cloning or `git rev-list --count` used below won't work
+    GIT_DEPTH: 0
+  script:
+    - GIT_VERSION=$(git log -n1 --pretty='%h')
+    - TAG=${GIT_VERSION}-${CI_PIPELINE_ID}
+    - DEPS_COMMIT_HASH=$(git rev-list -1 HEAD -- compose requirements )
+    - DEPS_COMMIT_COUNT=$(git rev-list --count "$DEPS_COMMIT_HASH")
+    # yields tags like `deps-20201129-0-89-56fcfcc403a7-main` which ensure that
+    # deps images are rebuilt when:
+    #
+    # 1. the DEPS_STAMP variable is bumped
+    # 2. a new commit touches files under `compose/` or `requirements/`
+    #
+    # otherwise existing images are re-used on a per-branch basis, skipping the
+    # most time-consuming steps in the pipeline
+    - DEPS_TAG="deps-${DEPS_STAMP}-${DEPS_COMMIT_COUNT}-${DEPS_COMMIT_HASH}-${CI_COMMIT_REF_SLUG}"
+    - echo "TAG=$TAG" | tee -a build-env.txt
+    - echo "DEPS_TAG=$DEPS_TAG" | tee -a build-env.txt
+  artifacts:
+    reports:
+      dotenv: build-env.txt
 
 lint-dockerfile:
-  stage: lint
+  stage: prepare and lint
   image: hadolint/hadolint:latest-debian
   script:
     - hadolint --ignore DL3008 --ignore DL3006 compose/local/django/Dockerfile
@@ -20,7 +54,7 @@ lint-dockerfile:
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/traefik/Dockerfile
 
 lint-python:
-  stage: lint
+  stage: prepare and lint
   image: debian:bullseye-slim
   before_script:
     - apt update && apt install -y --no-install-recommends
@@ -32,6 +66,62 @@ lint-python:
     - flake8 --config=setup.cfg
     - isort . --check-only --diff --profile black
 
+.build-docker-image:
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  variables:
+    CONTEXT: .
+    ARGS: ''
+  script:
+    - TAG="${JOB_TAG:-${TAG}}"
+    - mkdir -p /kaniko/.docker/
+    # makes use of Gitlab's Predefined environment variables, see:
+    # https://docs.gitlab.com/ee/ci/variables/predefined_variables.html
+    - echo "CI_REGISTRY = $CI_REGISTRY"
+    - echo "CI_REGISTRY_USER = $CI_REGISTRY_USER"
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
+    - mkdir /kaniko/tmp/
+    - echo "FROM $REPO:$TAG" > /kaniko/tmp/Dockerfile
+    - |
+      if /kaniko/executor --force --context=/kaniko/tmp --verbosity=panic --no-push
+      then
+        echo "⏩ Image $REPO:$TAG already exists, skip rebuilding it"
+        exit 0
+      else
+        echo "👷 Image $REPO:$TAG not found, build it"
+      fi
+    - set -x;
+      /kaniko/executor
+        --force
+        --context "$CONTEXT"
+        --dockerfile "$DOCKERFILE"
+        --destination "$REPO:$TAG"
+        $ARGS
+        --skip-unused-stages;
+      set +x
+    - echo "✅ Pushed $REPO:$TAG"
+
+build-docker-image-deps:
+  extends: .build-docker-image
+  stage: build deps images
+  variables:
+    DOCKERFILE: ./compose/local/django/Dockerfile
+    REPO: $CI_REGISTRY_IMAGE/deps
+    JOB_TAG: $DEPS_TAG
+    ARGS:
+      --target python-run-stage
+
+build-docker-image-backend:
+  extends: .build-docker-image
+  stage: build final images
+  variables:
+    DOCKERFILE: ./compose/local/django/Dockerfile
+    REPO: $CI_REGISTRY_IMAGE/backend
+    ARGS:
+      --target backend
+      --build-arg BASE_IMAGE=$CI_REGISTRY_IMAGE/deps:$DEPS_TAG
+
 pytest:
   stage: test
   image: docker/compose:1.29.2
@@ -40,10 +130,9 @@ pytest:
   services:
     - docker:dind
   before_script:
-    - docker-compose -f local.yml build
-    # Ensure celerybeat does not crash due to non-existent tables
-    - docker-compose -f local.yml run --rm django python manage.py migrate
-    - docker-compose -f local.yml up -d
+    - docker info
+    - docker-compose -v
+    - docker-compose -f test.yml up -d
   script:
-    - docker-compose -f local.yml run django pytest
-
+    - docker ps
+    - docker-compose -f test.yml run django pytest
