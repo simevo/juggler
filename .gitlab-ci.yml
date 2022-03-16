@@ -141,7 +141,7 @@ tag-latest-docker-image:
     TAG_NEW: latest
   script:
     - |
-      for I in frontend backend tester
+      for I in backend
       do
         IMAGE="${CI_REGISTRY_IMAGE}/${I}"
         echo Tagging "${IMAGE}:${TAG}"
