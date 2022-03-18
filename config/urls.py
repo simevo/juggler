@@ -5,14 +5,35 @@ from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 from django.urls import include, path
 from django.views import defaults as default_views
 
-from juggler.webapps.views import IndexPageView, SpinnerView
+from juggler.webapps.views import (
+    CompletelyDeleteView,
+    DeleteView,
+    IndexPageView,
+    RestoreView,
+    SpinnerView,
+)
 
 urlpatterns = [
     path("", IndexPageView.as_view(template_name="pages/home.html"), name="home"),
     path(
-        "spinner/",
+        "spinner/<str:pk>",
         SpinnerView.as_view(template_name="pages/spinner.html"),
         name="spinner",
+    ),
+    path(
+        "delete/<str:pk>",
+        DeleteView.as_view(template_name="pages/delete_view.html"),
+        name="delete_view",
+    ),
+    path(
+        "completely_delete/<str:pk>",
+        CompletelyDeleteView.as_view(template_name="pages/completely_delete_view.html"),
+        name="completely_delete_view",
+    ),
+    path(
+        "restore/<str:pk>",
+        RestoreView.as_view(template_name="pages/restore.html"),
+        name="restore",
     ),
     path(
         "about/", IndexPageView.as_view(template_name="pages/about.html"), name="about"

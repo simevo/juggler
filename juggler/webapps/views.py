@@ -1,14 +1,38 @@
 import os
-import subprocess
+import uuid
+from datetime import datetime, timedelta
 
 import yaml
 from django.shortcuts import render
 from django.views.generic import TemplateView
 from kubernetes import client, config, utils
 
+from config.settings.base import env
 from juggler.users.models import User
 
-from .models import Userapp, Webapp
+from .models import Instance, Status, Userapp, Webapp
+
+config.load_kube_config()
+k8s_client = client.ApiClient()
+core_v1_api = client.CoreV1Api()
+apps_v1_api = client.AppsV1Api()
+delete_apps_v1_api = client.V1DeleteOptions()
+
+
+def create_deployment(api, deployment):
+    # Create deployement
+    api.create_namespaced_deployment(body=deployment, namespace="default")
+
+
+def delete_deployment(api, DEPLOYMENT_NAME):
+    # Delete deployment
+    api.delete_namespaced_deployment(
+        name=DEPLOYMENT_NAME,
+        namespace="default",
+        body=client.V1DeleteOptions(
+            propagation_policy="Foreground", grace_period_seconds=5
+        ),
+    )
 
 
 class IndexPageView(TemplateView):
@@ -16,68 +40,151 @@ class IndexPageView(TemplateView):
     template_name = "pages/home.html"
 
     def get(self, request):
-        app_list = Webapp.objects.all()
-        data = {"app_list": app_list}
+        public_app_list = Webapp.objects.filter(public_boolean=True)
+        reserved_userapps = Userapp.objects.filter(user_id=request.user.id)
+        reserved_app_list = []
+        for reserved_userapp in reserved_userapps:
+            reserved_app_list.append(Webapp.objects.get(id=reserved_userapp.webapp_id))
+
+        instance_list = Instance.objects.filter(
+            user_id=request.user.id, status_id="ALIVE"
+        )
+        undo_list = Instance.objects.filter(user_id=request.user.id, status_id="DEAD")
+        data = {
+            "public_app_list": public_app_list,
+            "reserved_app_list": reserved_app_list,
+            "instance_list": instance_list,
+            "undo_list": undo_list,
+        }
         return render(request, "pages/home.html", data)
 
 
 class SpinnerView(TemplateView):
-    def post(self, request):
-        app_id = request.POST.get("mytextbox1")
-        app_template = "juggler" + request.POST.get("mytextbox2")
+
+    template_name = "pages/spinner.html"
+
+    def get(self, request, pk):
+        app_id = pk
+        requested_app = Webapp.objects.all().get(id=app_id)
+        app_template = requested_app.template
         user_id = request.user.id
 
         # Configs can be set in Configuration class directly or using helper utility
         config.load_kube_config()
         k8s_client = client.ApiClient()
         arr = []
-        with open(app_template, "r") as fin:
-            content = yaml.load_all(fin, Loader=yaml.FullLoader)
-            for doc in content:
-                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + str(user_id)
-                user_webapp_name = doc["metadata"]["name"]
-                arr.append(doc)
-        yaml_file = app_template + str(user_id)
+
+        content = yaml.load_all(app_template, Loader=yaml.FullLoader)
+        random_app_id = str(uuid.uuid4())
+        for doc in content:
+            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
+            doc["metadata"]["labels"]["app"] = (
+                doc["metadata"]["labels"]["app"] + "-" + random_app_id
+            )
+            user_webapp_name = doc["metadata"]["name"]
+            if doc["kind"] == "Service":
+                i = 30000
+                while i < 32768:
+                    if Instance.objects.all().filter(nodeport=i):
+                        i += 1
+                    else:
+                        doc["spec"]["ports"][0]["nodePort"] = i
+                        break
+                if i == 32768:
+                    print("NodePorts are Full!!! You have to delete some instances!!!")
+                else:
+                    nodeport = str(doc["spec"]["ports"][0]["nodePort"])
+            arr.append(doc)
+        path = "juggler/media/deployments"
+        if os.path.isdir(path):
+            yaml_file = path + "/deployment.yaml" + random_app_id
+        else:
+            os.mkdir(os.path.join("juggler/media", "deployments"))
+            yaml_file = path + "/deployment.yaml" + random_app_id
         with open(yaml_file, "w") as fout:
             yaml.dump_all(arr, fout)
-        try:
-            utils.create_from_yaml(k8s_client, yaml_file)
-        except Exception:
-            print("error")
+
+        utils.create_from_yaml(k8s_client, yaml_file)
+
         os.remove(yaml_file)
 
-        cmd1 = subprocess.Popen(
-            "export NODE_PORT=$(kubectl get services/"
-            + user_webapp_name
-            + " -o go-template='{{(index .spec.ports 0).nodePort}}'); echo $NODE_PORT",
-            shell=True,
-            stdout=subprocess.PIPE,
-        )
-        subprocess_return = cmd1.stdout.read()
-        nodeport = str(subprocess_return)[2:-3]
-        cmd2 = subprocess.Popen("minikube ip", shell=True, stdout=subprocess.PIPE)
-        subprocess_return = cmd2.stdout.read()
-        ip = str(subprocess_return)[2:-3]
+        ip = env("MINIKUBE_IP")
         url = "http://" + ip + ":" + nodeport
-        print(url)
         data = {"app_id": app_id, "app_template": app_template, "url": url}
 
-        a1 = Webapp.objects.all().get(id=app_id)
-        u1 = User.objects.all().get(id=user_id)
-        if Userapp.objects.filter(user_id=user_id, webapp_id=app_id):
-            print("you already deployed this app.")
-        else:
-            Userapp.objects.create(
-                user=u1, webapp=a1, nodeport=nodeport, appname=user_webapp_name
-            )
+        user = User.objects.all().get(id=user_id)
 
-        # os.system("python -m asgiproxy http://192.168.59.103:31685/")
-        # home_dir = os.system("kubectl apply -f "+yaml_file)
-        # print(home_dir)
-        # os.remove(yaml_file)
-        # home_dir = os.system("kubectl delete deployment -l app=demo-react")
-        # print("`kubectl delete deployment -l app=demo-react` ran with exit code %d" % home_dir)
-        # home_dir = os.system("kubectl delete service -l app=demo-react")
-        # print("`kubectl delete service -l app=demo-react` ran with exit code %d" % home_dir)
+        curr_time = datetime.now()
+        valid_time = requested_app.duration_hour
+        valid_until = curr_time + timedelta(hours=valid_time)
+
+        status_alive = Status.objects.all().get(id="ALIVE")
+        selector = requested_app.selector
+        Instance.objects.create(
+            id=random_app_id,
+            user=user,
+            webapp=requested_app,
+            status=status_alive,
+            valid_until=valid_until,
+            ip=ip,
+            nodeport=nodeport,
+            appname=user_webapp_name,
+            selector=selector,
+        )
 
         return render(request, "pages/spinner.html", data)
+
+
+class DeleteView(TemplateView):
+    template_name = "pages/home.html"
+
+    def get(self, request, pk):
+        app_id = pk
+        requested_app = Instance.objects.all().get(id=app_id)
+        data = {"pk": requested_app.id}
+        requested_app.status = Status.objects.all().get(id="DEAD")
+        requested_app.save()
+        delete_deployment(apps_v1_api, requested_app.appname)
+        return render(request, "pages/delete_view.html", data)
+
+
+class CompletelyDeleteView(TemplateView):
+    template_name = "pages/home.html"
+
+    def get(self, request, pk):
+        app_id = pk
+        requested_app = Instance.objects.all().get(id=app_id)
+        data = {"id": requested_app.id}
+        requested_app.delete()
+        core_v1_api.delete_namespaced_service(
+            requested_app.appname, namespace="default", body=delete_apps_v1_api
+        )
+        return render(request, "pages/completely_delete_view.html", data)
+
+
+class RestoreView(TemplateView):
+    template_name = "pages/home.html"
+
+    def get(self, request, pk):
+        app_id = pk
+        requested_app = Instance.objects.all().get(id=app_id)
+        requested_app.status = Status.objects.all().get(id="ALIVE")
+        requested_app.save()
+        app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
+        url = "http://" + str(requested_app.ip) + ":" + str(requested_app.nodeport)
+
+        content = yaml.load_all(app_template, Loader=yaml.FullLoader)
+        txt = ["", ""]
+        arr = []
+        i = 0
+        for doc in content:
+            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + app_id
+            doc["metadata"]["labels"]["app"] = (
+                doc["metadata"]["labels"]["app"] + "-" + app_id
+            )
+            arr.append(doc)
+            txt[i] = doc
+            i += 1
+        create_deployment(apps_v1_api, txt[1])
+        data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
+        return render(request, "pages/restore.html", data)

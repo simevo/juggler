@@ -35,6 +35,10 @@ Connect the docker containers where the **juggler backend** and **nginx** are ru
     docker network connect minikube juggler_local_django
     docker network connect minikube juggler_local_front
 
+To modify database, run this command:
+        docker-compose -f local.yml run --rm django python makedb.py
+        (After running "docker-compose -f local.yml up")
+
 (optional) now verify that you can connect to the k8s cluster from within the docker container where the juggler backend is running with:
 
     docker-compose -f local.yml exec django bash

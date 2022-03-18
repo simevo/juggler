@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block content %}
+    {% if request.user.is_authenticated %}
+        <meta HTTP-EQUIV="REFRESH" content="10; url={{url}}">
+        <div class="main">
+            Deployment Successfully Restored!
+        </div>
+
+    {% endif %}
+
+{% endblock %}
