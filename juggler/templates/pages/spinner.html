@@ -4,13 +4,13 @@
 
 {% block content %}
     {% if request.user.is_authenticated %}
-        <meta HTTP-EQUIV="REFRESH" content="3; url={{url}}">
-        <h4>Spinner</h4>
-        <h2>Please wait.</h2>
-        <div>KJGISBABO</div>
+        <meta HTTP-EQUIV="REFRESH" content="10; url={{url}}">
+        <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
         
-        {{ app_id }}
-        {{ app_template }}
+        <div>{{ app_id }}</div>
+        <div>{{ app_template }}</div>
     
     {% endif %}
 

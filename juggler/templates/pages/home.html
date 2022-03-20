@@ -7,35 +7,122 @@
     {% if request.user.is_authenticated %}
 
         {% trans 'Your username is' %} <b>{{ request.user.username }}</b>.
-        <h1>Projects</h1>
-        <div class="row">
-            <div class="col-md-4"> 
-                <table class="table table-striped table-hover">
-                <thead>
-                    <th>#</th>
-                    <th>name</th>
-                    <th>icon</th>
-                    <th>deploy</th>
-                </thead>
-                
-                {% for item in app_list %}
-                <tbody>
-                <td><strong>{{ item.id }} </strong></td>
-                <td><strong>{{ item.name }}</strong></td>
-                <td><strong><img src="{{ item.icon.url }}" width="100" height="100" type="button"></strong></td>
-                <!-- <td><strong>{{ item.icon.url }}</strong></td> -->
-                <td>
-                    <form action="{% url 'spinner' %}" method="post">
-                        {% csrf_token %}
-                        <input type="text" value="{{ item.id }}" style="display: none;" name="mytextbox1"/>
-                        <input type="text" value="{{ item.template.url }}" style="display: none;" name="mytextbox2"/>
-                        <input type="submit" class="btn btn-primary" value="Deploy" name="mybtn">
-                    </form>
-                </td>
-                </tbody>
-                {% endfor %}
-                </table>
-            <div>
+        <div class="container">
+            <div class="row">
+                <div class="col"> 
+                    <h1>Public Projects</h1>
+                    <table class="table table-striped table-hover">
+                    <thead>
+                        <th>#</th>
+                        <th>name</th>
+                        <th>icon</th>
+                        <th>deploy</th>
+                    </thead>
+                    
+                    {% for item in public_app_list %}
+                    <tbody>
+                    <td><strong>{{ item.id }} </strong></td>
+                    <td><strong>{{ item.name }}</strong></td>
+                    <td><strong><img src="{{ item.icon.url }}" width="100" height="100"></strong></td>
+                    <td>
+                        <form action="{% url 'spinner' item.id %}" method="get">
+                            {% csrf_token %}
+                            <input type="submit" class="btn btn-primary" value="Deploy" name="mybtn">
+                        </form>
+                    </td>
+                    </tbody>
+                    {% endfor %}
+                    </table>
+                <div>
+                <div class="col"> 
+                    <h1>Reserved Projects</h1>
+                    <table class="table table-striped table-hover">
+                    <thead>
+                        <th>#</th>
+                        <th>name</th>
+                        <th>icon</th>
+                        <th>deploy</th>
+                    </thead>
+                    
+                    {% for item in reserved_app_list %}
+                    <tbody>
+                    <td><strong>{{ item.id }} </strong></td>
+                    <td><strong>{{ item.name }}</strong></td>
+                    <td><strong><img src="{{ item.icon.url }}" width="100" height="100"></strong></td>
+                    <td>
+                        <form action="{% url 'spinner' item.id %}" method="get">
+                            {% csrf_token %}
+                            <input type="submit" class="btn btn-primary" value="Deploy" name="mybtn">
+                        </form>
+                    </td>
+                    </tbody>
+                    {% endfor %}
+                    </table>
+                <div>
+            </div>
+            <div class="row">
+                <div class="col"> 
+                    <h1>Instances</h1>
+                    <table class="table table-striped table-hover">
+                    <thead>
+                        <th>#</th>
+                        <th>name</th>
+                        <th>status</th>
+                        <th>nodeport</th>
+                        <th>delete</th>
+                    </thead>
+
+                    {% for item in instance_list %}
+                    <tbody>
+                        <td><strong>{{ item.id }} </strong></td>
+                        <td><strong>{{ item.appname }} </strong></td>
+                        <td><strong>{{ item.status_id }}</strong></td>
+                        <td><strong><a href="http://{{item.ip}}:{{item.nodeport}}">{{ item.nodeport }}</a></strong></td>
+                        <td>
+                            <form action="{% url 'delete_view' item.id %}" method="get">
+                                {% csrf_token %}
+                                <input type="submit" class="btn btn-warning" value="Delete" name="mybtn">
+                            </form>
+                        </td>
+                    </tbody>
+                    {% endfor %}
+                    </table>
+                <div>
+                <div class="col"> 
+                    <h1>Undo</h1>
+                    <table class="table table-striped table-hover">
+                    <thead>
+                        <th>#</th>
+                        <th>name</th>
+                        <th>status</th>
+                        <th>nodeport</th>
+                        <th>delete</th>
+                        <th>restore</th>
+                    </thead>
+
+                    {% for item in undo_list %}
+                    <tbody>
+                        <td><strong>{{ item.id }} </strong></td>
+                        <td><strong>{{ item.appname }} </strong></td>
+                        <td><strong>{{ item.status_id }}</strong></td>
+                        <td><strong><a href="http://{{item.ip}}:{{item.nodeport}}">{{ item.nodeport }}</a></strong></td>
+                        <td>
+                            <form action="{% url 'completely_delete_view' item.id %}" method="get">
+                                {% csrf_token %}
+                                <input type="submit" class="btn btn-danger" value="Delete" name="mybtn">
+                            </form>
+                        </td>
+                        <td>
+                            <form action="{% url 'restore' item.id %}" method="get">
+                                {% csrf_token %}
+                                <input type="submit" class="btn btn-secondary" value="Restore" name="mybtn">
+                            </form>
+                        </td>
+                    </tbody>
+                    {% endfor %}
+                    </table>
+                <div>
+            </div>
         </div>
 
     {% else %}

@@ -1,8 +1,6 @@
 # Juggler Developer Guide
 
-Manages multi-instance apps hosted on a Kubernetes cluster
-
-License: GNU AGPLv3
+This guide is for those who want to hack on Juggler.
 
 ## Settings
 
