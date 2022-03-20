@@ -35,6 +35,16 @@ def delete_deployment(api, DEPLOYMENT_NAME):
     )
 
 
+def createnginxfile(instance_id, instance_port):
+    nginx_text = "location /" + instance_id + "/ {\nproxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\nproxy_set_header Host $host;\nproxy_pass http://" + env("MINIKUBE_IP") + ":" + instance_port + "/;\nproxy_redirect default;\n}"
+    with open("webapps/"+instance_id, "w") as f:
+        f.write(nginx_text)
+
+
+def deletenginxfile(instance_id):
+    os.remove("webapps/"+instance_id)
+
+
 class IndexPageView(TemplateView):
 
     template_name = "pages/home.html"
@@ -105,6 +115,7 @@ class SpinnerView(TemplateView):
             yaml.dump_all(arr, fout)
 
         utils.create_from_yaml(k8s_client, yaml_file)
+        deletenginxfile(random_app_id)
 
         os.remove(yaml_file)
 
@@ -159,6 +170,7 @@ class CompletelyDeleteView(TemplateView):
         core_v1_api.delete_namespaced_service(
             requested_app.appname, namespace="default", body=delete_apps_v1_api
         )
+        deletenginxfile(app_id)
         return render(request, "pages/completely_delete_view.html", data)
 
 
