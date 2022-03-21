@@ -9,7 +9,7 @@ services:
     build:
       context: .
       dockerfile: ./compose/local/front/Dockerfile
-    image: nginx
+    image: juggler_local_front
     container_name: juggler_local_front
     ports:
       - "8000:80"
