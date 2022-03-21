@@ -85,6 +85,14 @@ Reserved instances are alive for a predefined amount of time. If you try to open
 
 ## Trouble-shooting
 
+### Django fails to start
+
+If the django service fails to start with this error in the `juggler_local_django` logs:
+
+    kubernetes.config.config_exception.ConfigException: File does not exist: /home/paolog/.minikube/ca.crt
+
+double-check that`~/.kube/config` does not contain absolute paths only valid on the host.
+
 ### connection to the server localhost:8080 refused
 
 If you get the error `The connection to the server localhost:8080 was refused - did you specify the right host or port?` it means that Juggler is not aware of your kube config.
@@ -104,6 +112,17 @@ Check that the django service sees the kube config:
 
 ### Deploy does not work
 
+If the deploy fails with the message "_An error occurred._" and this error in the `juggler_local_django` logs:
+
+    Failed to establish a new connection: [Errno 110] Connection timed out')': /api/v1/namespaces/default/services
+
+it means the `django` service can not reach the minikube instance. Verify the network connection between Juggler and minikube cluster using the commands:
+
+    docker-compose -f local.yml exec django bash
+    apt update
+    apt install iputils-ping
+    ping "$MINIKUBE_IP"
+
 When you click Deploy button the django container executes load_kube_config(), for that to work we share the host `.kube` and `.minikube` dirs from the host computer into the container; you can troubleshoot that part by installing `kubectl` inside the django container, see https://gitlab.com/simevo/juggler/-/blob/main/docs/usage.md#connect-juggler-to-minikube (optional part). 
 
 Go through the Hello Minikube tutorial (https://kubernetes.io/docs/tutorials/hello-minikube/) and make sure it works in the host computer.
@@ -112,7 +131,7 @@ Verify that you can connect to the k8s cluster from within the docker container 
 
     docker-compose -f local.yml exec django bash
     apt update
-    apt install iputils-ping curl
+    apt install curl
     curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
     chmod u+x kubectl
     mv kubectl /usr/bin/.
