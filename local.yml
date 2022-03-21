@@ -6,6 +6,9 @@ volumes:
 
 services:
   front:
+    build:
+      context: .
+      dockerfile: ./compose/local/front/Dockerfile
     image: nginx
     container_name: juggler_local_front
     ports:
