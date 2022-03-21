@@ -87,11 +87,6 @@ class SpinnerView(TemplateView):
         content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         random_app_id = str(uuid.uuid4())
         for doc in content:
-            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
-            doc["metadata"]["labels"]["app"] = (
-                doc["metadata"]["labels"]["app"] + "-" + random_app_id
-            )
-            user_webapp_name = doc["metadata"]["name"]
             if doc["kind"] == "Service":
                 i = 30000
                 while i < 32768:
@@ -104,6 +99,16 @@ class SpinnerView(TemplateView):
                     print("NodePorts are Full!!! You have to delete some instances!!!")
                 else:
                     nodeport = str(doc["spec"]["ports"][0]["nodePort"])
+                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
+                user_webapp_name = doc["metadata"]["name"]
+                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["selector"]["app"] = doc["spec"]["selector"]["app"] + "-" + random_app_id
+            if doc["kind"] == "Deployment":
+                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
+                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["selector"]["matchLabels"]["app"] = doc["spec"]["selector"]["matchLabels"]["app"] + "-" + random_app_id
+                doc["spec"]["template"]["metadata"]["labels"]["app"] = doc["spec"]["template"]["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["template"]["spec"]["containers"][0]["name"] = doc["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + random_app_id
             arr.append(doc)
         path = "juggler/media/deployments"
         if os.path.isdir(path):
@@ -187,16 +192,15 @@ class RestoreView(TemplateView):
 
         content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         txt = ["", ""]
-        arr = []
         i = 0
         for doc in content:
-            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + app_id
-            doc["metadata"]["labels"]["app"] = (
-                doc["metadata"]["labels"]["app"] + "-" + app_id
-            )
-            arr.append(doc)
             txt[i] = doc
             i += 1
+        txt[1]["metadata"]["name"] = txt[1]["metadata"]["name"] + "-" + app_id
+        txt[1]["metadata"]["labels"]["app"] = txt[1]["metadata"]["labels"]["app"] + "-" + app_id
+        txt[1]["spec"]["selector"]["matchLabels"]["app"] = txt[1]["spec"]["selector"]["matchLabels"]["app"] + "-" + app_id
+        txt[1]["spec"]["template"]["metadata"]["labels"]["app"] = txt[1]["spec"]["template"]["metadata"]["labels"]["app"] + "-" + app_id
+        txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] = txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + app_id
         create_deployment(apps_v1_api, txt[1])
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)
