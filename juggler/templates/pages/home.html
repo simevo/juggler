@@ -105,7 +105,7 @@
                         <td><strong>{{ item.id }} </strong></td>
                         <td><strong>{{ item.appname }} </strong></td>
                         <td><strong>{{ item.status_id }}</strong></td>
-                        <td><strong><a href="http://{{item.ip}}:{{item.nodeport}}">{{ item.nodeport }}</a></strong></td>
+                        <td><strong><a href="http://localhost:8000/{{item.id}}/">can't connect</a></strong></td>
                         <td>
                             <form action="{% url 'completely_delete_view' item.id %}" method="get">
                                 {% csrf_token %}
