@@ -115,12 +115,12 @@ class SpinnerView(TemplateView):
             yaml.dump_all(arr, fout)
 
         utils.create_from_yaml(k8s_client, yaml_file)
-        deletenginxfile(random_app_id)
+        createnginxfile(random_app_id, nodeport)
 
         os.remove(yaml_file)
 
         ip = env("MINIKUBE_IP")
-        url = "http://" + ip + ":" + nodeport
+        url = "http://localhost:8000/" + random_app_id + "/"
         data = {"app_id": app_id, "app_template": app_template, "url": url}
 
         user = User.objects.all().get(id=user_id)
@@ -183,7 +183,7 @@ class RestoreView(TemplateView):
         requested_app.status = Status.objects.all().get(id="ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
-        url = "http://" + str(requested_app.ip) + ":" + str(requested_app.nodeport)
+        url = "http://localhost:8000/" + app_id + "/"
 
         content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         txt = ["", ""]
