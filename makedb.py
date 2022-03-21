@@ -135,6 +135,9 @@ spec:
             - containerPort: 80
           resources: {}
           tty: true
+          env:
+            - name: BASE_URL
+              value: "test"
       restartPolicy: Always"""
 
 Webapp.objects.create(
