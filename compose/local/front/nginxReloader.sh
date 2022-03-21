@@ -5,8 +5,7 @@
 while true
 do
  inotifywait --exclude .swp -e create -e modify -e delete -e move /etc/nginx/webapps
- nginx -t
- if [ $? -eq 0 ]
+ if nginx -t;
  then
   echo "Detected Nginx Configuration Change"
   echo "Executing: nginx -s reload"
