@@ -1,5 +1,6 @@
 #!/bin/bash
 ###########
+# based on: https://cyral.com/blog/how-to-auto-reload-nginx/
 
 while true
 do
