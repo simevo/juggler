@@ -48,6 +48,7 @@ lint-dockerfile:
   image: hadolint/hadolint:latest-debian
   script:
     - hadolint --ignore DL3008 --ignore DL3006 compose/local/django/Dockerfile
+    - hadolint --ignore DL3008 --ignore DL3006 compose/local/front/Dockerfile
     # https://github.com/hadolint/hadolint/issues/389
     # - hadolint --ignore DL3008 --ignore DL3006 compose/local/docs/Dockerfile
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/django/Dockerfile

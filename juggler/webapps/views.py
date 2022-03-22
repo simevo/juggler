@@ -35,6 +35,16 @@ def delete_deployment(api, DEPLOYMENT_NAME):
     )
 
 
+def createnginxfile(instance_id, instance_port):
+    nginx_text = "location /" + instance_id + "/ {\nproxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\nproxy_set_header Host $host;\nproxy_pass http://" + env("MINIKUBE_IP") + ":" + instance_port + "/;\nproxy_redirect default;\n}"
+    with open("webapps/"+instance_id, "w") as f:
+        f.write(nginx_text)
+
+
+def deletenginxfile(instance_id):
+    os.remove("webapps/"+instance_id)
+
+
 class IndexPageView(TemplateView):
 
     template_name = "pages/home.html"
@@ -77,11 +87,6 @@ class SpinnerView(TemplateView):
         content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         random_app_id = str(uuid.uuid4())
         for doc in content:
-            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
-            doc["metadata"]["labels"]["app"] = (
-                doc["metadata"]["labels"]["app"] + "-" + random_app_id
-            )
-            user_webapp_name = doc["metadata"]["name"]
             if doc["kind"] == "Service":
                 i = 30000
                 while i < 32768:
@@ -94,6 +99,16 @@ class SpinnerView(TemplateView):
                     print("NodePorts are Full!!! You have to delete some instances!!!")
                 else:
                     nodeport = str(doc["spec"]["ports"][0]["nodePort"])
+                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
+                user_webapp_name = doc["metadata"]["name"]
+                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["selector"]["app"] = doc["spec"]["selector"]["app"] + "-" + random_app_id
+            if doc["kind"] == "Deployment":
+                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
+                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["selector"]["matchLabels"]["app"] = doc["spec"]["selector"]["matchLabels"]["app"] + "-" + random_app_id
+                doc["spec"]["template"]["metadata"]["labels"]["app"] = doc["spec"]["template"]["metadata"]["labels"]["app"] + "-" + random_app_id
+                doc["spec"]["template"]["spec"]["containers"][0]["name"] = doc["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + random_app_id
             arr.append(doc)
         path = "juggler/media/deployments"
         if os.path.isdir(path):
@@ -105,11 +120,12 @@ class SpinnerView(TemplateView):
             yaml.dump_all(arr, fout)
 
         utils.create_from_yaml(k8s_client, yaml_file)
+        createnginxfile(random_app_id, nodeport)
 
         os.remove(yaml_file)
 
         ip = env("MINIKUBE_IP")
-        url = "http://" + ip + ":" + nodeport
+        url = "http://localhost:8000/" + random_app_id + "/"
         data = {"app_id": app_id, "app_template": app_template, "url": url}
 
         user = User.objects.all().get(id=user_id)
@@ -159,6 +175,7 @@ class CompletelyDeleteView(TemplateView):
         core_v1_api.delete_namespaced_service(
             requested_app.appname, namespace="default", body=delete_apps_v1_api
         )
+        deletenginxfile(app_id)
         return render(request, "pages/completely_delete_view.html", data)
 
 
@@ -171,20 +188,19 @@ class RestoreView(TemplateView):
         requested_app.status = Status.objects.all().get(id="ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
-        url = "http://" + str(requested_app.ip) + ":" + str(requested_app.nodeport)
+        url = "http://localhost:8000/" + app_id + "/"
 
         content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         txt = ["", ""]
-        arr = []
         i = 0
         for doc in content:
-            doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + app_id
-            doc["metadata"]["labels"]["app"] = (
-                doc["metadata"]["labels"]["app"] + "-" + app_id
-            )
-            arr.append(doc)
             txt[i] = doc
             i += 1
+        txt[1]["metadata"]["name"] = txt[1]["metadata"]["name"] + "-" + app_id
+        txt[1]["metadata"]["labels"]["app"] = txt[1]["metadata"]["labels"]["app"] + "-" + app_id
+        txt[1]["spec"]["selector"]["matchLabels"]["app"] = txt[1]["spec"]["selector"]["matchLabels"]["app"] + "-" + app_id
+        txt[1]["spec"]["template"]["metadata"]["labels"]["app"] = txt[1]["spec"]["template"]["metadata"]["labels"]["app"] + "-" + app_id
+        txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] = txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + app_id
         create_deployment(apps_v1_api, txt[1])
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)

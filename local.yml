@@ -6,14 +6,17 @@ volumes:
 
 services:
   front:
-    image: nginx
+    build:
+      context: .
+      dockerfile: ./compose/local/front/Dockerfile
+    image: juggler_local_front
     container_name: juggler_local_front
     ports:
       - "8000:80"
     depends_on:
       - django
     volumes:
-      - ./compose/local/front/conf.d:/etc/nginx/conf.d
+      - ./compose/local/front/conf.d:/etc/nginx/conf.d:ro
       - ./webapps:/etc/nginx/webapps
 
   django:
