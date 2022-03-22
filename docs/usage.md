@@ -28,7 +28,9 @@ Install docker and docker-compose:
 
 Now set up [the Kubernetes tools](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) and a local minikube [minikube](https://minikube.sigs.k8s.io/docs/start/) instance on your host computer, using the docker driver (`minikube start --driver=docker`).
 
-Now edit `~/.kube/config` to have relative references for `~/.minikube` in `clusters.cluster.certificate-authority`, `users.user.client-certificate` and `users.user.client-key` keys (i.e. instead of `/home/<username>/.minikube/profiles/minikube/client.key`, set `../.minikube/profiles/minikube/client.key` etc.) (this has to be repeated each time minikube is restarted).
+Now edit `~/.kube/config` to have relative references for `~/.minikube` in `clusters.cluster.certificate-authority`, `users.user.client-certificate` and `users.user.client-key` keys (i.e. instead of `/home/<username>/.minikube/profiles/minikube/client.key`, set `../.minikube/profiles/minikube/client.key` etc.) (this has to be repeated each time minikube is restarted). This command makes these changes:
+
+    sed -i "s/${HOME////\\/}/../g" "$HOME/.kube/config"
 
 After these config changes, verify that you can still connect to the k8s cluster with: `kubectl get po -A`.
 
