@@ -30,7 +30,7 @@
     {# Placed at the top of the document so pages load faster with defer #}
     {% block javascript %}
       <!-- Bootstrap JS -->
-      <script defer src="/static/js/bootstrap.min.js" referrerpolicy="no-referrer"></script>
+      <script defer src="{% static 'js/bootstrap.min.js' %}" referrerpolicy="no-referrer"></script>
       <!-- Your stuff: Third-party javascript libraries go here -->
 
       <!-- place project specific Javascript in this file -->
