@@ -42,40 +42,48 @@ demo_react_deployment = """apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: demo-react
-  name: demo-react
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
 spec:
   ports:
     - port: 80
       targetPort: 80
+      nodePort: {{nodeport}}
   selector:
-    app: demo-react
+    app: {{webapp_name}}-{{webapp_id}}
   type: NodePort
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: demo-react
-  name: demo-react
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: demo-react
+      app: {{webapp_name}}-{{webapp_id}}
   template:
     metadata:
       labels:
-        app: demo-react
+        app: {{webapp_name}}-{{webapp_id}}
     spec:
       containers:
         - image: registry.gitlab.com/simevo/demo-react/demo-react:latest
-          name: demo-react
+          name: {{webapp_name}}-{{webapp_id}}
           ports:
             - containerPort: 80
           resources: {}
           tty: true
       restartPolicy: Always"""
+
+demo_react_proxy = """location /{{ random_app_id }}/ {
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header Host $host;
+proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/;
+proxy_redirect default;
+}"""
 
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -86,6 +94,7 @@ Webapp.objects.create(
     template=demo_react_deployment,
     public_boolean=True,
     selector="I don't know",
+    proxy_template=demo_react_proxy,
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -96,49 +105,58 @@ Webapp.objects.create(
     template=demo_react_deployment,
     public_boolean=False,
     selector="I don't know",
+    proxy_template=demo_react_proxy,
 )
 
 webapp2_deployment = """apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: webapp2
-  name: webapp2
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
 spec:
   ports:
     - port: 80
       targetPort: 80
+      nodePort: {{nodeport}}
   selector:
-    app: webapp2
+    app: {{webapp_name}}-{{webapp_id}}
   type: NodePort
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: webapp2
-  name: webapp2
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: webapp2
+      app: {{webapp_name}}-{{webapp_id}}
   template:
     metadata:
       labels:
-        app: webapp2
+        app: {{webapp_name}}-{{webapp_id}}
     spec:
       containers:
         - image: registry.gitlab.com/simevo/webapp2/frontend:latest
-          name: webapp2
+          name: {{webapp_name}}-{{webapp_id}}
           ports:
             - containerPort: 80
           resources: {}
           tty: true
           env:
             - name: BASE_URL
-              value: "test"
+              value: {{webapp_id}}
       restartPolicy: Always"""
+
+webapp2_proxy = """location /{{ random_app_id }}/ {
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header Host $host;
+proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/;
+proxy_redirect default;
+}"""
 
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -149,6 +167,7 @@ Webapp.objects.create(
     template=webapp2_deployment,
     public_boolean=True,
     selector="I don't know",
+    proxy_template=webapp2_proxy,
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -159,6 +178,7 @@ Webapp.objects.create(
     template=webapp2_deployment,
     public_boolean=False,
     selector="I don't know",
+    proxy_template=webapp2_proxy,
 )
 Status.objects.create(id="STARTING", description="Instance is starting now")
 Status.objects.create(id="ALIVE", description="Instance is alive")

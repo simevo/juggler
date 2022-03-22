@@ -1,6 +1,7 @@
 import os
 import uuid
 from datetime import datetime, timedelta
+from black import re
 
 import yaml
 from django.shortcuts import render
@@ -9,6 +10,9 @@ from kubernetes import client, config, utils
 
 from config.settings.base import env
 from juggler.users.models import User
+
+from django import template
+from django.template import Template
 
 from .models import Instance, Status, Userapp, Webapp
 
@@ -35,8 +39,9 @@ def delete_deployment(api, DEPLOYMENT_NAME):
     )
 
 
-def createnginxfile(instance_id, instance_port):
-    nginx_text = "location /" + instance_id + "/ {\nproxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\nproxy_set_header Host $host;\nproxy_pass http://" + env("MINIKUBE_IP") + ":" + instance_port + "/;\nproxy_redirect default;\n}"
+def createnginxfile(instance_proxy, instance_id, minikube_ip, instance_port):
+    proxy_template_1 = Template(instance_proxy)
+    nginx_text = proxy_template_1.render(template.Context({"random_app_id": instance_id, "minikube_ip": minikube_ip, "nodeport": instance_port}))
     with open("webapps/"+instance_id, "w") as f:
         f.write(nginx_text)
 
@@ -77,39 +82,28 @@ class SpinnerView(TemplateView):
         app_id = pk
         requested_app = Webapp.objects.all().get(id=app_id)
         app_template = requested_app.template
+        proxy_template = requested_app.proxy_template
         user_id = request.user.id
 
         # Configs can be set in Configuration class directly or using helper utility
         config.load_kube_config()
         k8s_client = client.ApiClient()
-        arr = []
 
-        content = yaml.load_all(app_template, Loader=yaml.FullLoader)
         random_app_id = str(uuid.uuid4())
-        for doc in content:
-            if doc["kind"] == "Service":
-                i = 30000
-                while i < 32768:
-                    if Instance.objects.all().filter(nodeport=i):
-                        i += 1
-                    else:
-                        doc["spec"]["ports"][0]["nodePort"] = i
-                        break
-                if i == 32768:
-                    print("NodePorts are Full!!! You have to delete some instances!!!")
-                else:
-                    nodeport = str(doc["spec"]["ports"][0]["nodePort"])
-                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
-                user_webapp_name = doc["metadata"]["name"]
-                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
-                doc["spec"]["selector"]["app"] = doc["spec"]["selector"]["app"] + "-" + random_app_id
-            if doc["kind"] == "Deployment":
-                doc["metadata"]["name"] = doc["metadata"]["name"] + "-" + random_app_id
-                doc["metadata"]["labels"]["app"] = doc["metadata"]["labels"]["app"] + "-" + random_app_id
-                doc["spec"]["selector"]["matchLabels"]["app"] = doc["spec"]["selector"]["matchLabels"]["app"] + "-" + random_app_id
-                doc["spec"]["template"]["metadata"]["labels"]["app"] = doc["spec"]["template"]["metadata"]["labels"]["app"] + "-" + random_app_id
-                doc["spec"]["template"]["spec"]["containers"][0]["name"] = doc["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + random_app_id
-            arr.append(doc)
+        i = 30000
+        while i < 32768:
+            if Instance.objects.all().filter(nodeport=i):
+                i += 1
+            else:
+                port = i
+                break
+        if i == 32768:
+            print("NodePorts are Full!!! You have to delete some instances!!!")
+        else:
+            nodeport = str(port)
+        app_template1 = Template(app_template)
+        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport}))
+        user_webapp_name = requested_app.name + "-" + random_app_id
         path = "juggler/media/deployments"
         if os.path.isdir(path):
             yaml_file = path + "/deployment.yaml" + random_app_id
@@ -117,14 +111,14 @@ class SpinnerView(TemplateView):
             os.mkdir(os.path.join("juggler/media", "deployments"))
             yaml_file = path + "/deployment.yaml" + random_app_id
         with open(yaml_file, "w") as fout:
-            yaml.dump_all(arr, fout)
+            fout.write(result)
 
+        ip = env("MINIKUBE_IP")
         utils.create_from_yaml(k8s_client, yaml_file)
-        createnginxfile(random_app_id, nodeport)
+        createnginxfile(proxy_template, random_app_id, ip, nodeport)
 
         os.remove(yaml_file)
 
-        ip = env("MINIKUBE_IP")
         url = "http://localhost:8000/" + random_app_id + "/"
         data = {"app_id": app_id, "app_template": app_template, "url": url}
 
@@ -188,19 +182,13 @@ class RestoreView(TemplateView):
         requested_app.status = Status.objects.all().get(id="ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
+        app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name
         url = "http://localhost:8000/" + app_id + "/"
-
-        content = yaml.load_all(app_template, Loader=yaml.FullLoader)
-        txt = ["", ""]
-        i = 0
-        for doc in content:
-            txt[i] = doc
-            i += 1
-        txt[1]["metadata"]["name"] = txt[1]["metadata"]["name"] + "-" + app_id
-        txt[1]["metadata"]["labels"]["app"] = txt[1]["metadata"]["labels"]["app"] + "-" + app_id
-        txt[1]["spec"]["selector"]["matchLabels"]["app"] = txt[1]["spec"]["selector"]["matchLabels"]["app"] + "-" + app_id
-        txt[1]["spec"]["template"]["metadata"]["labels"]["app"] = txt[1]["spec"]["template"]["metadata"]["labels"]["app"] + "-" + app_id
-        txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] = txt[1]["spec"]["template"]["spec"]["containers"][0]["name"] + "-" + app_id
-        create_deployment(apps_v1_api, txt[1])
+        app_template_1 = app_template.split("---")[1]
+        app_template1 = Template(app_template_1)
+        result = app_template1.render(template.Context({"webapp_name": app_name, "webapp_id": app_id}))
+        print(result)
+        result_1 = yaml.load(result, Loader=yaml.FullLoader)
+        create_deployment(apps_v1_api, result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)
