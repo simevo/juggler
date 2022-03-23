@@ -1,18 +1,16 @@
 import os
 import uuid
 from datetime import datetime, timedelta
-from black import re
 
 import yaml
+from django import template
 from django.shortcuts import render
+from django.template import Template
 from django.views.generic import TemplateView
 from kubernetes import client, config, utils
 
 from config.settings.base import env
 from juggler.users.models import User
-
-from django import template
-from django.template import Template
 
 from .models import Instance, Status, Userapp, Webapp
 
