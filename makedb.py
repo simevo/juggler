@@ -79,10 +79,10 @@ spec:
       restartPolicy: Always"""
 
 demo_react_proxy = """location /{{ random_app_id }}/ {
-proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-proxy_set_header Host $host;
-proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/;
-proxy_redirect default;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/;
+  proxy_redirect default;
 }"""
 
 Webapp.objects.create(
@@ -152,10 +152,10 @@ spec:
       restartPolicy: Always"""
 
 webapp2_proxy = """location /{{ random_app_id }}/ {
-proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-proxy_set_header Host $host;
-proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/;
-proxy_redirect default;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/;
+  proxy_redirect default;
 }"""
 
 Webapp.objects.create(
