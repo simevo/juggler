@@ -38,15 +38,63 @@ shutil.copyfile(
     "juggler/static/images/vue_app2.ico", "juggler/media/icons/vue_app2.ico"
 )
 
+demo_react_deployment = """apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: {{nodeport}}
+  selector:
+    app: {{webapp_name}}-{{webapp_id}}
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{webapp_name}}-{{webapp_id}}
+  template:
+    metadata:
+      labels:
+        app: {{webapp_name}}-{{webapp_id}}
+    spec:
+      containers:
+        - image: registry.gitlab.com/simevo/demo-react/demo-react:latest
+          name: {{webapp_name}}-{{webapp_id}}
+          ports:
+            - containerPort: 80
+          resources: {}
+          tty: true
+      restartPolicy: Always"""
+
+demo_react_proxy = """location /{{ random_app_id }}/ {
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/;
+  proxy_redirect default;
+}"""
+
 Webapp.objects.create(
     id=uuid.uuid4(),
     name="demo-react-public",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
-    template="apiVersion: v1\nkind: Service\nmetadata:\n  labels:\n    app: demo-react\n  name: demo-react\nspec:\n  ports:\n    - port: 80\n      targetPort: 80\n  selector:\n    app: demo-react\n  type: NodePort\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    app: demo-react\n  name: demo-react\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: demo-react\n  template:\n    metadata:\n      labels:\n        app: demo-react\n    spec:\n      containers:\n        - image: registry.gitlab.com/simevo/demo-react/demo-react:latest\n          name: demo-react\n          ports:\n            - containerPort: 80\n          resources: {}\n          tty: true\n      restartPolicy: Always\n",
+    template=demo_react_deployment,
     public_boolean=True,
     selector="I don't know",
+    proxy_template=demo_react_proxy,
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -54,19 +102,72 @@ Webapp.objects.create(
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
-    template="apiVersion: v1\nkind: Service\nmetadata:\n  labels:\n    app: demo-react\n  name: demo-react\nspec:\n  ports:\n    - port: 80\n      targetPort: 80\n  selector:\n    app: demo-react\n  type: NodePort\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    app: demo-react\n  name: demo-react\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: demo-react\n  template:\n    metadata:\n      labels:\n        app: demo-react\n    spec:\n      containers:\n        - image: registry.gitlab.com/simevo/demo-react/demo-react:latest\n          name: demo-react\n          ports:\n            - containerPort: 80\n          resources: {}\n          tty: true\n      restartPolicy: Always\n",
+    template=demo_react_deployment,
     public_boolean=False,
     selector="I don't know",
+    proxy_template=demo_react_proxy,
 )
+
+webapp2_deployment = """apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: {{nodeport}}
+  selector:
+    app: {{webapp_name}}-{{webapp_id}}
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{webapp_name}}-{{webapp_id}}
+  template:
+    metadata:
+      labels:
+        app: {{webapp_name}}-{{webapp_id}}
+    spec:
+      containers:
+        - image: registry.gitlab.com/simevo/webapp2/frontend:latest
+          name: {{webapp_name}}-{{webapp_id}}
+          ports:
+            - containerPort: 80
+          resources: {}
+          tty: true
+          env:
+            - name: BASE_URL
+              value: {{webapp_id}}
+      restartPolicy: Always"""
+
+webapp2_proxy = """location /{{ random_app_id }}/ {
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/;
+  proxy_redirect default;
+}"""
+
 Webapp.objects.create(
     id=uuid.uuid4(),
     name="webapp2-public",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
-    template="apiVersion: v1\nkind: Service\nmetadata:\n  labels:\n    app: webapp2\n  name: webapp2\nspec:\n  ports:\n    - port: 80\n      targetPort: 80\n  selector:\n    app: webapp2\n  type: NodePort\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    app: webapp2\n  name: webapp2\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: webapp2\n  template:\n    metadata:\n      labels:\n        app: webapp2\n    spec:\n      containers:\n        - image: registry.gitlab.com/simevo/webapp2/frontend:latest\n          name: webapp2\n          ports:\n            - containerPort: 80\n          resources: {}\n          tty: true\n      restartPolicy: Always\n",
+    template=webapp2_deployment,
     public_boolean=True,
     selector="I don't know",
+    proxy_template=webapp2_proxy,
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
@@ -74,9 +175,10 @@ Webapp.objects.create(
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
-    template="apiVersion: v1\nkind: Service\nmetadata:\n  labels:\n    app: webapp2\n  name: webapp2\nspec:\n  ports:\n    - port: 80\n      targetPort: 80\n  selector:\n    app: webapp2\n  type: NodePort\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  labels:\n    app: webapp2\n  name: webapp2\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: webapp2\n  template:\n    metadata:\n      labels:\n        app: webapp2\n    spec:\n      containers:\n        - image: registry.gitlab.com/simevo/webapp2/frontend:latest\n          name: webapp2\n          ports:\n            - containerPort: 80\n          resources: {}\n          tty: true\n      restartPolicy: Always\n",
+    template=webapp2_deployment,
     public_boolean=False,
     selector="I don't know",
+    proxy_template=webapp2_proxy,
 )
 Status.objects.create(id="STARTING", description="Instance is starting now")
 Status.objects.create(id="ALIVE", description="Instance is alive")

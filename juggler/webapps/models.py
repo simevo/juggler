@@ -15,6 +15,7 @@ class Webapp(models.Model):
     template = models.TextField()
     public_boolean = models.BooleanField()
     selector = models.CharField(max_length=100)
+    proxy_template = models.TextField()
     user_apps = models.ManyToManyField(User, through="Instance")
     # this function will be invoked when this model object is foreign key of other model(for example Employee model.).
 
