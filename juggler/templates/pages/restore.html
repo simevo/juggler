@@ -4,13 +4,27 @@
 
 {% block content %}
     {% if request.user.is_authenticated %}
-        <meta HTTP-EQUIV="REFRESH" content="15; url={{url}}">
-        <div class="main">
-            Restoring Deployment!
-        </div>
+
+        <h5>Restoring</h5>
         <div class="spinner-border text-info" role="status">
-            <span class="visually-hidden">Loading...</span>
+            <span class="visually-hidden">Restoring...</span>
         </div>
+        <script>             
+            const waittime = setInterval(function(){
+            fetch("{{url}}", {cache: "no-store"})
+            .then(resp => {
+                if (resp.status==200){
+                    clearInterval(waittime)
+                    window.location.replace('{{url}}')
+                    return;
+                }
+                // handle response 
+            })
+            .catch(err => {
+                // handle error
+                console.log(err)
+            })}, 1000)
+        </script>
 
     {% endif %}
 
