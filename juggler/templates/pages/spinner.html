@@ -4,14 +4,27 @@
 
 {% block content %}
     {% if request.user.is_authenticated %}
-        <meta HTTP-EQUIV="REFRESH" content="15; url={{url}}">
+
+        <h5>Deploying the app instance</h5>
         <div class="spinner-border text-info" role="status">
             <span class="visually-hidden">Loading...</span>
         </div>
-        
-        <div>{{ app_id }}</div>
-        <div>{{ app_template }}</div>
-    
+        <script>
+            const waittime = setInterval(function(){
+                fetch("{{url}}")
+                    .then(resp => {
+                        if (resp.status==200){
+                            clearInterval(waittime)
+                            window.location.replace('{{url}}')
+                            return;
+                        }
+                    })
+                    .catch(err => {
+                        console.log(err)
+                    })}, 1000)
+        </script>
+
+
     {% endif %}
 
 {% endblock %}

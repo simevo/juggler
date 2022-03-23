@@ -1,4 +1,5 @@
 import os
+import time
 import uuid
 from datetime import datetime, timedelta
 
@@ -151,8 +152,9 @@ class DeleteView(TemplateView):
         requested_app = Instance.objects.all().get(id=app_id)
         data = {"pk": requested_app.id}
         requested_app.status = Status.objects.all().get(id="DEAD")
-        requested_app.save()
         delete_deployment(apps_v1_api, requested_app.appname)
+        time.sleep(5)
+        requested_app.save()
         return render(request, "pages/delete_view.html", data)
 
 
