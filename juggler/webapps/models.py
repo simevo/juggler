@@ -14,7 +14,6 @@ class Webapp(models.Model):
     duration_hour = models.IntegerField()
     template = models.TextField()
     public_boolean = models.BooleanField()
-    selector = models.CharField(max_length=100)
     proxy_template = models.TextField()
     user_apps = models.ManyToManyField(User, through="Instance")
     # this function will be invoked when this model object is foreign key of other model(for example Employee model.).
@@ -58,4 +57,3 @@ class Instance(models.Model):
     ip = models.CharField(max_length=20)
     nodeport = models.IntegerField()
     appname = models.TextField(max_length=100)
-    selector = models.CharField(max_length=100)

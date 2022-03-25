@@ -27,7 +27,6 @@ class Migration(migrations.Migration):
                 ("ip", models.CharField(max_length=20)),
                 ("nodeport", models.IntegerField()),
                 ("appname", models.TextField(max_length=100)),
-                ("selector", models.CharField(max_length=100)),
             ],
         ),
         migrations.CreateModel(
@@ -58,7 +57,6 @@ class Migration(migrations.Migration):
                 ("duration_hour", models.IntegerField()),
                 ("template", models.TextField()),
                 ("public_boolean", models.BooleanField()),
-                ("selector", models.CharField(max_length=100)),
                 ("proxy_template", models.TextField()),
                 (
                     "user_apps",

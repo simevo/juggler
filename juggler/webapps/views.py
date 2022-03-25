@@ -128,7 +128,6 @@ class SpinnerView(TemplateView):
         valid_until = curr_time + timedelta(hours=valid_time)
 
         status_alive = Status.objects.all().get(id="ALIVE")
-        selector = requested_app.selector
         Instance.objects.create(
             id=random_app_id,
             user=user,
@@ -138,7 +137,6 @@ class SpinnerView(TemplateView):
             ip=ip,
             nodeport=nodeport,
             appname=user_webapp_name,
-            selector=selector,
         )
 
         return render(request, "pages/spinner.html", data)
