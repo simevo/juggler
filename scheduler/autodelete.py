@@ -1,9 +1,12 @@
 import os
+from datetime import datetime
+
+from kubernetes import client, config
+
+from juggler.webapps.models import Instance
+
 # import uuid
 
-from datetime import datetime
-from juggler.webapps.models import Instance
-from kubernetes import client, config
 
 config.load_kube_config()
 k8s_client = client.ApiClient()
@@ -24,7 +27,7 @@ def delete_deployment(api, DEPLOYMENT_NAME):
 
 
 def deletenginxfile(instance_id):
-    os.remove("webapps/"+instance_id)
+    os.remove("webapps/" + instance_id)
 
 
 def auto_delete():
@@ -32,7 +35,9 @@ def auto_delete():
     instances = Instance.objects.all()
     # if instances is not None:
     for instance in instances:
-        if datetime.timestamp(instance.valid_until) <= datetime.timestamp(datetime.now()):
+        if datetime.timestamp(instance.valid_until) <= datetime.timestamp(
+            datetime.now()
+        ):
             deletenginxfile(instance.id)
             delete_deployment(apps_v1_api, instance.appname)
             core_v1_api.delete_namespaced_service(
