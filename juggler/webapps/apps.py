@@ -8,6 +8,8 @@ class WebappsConfig(AppConfig):
     verbose_name = _("Webapps")
 
     def ready(self):
+        from scheduler import updater
+        updater.start()
         try:
             import juggler.webapps.signals  # noqa F401
         except ImportError:
