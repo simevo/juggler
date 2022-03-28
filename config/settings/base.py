@@ -64,6 +64,7 @@ DJANGO_APPS = [
     # "django.contrib.humanize", # Handy template tags
     "django.contrib.admin",
     "django.forms",
+    "oauth2_provider",
 ]
 THIRD_PARTY_APPS = [
     "crispy_forms",
@@ -97,7 +98,7 @@ AUTH_USER_MODEL = "users.User"
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-redirect-url
 LOGIN_REDIRECT_URL = "users:redirect"
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-url
-LOGIN_URL = "account_login"
+LOGIN_URL = "/admin/login/"
 
 # PASSWORDS
 # ------------------------------------------------------------------------------
@@ -272,3 +273,12 @@ SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
 
 # Your stuff...
 # ------------------------------------------------------------------------------
+OAUTH2_PROVIDER = {
+    "OIDC_ENABLED": True,
+    "SCOPES": {
+        "openid": "OpenID Connect scope",
+        # ... any other scopes that you use
+    },
+    "OAUTH2_VALIDATOR_CLASS": "juggler.oauth_validator.CustomOAuth2Validator",
+    # ... any other settings you want
+}
