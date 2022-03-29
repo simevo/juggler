@@ -273,8 +273,25 @@ SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
 
 # Your stuff...
 # ------------------------------------------------------------------------------
+with open('/secrets/oidc.key', 'r') as secret_file:
+    OIDC_RSA_PRIVATE_KEY = secret_file.read()
+OIDC_RSA_PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
+MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2Uq3T8N6qaxpQP+7mmF6
+f1kRBzWB/j0MKqlDIHmQBGQF0qXiboi3SXsPxJ/4TnAxg+Roa0khAipCLUFZevGJ
+j6/AQI9I/8wnw+mHwmwOIZzoMvDXRN3IG1WsdUEbBYHtG4Ff46LpzGE4lTjgekzQ
+m+iN1l0oud7OduHgZnjb/TXs72zLd2+cTuSS/p4QCu1nMSeSwkL97Xx3FNB3Cnp+
+/w4ZvjUpAoYg8gd562b+adfFZYI78S8c8iFRBfgjDZzU9EhpRpkfsjiETvd7PQYh
+j3V/g/EJqAuJvNhwBCg6mdjzEU3PvauomhpXgM/y6c4KDaNRZR141dwNvyR7cPGO
+CqtOyWC+X4egJuU1IKH1PQqMwdBu0ZLGbgGoeu+XnOgFzdsS1MStojFlcakfiLCd
+n/NylV+A5n+jCEi5Daer9Z/BILKASLy+skh0p3bRGsaOsRl/e/k11Femve9Iavny
+YfNx9dZEZiWaFhyj1AicBbcuSETjbhGsFRifg13zOxlzypo4rdPxrdIZed7uM/8x
+OyMEi4GwF9hXRr1+NQoMKbOxUBjUnMnHZ7jJ/qxbKh00kGII8aJ6GN+9x0ipqfyA
+I3zTUvfa/xSeJgMfLHBHisad1jNIVosF7wVdswroFKmforX1c2Kmg/rsma8A8f4o
+9Cf/uoMw8r4o7s7wxWWH4bkCAwEAAQ==
+-----END PUBLIC KEY-----"""
 OAUTH2_PROVIDER = {
     "OIDC_ENABLED": True,
+    "OIDC_RSA_PRIVATE_KEY": OIDC_RSA_PRIVATE_KEY,
     "SCOPES": {
         "openid": "OpenID Connect scope",
         # ... any other scopes that you use

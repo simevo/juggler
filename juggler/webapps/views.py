@@ -2,6 +2,7 @@ import os
 import time
 import uuid
 from datetime import datetime, timedelta
+from oauthlib.common import generate_token
 
 import yaml
 from django import template
@@ -10,10 +11,11 @@ from django.template import Template
 from django.views.generic import TemplateView
 from kubernetes import client, config, utils
 
-from config.settings.base import env
+from config.settings.base import env, OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 
 from .models import Instance, Status, Userapp, Webapp
+from oauth2_provider.models import Application, Grant
 
 config.load_kube_config()
 k8s_client = client.ApiClient()
@@ -101,14 +103,14 @@ class SpinnerView(TemplateView):
         else:
             nodeport = str(port)
         app_template1 = Template(app_template)
-        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport}))
+        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport, "public_key": OIDC_RSA_PUBLIC_KEY}))
         user_webapp_name = requested_app.name + "-" + random_app_id
         path = "juggler/media/deployments"
         if os.path.isdir(path):
-            yaml_file = path + "/deployment.yaml" + random_app_id
+            yaml_file = path + "/deployment" + random_app_id + ".yaml"
         else:
             os.mkdir(os.path.join("juggler/media", "deployments"))
-            yaml_file = path + "/deployment.yaml" + random_app_id
+            yaml_file = path + "/deployment" + random_app_id + ".yaml"
         with open(yaml_file, "w") as fout:
             fout.write(result)
 
@@ -116,10 +118,9 @@ class SpinnerView(TemplateView):
         utils.create_from_yaml(k8s_client, yaml_file)
         createnginxfile(proxy_template, random_app_id, ip, nodeport)
 
-        os.remove(yaml_file)
+        # os.remove(yaml_file)
 
         url = "http://localhost:8000/" + random_app_id + "/"
-        data = {"app_id": app_id, "app_template": app_template, "url": url}
 
         user = User.objects.all().get(id=user_id)
 
@@ -138,6 +139,27 @@ class SpinnerView(TemplateView):
             nodeport=nodeport,
             appname=user_webapp_name,
         )
+        Application.objects.create(
+            name=user_webapp_name,
+            user=user,
+            authorization_grant_type=Application.GRANT_AUTHORIZATION_CODE,
+            client_type=Application.CLIENT_PUBLIC,
+            skip_authorization=True,
+            redirect_uris=url,
+            algorithm=Application.RS256_ALGORITHM,
+        )
+        curr_application = Application.objects.all().get(name=user_webapp_name)
+        tok = generate_token()
+        Grant.objects.create(
+            code=tok,
+            user=user,
+            application=curr_application,
+            redirect_uri=url,
+            claims={},
+            expires=datetime.now()+timedelta(hours=10),
+            scope="openid"
+        )
+        data = {"url": url, "app_id": random_app_id, "client_id": curr_application.client_id, "client_secret": curr_application.client_secret, "code": tok}
 
         return render(request, "pages/spinner.html", data)
 
