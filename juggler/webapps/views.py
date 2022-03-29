@@ -2,7 +2,6 @@ import os
 import time
 import uuid
 from datetime import datetime, timedelta
-from oauthlib.common import generate_token
 
 import yaml
 from django import template
@@ -10,12 +9,13 @@ from django.shortcuts import render
 from django.template import Template
 from django.views.generic import TemplateView
 from kubernetes import client, config, utils
+from oauth2_provider.models import Application, Grant
+from oauthlib.common import generate_token
 
-from config.settings.base import env, OIDC_RSA_PUBLIC_KEY
+from config.settings.base import OIDC_RSA_PUBLIC_KEY, env
 from juggler.users.models import User
 
 from .models import Instance, Status, Userapp, Webapp
-from oauth2_provider.models import Application, Grant
 
 config.load_kube_config()
 k8s_client = client.ApiClient()

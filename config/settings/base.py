@@ -273,7 +273,7 @@ SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
 
 # Your stuff...
 # ------------------------------------------------------------------------------
-with open('/secrets/oidc.key', 'r') as secret_file:
+with open("/secrets/oidc.key", "r") as secret_file:
     OIDC_RSA_PRIVATE_KEY = secret_file.read()
 OIDC_RSA_PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
 MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2Uq3T8N6qaxpQP+7mmF6
