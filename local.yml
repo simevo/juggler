@@ -32,7 +32,7 @@ services:
       - ~/.kube:/root/.kube
       - ~/.minikube:/root/.minikube
       - ./webapps:/webapps
-      - /secrets:/secrets
+      - ./secrets:/secrets
     env_file:
       - ./.envs/.local/.django
       - ./.envs/.local/.postgres
@@ -59,9 +59,12 @@ services:
       - ./.envs/.local/.django
     volumes:
       - ./docs:/docs:z
+      - ~/.kube:/root/.kube
+      - ~/.minikube:/root/.minikube
       - ./config:/app/config:z
       - ./juggler:/app/juggler:z
       - ./scheduler:/app/scheduler:z
+      - ./secrets:/secrets
     ports:
       - "9000:9000"
     command: /start-docs
