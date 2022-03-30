@@ -18,8 +18,6 @@ Now you can:
 
 - Open the web-app: [http://localhost:8000](http://localhost:8000)
 
-- Open the Django REST framework API Root: [http://localhost:8000/api/](http://localhost:8000/api/)
-
 - Open the Django administration Site (use superuser account credentials, see below): [http://localhost:8000/admin/](http://localhost:8000/admin/)
 
 - Open the project documentation: [http://localhost:9000/](http://localhost:9000/)
