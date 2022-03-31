@@ -14,6 +14,7 @@ Welcome to Juggler's documentation!
    users
    development.md
    usage.md
+   deployment.md
 
 
 

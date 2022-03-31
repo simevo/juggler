@@ -277,3 +277,4 @@ juggler/media/
 .envs/*
 !.envs/.local/
 webapps/
+secrets/

@@ -1,0 +1,72 @@
+---
+
+- name: make sure the /srv/juggler directory exists
+  file:
+    path: /srv/juggler
+    state: directory
+    owner: root
+    group: juggler
+    mode: 0755
+
+- name: make sure the /srv/juggler/requirements directory exists
+  file:
+    path: /srv/juggler/requirements
+    state: directory
+    owner: root
+    group: juggler
+    mode: 0755
+
+- name: install juggler_django dependencies
+  apt:
+    pkg: ['python3-venv', 'build-essential', 'libpq-dev', 'libpython3-dev', 'redis']
+    state: present
+    update_cache: true
+
+- name: install the main systemd unit file
+  copy: src=juggler.service dest=/etc/systemd/system/juggler.service
+        owner=root
+        group=root
+        mode=0644
+
+- name: reload systemd
+  command: systemctl --system daemon-reload
+
+- name: stop juggler service
+  command: systemctl stop juggler
+
+- name: push the code (base requirements)
+  copy: src=../../../../requirements/base.txt dest=/srv/juggler/requirements/base.txt owner=root group=root
+
+- name: push the code (production requirements)
+  copy: src=../../../../requirements/production.txt dest=/srv/juggler/requirements/production.txt owner=root group=root
+
+- name: push the code (base requirements)
+  copy: src=../../../../manage.py dest=/srv/juggler/manage.py owner=juggler group=juggler
+
+- name: push the code (juggler app)
+  synchronize:
+    src: ../../../../juggler/
+    dest: /srv/juggler/juggler
+
+- name: push the code (scheduler app)
+  synchronize:
+    src: ../../../../scheduler/
+    dest: /srv/juggler/scheduler
+
+- name: push the code (config dir)
+  synchronize:
+    src: ../../../../config/
+    dest: /srv/juggler/config
+
+- pip:
+     requirements: /srv/juggler/requirements/production.txt
+     virtualenv: /srv/juggler/venv
+     virtualenv_command: /usr/bin/python3 -m venv
+
+- name: start juggler service
+  command: systemctl start juggler
+
+- name: ensure that juggler is started
+  service: name=juggler
+           state=started
+           enabled=yes

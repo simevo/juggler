@@ -40,6 +40,8 @@ Create a `secrets` directory, it should contain:
 
 - `oidc.key`: the private key for signing the OpenID Connect tokens (generate with `openssl genrsa -out secrets/oidc.key 4096`)
 
+- `passwd.client`: the exim4 smarthost credentials file that will end up in `/etc/exim4/passwd.client`
+
 ### Start Juggler
 
 To start Juggler locally, run:

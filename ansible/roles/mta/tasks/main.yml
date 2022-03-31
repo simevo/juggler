@@ -1,0 +1,35 @@
+---
+
+- name: install mta dependencies
+  apt:
+    pkg: ['exim4-daemon-light', 'patch']
+    state: present
+    update_cache: true
+
+- name: install the smtp password file
+  copy:
+    src: "{{ myprotected_storage }}/passwd.client"
+    dest: /etc/exim4/passwd.client
+    owner: root
+    group: Debian-exim
+    mode: 0640
+
+- name: install the exim4 config parameter file
+  copy:
+    src: update-exim4.conf.conf
+    dest: /etc/exim4/update-exim4.conf.conf
+    owner: root
+    group: root
+    mode: 0644
+
+- name: patch the debian exim4 config template
+  patch: >
+    remote_src=no
+    src=exim4.conf.template.patch
+    dest=/etc/exim4/exim4.conf.template
+
+- name: update the exim4 master configuration file
+  command: update-exim4.conf
+
+- name: restart exim4 service
+  command: systemctl restart exim4

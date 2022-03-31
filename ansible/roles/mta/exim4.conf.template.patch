@@ -1,0 +1,10 @@
+--- /etc/exim4/exim4.conf.template      2017-01-07 14:38:00.000000000 +0100
++++ exim4.conf.template 2017-03-02 05:53:30.633088485 +0100
+@@ -1702,6 +1702,7 @@
+ remote_smtp_smarthost:
+   debug_print = "T: remote_smtp_smarthost for $local_part@$domain"
+   driver = smtp
++  protocol = smtps
+ .ifndef IGNORE_SMTP_LINE_LENGTH_LIMIT
+   message_size_limit = ${if > {$max_received_linelength}{998} {1}{0}}
+ .endif

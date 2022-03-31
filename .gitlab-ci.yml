@@ -59,7 +59,7 @@ lint-python:
   stage: prepare and lint
   image: registry.gitlab.com/simevo/juggler/lint-python
   script:
-    - black . --check --diff
+    - black . --check --diff --exclude ansible
     - flake8 --config=setup.cfg
     - isort . --check-only --diff --profile black
 

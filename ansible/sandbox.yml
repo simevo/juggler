@@ -1,0 +1,15 @@
+---
+
+- hosts: sandbox
+  remote_user: root
+  vars:
+    myprotected_storage: ../../../secrets
+    hostname: saas.simevo.com
+    ssl_certificate: /etc/ssl/certs/ssl-cert-snakeoil.pem
+    ssl_certificate_key: /etc/ssl/private/ssl-cert-snakeoil.key
+  roles:
+    - common
+    - mta
+    - juggler_nginx
+    - juggler_postgres
+    - juggler_django
