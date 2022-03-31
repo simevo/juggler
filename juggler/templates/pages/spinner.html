@@ -26,7 +26,7 @@
             }
             formBody = formBody.join("&");
 
-            fetch('http://localhost:8000/o/token/', {
+            fetch('/o/token/', {
             method: 'POST',
             headers: {
                 'Cache-Control': 'no-cache',
@@ -39,7 +39,7 @@
                 console.log(JSON.parse(data).id_token);
                 document.cookie = "juggler_token=" + JSON.parse(data).id_token + "; path=/{{app_id}}/";
             });
-            const waittime = setInterval(function(){                
+            const waittime = setInterval(function(){
                 fetch("{{url}}")
                     .then(resp => {
                         if (resp.status==200){

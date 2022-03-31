@@ -9,6 +9,7 @@ class WebappsConfig(AppConfig):
 
     def ready(self):
         from scheduler import updater
+
         updater.start()
         try:
             import juggler.webapps.signals  # noqa F401

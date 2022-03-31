@@ -27,7 +27,10 @@ def delete_deployment(api, DEPLOYMENT_NAME):
 
 
 def deletenginxfile(instance_id):
-    os.remove("webapps/" + instance_id)
+    try:
+        os.remove("webapps/" + instance_id)
+    except Exception:
+        print(instance_id + " file doesn't exist")
 
 
 def auto_delete():
@@ -38,10 +41,19 @@ def auto_delete():
         if datetime.timestamp(instance.valid_until) <= datetime.timestamp(
             datetime.now()
         ):
-            deletenginxfile(instance.id)
-            delete_deployment(apps_v1_api, instance.appname)
-            core_v1_api.delete_namespaced_service(
-                instance.appname, namespace="default", body=delete_apps_v1_api
-            )
+            try:
+                deletenginxfile(instance.id)
+            except Exception:
+                print(instance.id + " file already deleted")
+            try:
+                delete_deployment(apps_v1_api, instance.appname)
+            except Exception:
+                print(instance.id + "deployment already deleted")
+            try:
+                core_v1_api.delete_namespaced_service(
+                    instance.appname, namespace="default", body=delete_apps_v1_api
+                )
+            except Exception:
+                print(instance.id + "service already deleted")
             instance.delete()
             print(instance.appname + " is deleted automatically")

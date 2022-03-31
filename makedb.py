@@ -23,19 +23,19 @@ except ImportError:
     )
 
 
-if os.path.isdir("juggler/media"):
-    print("`juggler/media` directory already exist")
+if os.path.isdir("staticfiles/media"):
+    print("`staticfiles/media` directory already exist")
 else:
-    os.mkdir(os.path.join("juggler", "media"))
-if os.path.isdir("juggler/media/icons"):
-    print("`juggler/media/icons` directory already exist")
+    os.mkdir(os.path.join("staticfiles", "media"))
+if os.path.isdir("staticfiles/media/icons"):
+    print("`staticfiles/media/icons` directory already exist")
 else:
-    os.mkdir(os.path.join("juggler/media", "icons"))
+    os.mkdir(os.path.join("staticfiles/media", "icons"))
 shutil.copyfile(
-    "juggler/static/images/demo-react.ico", "juggler/media/icons/demo-react.ico"
+    "juggler/static/images/demo-react.ico", "staticfiles/media/icons/demo-react.ico"
 )
 shutil.copyfile(
-    "juggler/static/images/vue_app2.ico", "juggler/media/icons/vue_app2.ico"
+    "juggler/static/images/vue_app2.ico", "staticfiles/media/icons/vue_app2.ico"
 )
 
 demo_react_deployment = """apiVersion: v1

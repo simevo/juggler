@@ -42,13 +42,21 @@ def delete_deployment(api, DEPLOYMENT_NAME):
 
 def createnginxfile(instance_proxy, instance_id, minikube_ip, instance_port):
     proxy_template_1 = Template(instance_proxy)
-    nginx_text = proxy_template_1.render(template.Context({"random_app_id": instance_id, "minikube_ip": minikube_ip, "nodeport": instance_port}))
-    with open("webapps/"+instance_id, "w") as f:
+    nginx_text = proxy_template_1.render(
+        template.Context(
+            {
+                "random_app_id": instance_id,
+                "minikube_ip": minikube_ip,
+                "nodeport": instance_port,
+            }
+        )
+    )
+    with open("webapps/" + instance_id, "w") as f:
         f.write(nginx_text)
 
 
 def deletenginxfile(instance_id):
-    os.remove("webapps/"+instance_id)
+    os.remove("webapps/" + instance_id)
 
 
 class IndexPageView(TemplateView):
@@ -104,7 +112,17 @@ class SpinnerView(TemplateView):
             nodeport = str(port)
         app_template1 = Template(app_template)
         server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
-        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport, "public_key": OIDC_RSA_PUBLIC_KEY, "server_address": server_address }))
+        result = app_template1.render(
+            template.Context(
+                {
+                    "webapp_name": requested_app.name,
+                    "webapp_id": random_app_id,
+                    "nodeport": nodeport,
+                    "public_key": OIDC_RSA_PUBLIC_KEY,
+                    "server_address": server_address,
+                }
+            )
+        )
         user_webapp_name = requested_app.name + "-" + random_app_id
         path = "juggler/media/deployments"
         if os.path.isdir(path):
@@ -158,10 +176,16 @@ class SpinnerView(TemplateView):
             application=curr_application,
             redirect_uri=url,
             claims={},
-            expires=datetime.now()+timedelta(hours=10),
-            scope="openid"
+            expires=curr_time + timedelta(hours=10),
+            scope="openid",
         )
-        data = {"url": url, "app_id": random_app_id, "client_id": curr_application.client_id, "client_secret": curr_application.client_secret, "code": tok}
+        data = {
+            "url": url,
+            "app_id": random_app_id,
+            "client_id": curr_application.client_id,
+            "client_secret": curr_application.client_secret,
+            "code": tok,
+        }
 
         return render(request, "pages/spinner.html", data)
 
@@ -205,10 +229,12 @@ class RestoreView(TemplateView):
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
         app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name
-        url = "http://localhost:8000/" + app_id + "/"
+        url = "/" + app_id + "/"
         app_template_1 = app_template.split("---")[1]
         app_template1 = Template(app_template_1)
-        result = app_template1.render(template.Context({"webapp_name": app_name, "webapp_id": app_id}))
+        result = app_template1.render(
+            template.Context({"webapp_name": app_name, "webapp_id": app_id})
+        )
         print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)
         create_deployment(apps_v1_api, result_1)
