@@ -138,7 +138,7 @@ spec:
         app: {{webapp_name}}-{{webapp_id}}
     spec:
       containers:
-        - image: registry.gitlab.com/simevo/webapp2/frontend:latest
+        - image: registry.gitlab.com/simevo/webapp2/frontend:7ad34a2-505677894
           name: {{webapp_name}}-{{webapp_id}}
           ports:
             - containerPort: 80
@@ -147,6 +147,8 @@ spec:
           env:
             - name: BASE_URL
               value: {{webapp_id}}
+            - name: PUBLIC_KEY
+              value: "{{public_key}}"
       restartPolicy: Always"""
 
 webapp2_proxy = """location /{{ random_app_id }}/ {
