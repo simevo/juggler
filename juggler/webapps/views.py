@@ -120,7 +120,7 @@ class SpinnerView(TemplateView):
 
         # os.remove(yaml_file)
 
-        url = "http://localhost:8000/" + random_app_id + "/"
+        url = "/" + random_app_id + "/"
 
         user = User.objects.all().get(id=user_id)
 
