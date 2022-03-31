@@ -93,7 +93,6 @@ Webapp.objects.create(
     duration_hour=1,
     template=demo_react_deployment,
     public_boolean=True,
-    selector="I don't know",
     proxy_template=demo_react_proxy,
 )
 Webapp.objects.create(
@@ -104,7 +103,6 @@ Webapp.objects.create(
     duration_hour=1,
     template=demo_react_deployment,
     public_boolean=False,
-    selector="I don't know",
     proxy_template=demo_react_proxy,
 )
 
@@ -149,6 +147,10 @@ spec:
           env:
             - name: BASE_URL
               value: {{webapp_id}}
+            - name: PUBLIC_KEY
+              value: "{{public_key}}"
+            - name: SERVER_ADDRESS
+              value: "{{server_address}}"
       restartPolicy: Always"""
 
 webapp2_proxy = """location /{{ random_app_id }}/ {
@@ -166,7 +168,6 @@ Webapp.objects.create(
     duration_hour=1,
     template=webapp2_deployment,
     public_boolean=True,
-    selector="I don't know",
     proxy_template=webapp2_proxy,
 )
 Webapp.objects.create(
@@ -177,7 +178,6 @@ Webapp.objects.create(
     duration_hour=1,
     template=webapp2_deployment,
     public_boolean=False,
-    selector="I don't know",
     proxy_template=webapp2_proxy,
 )
 Status.objects.create(id="STARTING", description="Instance is starting now")

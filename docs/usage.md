@@ -34,11 +34,23 @@ Now edit `~/.kube/config` to have relative references for `~/.minikube` in `clus
 
 After these config changes, verify that you can still connect to the k8s cluster with: `kubectl get po -A`.
 
+### App secrets
+
+Create a `secrets` directory, it should contain:
+
+- `oidc.key`: the private key for signing the OpenID Connect tokens (generate with `openssl genrsa -out secrets/oidc.key 4096`)
+
 ### Start Juggler
 
 To start Juggler locally, run:
 
     docker-compose -f local.yml up
+
+this command builds the images if required; to manualy force the rebuild (if dependencies have changed), launch:
+
+    docker-compose -f local.yml build
+
+**NOTE**: fron time to time, refresh the base images with: `docker pull python:3.9-slim-bullseye && docker pull nginx:1.21.6 && docker pull postgres:13.6 && docker pull adminer` and rebuild.
 
 ### Set up your users
 

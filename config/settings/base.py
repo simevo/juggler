@@ -4,6 +4,7 @@ Base settings to build other settings files upon.
 from pathlib import Path
 
 import environ
+from cryptography.hazmat.primitives import serialization
 
 ROOT_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # juggler/
@@ -64,6 +65,7 @@ DJANGO_APPS = [
     # "django.contrib.humanize", # Handy template tags
     "django.contrib.admin",
     "django.forms",
+    "oauth2_provider",
 ]
 THIRD_PARTY_APPS = [
     "crispy_forms",
@@ -97,7 +99,7 @@ AUTH_USER_MODEL = "users.User"
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-redirect-url
 LOGIN_REDIRECT_URL = "users:redirect"
 # https://docs.djangoproject.com/en/dev/ref/settings/#login-url
-LOGIN_URL = "account_login"
+LOGIN_URL = "/admin/login/"
 
 # PASSWORDS
 # ------------------------------------------------------------------------------
@@ -272,3 +274,24 @@ SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
 
 # Your stuff...
 # ------------------------------------------------------------------------------
+with open("/secrets/oidc.key", "r") as secret_file:
+    OIDC_RSA_PRIVATE_KEY = secret_file.read()
+private_key = serialization.load_pem_private_key(
+    OIDC_RSA_PRIVATE_KEY.encode(), password=None
+)
+public_key = private_key.public_key()
+pem = public_key.public_bytes(
+    encoding=serialization.Encoding.PEM,
+    format=serialization.PublicFormat.SubjectPublicKeyInfo,
+)
+OIDC_RSA_PUBLIC_KEY = pem.decode()
+OAUTH2_PROVIDER = {
+    "OIDC_ENABLED": True,
+    "OIDC_RSA_PRIVATE_KEY": OIDC_RSA_PRIVATE_KEY,
+    "SCOPES": {
+        "openid": "OpenID Connect scope",
+        # ... any other scopes that you use
+    },
+    "OAUTH2_VALIDATOR_CLASS": "juggler.oauth_validator.CustomOAuth2Validator",
+    # ... any other settings you want
+}
