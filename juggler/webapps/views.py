@@ -115,7 +115,7 @@ class SpinnerView(TemplateView):
         with open(yaml_file, "w") as fout:
             fout.write(result)
 
-        ip = env("MINIKUBE_IP")
+        ip = env("CLUSTER_IP")
         utils.create_from_yaml(k8s_client, yaml_file)
         createnginxfile(proxy_template, random_app_id, ip, nodeport)
 
