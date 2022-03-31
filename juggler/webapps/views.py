@@ -142,6 +142,7 @@ class SpinnerView(TemplateView):
         Application.objects.create(
             name=user_webapp_name,
             user=user,
+            client_id=random_app_id,
             authorization_grant_type=Application.GRANT_AUTHORIZATION_CODE,
             client_type=Application.CLIENT_PUBLIC,
             skip_authorization=True,
