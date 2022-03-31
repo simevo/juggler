@@ -3,6 +3,7 @@ import time
 import uuid
 from datetime import datetime, timedelta
 
+import pytz
 import yaml
 from django import template
 from django.shortcuts import render
@@ -143,7 +144,8 @@ class SpinnerView(TemplateView):
 
         user = User.objects.all().get(id=user_id)
 
-        curr_time = datetime.now()
+        curr_time = datetime.utcnow().replace(tzinfo=pytz.utc)
+
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
 
