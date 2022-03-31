@@ -103,7 +103,8 @@ class SpinnerView(TemplateView):
         else:
             nodeport = str(port)
         app_template1 = Template(app_template)
-        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport, "public_key": OIDC_RSA_PUBLIC_KEY, "server_address": 'http://localhost'}))
+        server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
+        result = app_template1.render(template.Context({"webapp_name": requested_app.name, "webapp_id": random_app_id, "nodeport": nodeport, "public_key": OIDC_RSA_PUBLIC_KEY, "server_address": server_address }))
         user_webapp_name = requested_app.name + "-" + random_app_id
         path = "juggler/media/deployments"
         if os.path.isdir(path):
