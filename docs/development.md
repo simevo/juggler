@@ -1,6 +1,8 @@
 # Juggler Developer Guide
 
-This guide is for those who want to hack on Juggler.
+This guide is for those who want to hack on Juggler. Before you start, install Juggler locally as per the [Local Install Guide](./local_installation.md).
+
+[[ TOC ]]
 
 ## Settings
 

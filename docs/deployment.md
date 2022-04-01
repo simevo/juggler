@@ -1,8 +1,12 @@
 # Juggler Deployment Guide
 
-The following details how to deploy this application.
+This document details how to deploy Juggler to production.
 
-**Sandbox** and **production** installs are supported only with [ansible](https://www.ansible.com/), minumun required version is 2.10.
+[[ TOC ]]
+
+## Preprequisites
+
+**Sandbox** and **production** installs are preferably done with [ansible](https://www.ansible.com/), minimum required version is 2.10.
 
 Ansible must be called with the [COLLECTIONS_PATH](https://docs.ansible.com/ansible/latest/reference_appendices/config.html#collections-paths) option set the directory where the collections are located (rather than in the default location `~/.ansible`).
 
@@ -34,6 +38,20 @@ Set up passwordless ssh access for user `root` to the target, then install ansib
 Launch the install with:
 
     ANSIBLE_COLLECTIONS_PATH="$PWD/ansible" ansible-playbook -i ansible/hosts ansible/sandbox.yml
+
+## Kubernetes cluster
+
+To run Juggler in production, you need to:
+
+- configure access to a real kubernetes cluster (ideally billed on a pay-per-pod fashion) for the `juggler` user
+
+- set up a non-ephemeral external IP address for your cluster (this must be saved in the `CLUSTER_IP` environment variable), example for GKC it would be [a regional static IP address](https://cloud.google.com/kubernetes-engine/docs/tutorials/configuring-domain-name-static-ip=
+
+- open the port range 30000-32767 on this public IP address, for example [for GKC you need to use the command](https://cloud.google.com/kubernetes-engine/docs/how-to/exposing-apps):
+
+      gcloud compute firewall-rules create test-node-port --project my-project-112233 --allow tcp:30000-32767
+
+With the real kubernetes cluster the pods hop between the nodes of the cluster, but the `NodePort` service makes them available from the configured external IP, each on a different port.
 
 ## Manual steps
 
@@ -82,7 +100,7 @@ Other stuff:
 
 Install `gcloud` tools as per https://cloud.google.com/sdk/docs/install#deb.
 
-Config k8s as per https://console.cloud.google.com/kubernetes/config.
+Configure k8s as per https://console.cloud.google.com/kubernetes/config.
 
 ## Galaxy dependencies
 

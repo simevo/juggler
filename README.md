@@ -30,13 +30,15 @@ Project home: https://gitlab.com/simevo/juggler
 
 - Lets superusers and staff users publish and manage the available secondary web-apps 
 
-- Using the [k8s API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/ via the [Python client library](https://github.com/kubernetes-client/python/):
+- Using the [k8s API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/) via the [Python client library](https://github.com/kubernetes-client/python/):
 
   - it spins short-lived k8s pods on demand for each user
   - it configures the cluster to expose the matching service
   - it manages the life-cycle of these deployments
 
 - Dynamically reconfigures nginx so that the service can be accessed from a sub-dir of the domain where Juggler itself is running.
+
+- Forwards to the secondary web-apps an OpenID Connect (OIDC) compliant JWT (JSON Web Token) that carries information on the authenticated user which can be used to control the access.
 
 ## Project structure
 
@@ -58,9 +60,19 @@ Project home: https://gitlab.com/simevo/juggler
 
 ## Getting Started
 
-To run Juggler locally, read the [User Guide](docs/usage.md).
+If you want to use Juggler, read the **user docs**:
 
-If you want to hack on this code, read the [Developer Guide](docs/development.md).
+- [System Administraton Guide](docs/admin.md) to learn how to manage an instance.
+
+- [User Guide](docs/usage.md), for the end-users
+
+If you are a developer or sysadmin, read the **technical docs**:
+
+- [Local Install Guide](docs/local_installation.md) to install Juggler locally
+
+- [Deployment Guide](docs/deployment.md) to install it in production
+
+- [Developer Guide](docs/development.md) to hack on this code.
 
 ## License
 
