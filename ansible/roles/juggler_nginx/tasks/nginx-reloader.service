@@ -1,0 +1,12 @@
+[Unit]
+Description=nginx-reloader
+After=multi-user.target
+
+[Service]
+Type=idle
+ExecStart=/usr/local/bin/nginxReloader.sh
+User=root
+WorkingDirectory=/srv/juggler
+
+[Install]
+WantedBy=multi-user.target

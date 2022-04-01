@@ -1,0 +1,4 @@
+---
+collections:
+- community.postgresql
+- nginxinc.nginx_core

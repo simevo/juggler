@@ -1,0 +1,33 @@
+---
+
+- name: install juggler_postgres dependencies
+  apt:
+    pkg: ['postgresql', 'python3-psycopg2']
+    state: present
+    update_cache: true
+
+- name: create juggler DB user
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: juggler
+    password: juggler
+
+- name: create the database
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: juggler
+    owner: juggler
+
+- name: grant user juggler access to the juggler database from ipv4 localhost using md5 authentication
+  community.postgresql.postgresql_pg_hba:
+    dest: /etc/postgresql/13/main/pg_hba.conf
+    contype: local
+    users: juggler
+    source: 127.0.0.1
+    databases: juggler
+    method: md5
+
+- name: restart postgresql service
+  command: systemctl restart postgresql.service

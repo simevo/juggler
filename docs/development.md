@@ -48,14 +48,6 @@ To run the tests, check your test coverage, and generate an HTML coverage report
 
 See [Live reloading and SASS compilation](http://cookiecutter-django.readthedocs.io/en/latest/live-reloading-and-sass-compilation.html).
 
-## Deployment
-
-The following details how to deploy this application.
-
-### Docker
-
-See detailed [cookiecutter-django Docker documentation](http://cookiecutter-django.readthedocs.io/en/latest/deployment-with-docker.html).
-
 ## Updating JavaScript dependencies
 
 JS and CSS dependencies are managed with `yarnpkg` and the files are put in place with `make` then checked into the repo.
