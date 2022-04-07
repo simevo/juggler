@@ -144,6 +144,7 @@ spec:
             - containerPort: 80
           resources: {}
           tty: true
+          imagePullPolicy: Always
           env:
             - name: BASE_URL
               value: {{webapp_id}}
