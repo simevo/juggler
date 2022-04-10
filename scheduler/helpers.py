@@ -1,0 +1,62 @@
+import os
+
+from django import template
+from kubernetes import client, config, utils
+
+config.load_kube_config()
+k8s_client = client.ApiClient()
+core_v1_api = client.CoreV1Api()
+apps_v1_api = client.AppsV1Api()
+delete_apps_v1_api = client.V1DeleteOptions()
+
+
+def create_deployment(deployment):
+    apps_v1_api.create_namespaced_deployment(body=deployment, namespace="default")
+
+
+def delete_deployment(DEPLOYMENT_NAME):
+    try:
+        apps_v1_api.delete_namespaced_deployment(
+            name=DEPLOYMENT_NAME,
+            namespace="default",
+            body=client.V1DeleteOptions(
+                propagation_policy="Foreground", grace_period_seconds=5
+            ),
+        )
+    except Exception:
+        print("exception while deleting deployment")
+
+
+def delete_nginx_file(instance_id):
+    try:
+        os.remove("webapps/" + instance_id)
+    except Exception:
+        print(instance_id + " file doesn't exist")
+
+
+def delete_service(appname):
+    try:
+        core_v1_api.delete_namespaced_service(
+            appname, namespace="default", body=delete_apps_v1_api
+        )
+    except Exception:
+        print("exception while deleting service")
+
+
+def create_nginx_file(instance_proxy, instance_id, minikube_ip, instance_port):
+    proxy_template_1 = template.Template(instance_proxy)
+    nginx_text = proxy_template_1.render(
+        template.Context(
+            {
+                "random_app_id": instance_id,
+                "minikube_ip": minikube_ip,
+                "nodeport": instance_port,
+            }
+        )
+    )
+    with open("webapps/" + instance_id, "w") as f:
+        f.write(nginx_text)
+
+
+def deploy(yaml_file):
+    utils.create_from_yaml(k8s_client, yaml_file)

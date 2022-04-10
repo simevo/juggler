@@ -9,55 +9,14 @@ from django import template
 from django.shortcuts import render
 from django.template import Template
 from django.views.generic import TemplateView
-from kubernetes import client, config, utils
 from oauth2_provider.models import Application, Grant
 from oauthlib.common import generate_token
 
 from config.settings.base import OIDC_RSA_PUBLIC_KEY, env
 from juggler.users.models import User
+from scheduler import helpers
 
 from .models import Instance, Status, Userapp, Webapp
-
-config.load_kube_config()
-k8s_client = client.ApiClient()
-core_v1_api = client.CoreV1Api()
-apps_v1_api = client.AppsV1Api()
-delete_apps_v1_api = client.V1DeleteOptions()
-
-
-def create_deployment(api, deployment):
-    # Create deployement
-    api.create_namespaced_deployment(body=deployment, namespace="default")
-
-
-def delete_deployment(api, DEPLOYMENT_NAME):
-    # Delete deployment
-    api.delete_namespaced_deployment(
-        name=DEPLOYMENT_NAME,
-        namespace="default",
-        body=client.V1DeleteOptions(
-            propagation_policy="Foreground", grace_period_seconds=5
-        ),
-    )
-
-
-def createnginxfile(instance_proxy, instance_id, minikube_ip, instance_port):
-    proxy_template_1 = Template(instance_proxy)
-    nginx_text = proxy_template_1.render(
-        template.Context(
-            {
-                "random_app_id": instance_id,
-                "minikube_ip": minikube_ip,
-                "nodeport": instance_port,
-            }
-        )
-    )
-    with open("webapps/" + instance_id, "w") as f:
-        f.write(nginx_text)
-
-
-def deletenginxfile(instance_id):
-    os.remove("webapps/" + instance_id)
 
 
 class IndexPageView(TemplateView):
@@ -95,10 +54,6 @@ class SpinnerView(TemplateView):
         proxy_template = requested_app.proxy_template
         user_id = request.user.id
 
-        # Configs can be set in Configuration class directly or using helper utility
-        config.load_kube_config()
-        k8s_client = client.ApiClient()
-
         random_app_id = str(uuid.uuid4())
         i = 30000
         while i < 32768:
@@ -135,8 +90,8 @@ class SpinnerView(TemplateView):
             fout.write(result)
 
         ip = env("CLUSTER_IP")
-        utils.create_from_yaml(k8s_client, yaml_file)
-        createnginxfile(proxy_template, random_app_id, ip, nodeport)
+        helpers.deploy(yaml_file)
+        helpers.create_nginx_file(proxy_template, random_app_id, ip, nodeport)
 
         # os.remove(yaml_file)
 
@@ -200,7 +155,7 @@ class DeleteView(TemplateView):
         requested_app = Instance.objects.all().get(id=app_id)
         data = {"pk": requested_app.id}
         requested_app.status = Status.objects.all().get(id="DEAD")
-        delete_deployment(apps_v1_api, requested_app.appname)
+        helpers.delete_deployment(requested_app.appname)
         time.sleep(5)
         requested_app.save()
         return render(request, "pages/delete_view.html", data)
@@ -214,10 +169,8 @@ class CompletelyDeleteView(TemplateView):
         requested_app = Instance.objects.all().get(id=app_id)
         data = {"id": requested_app.id}
         requested_app.delete()
-        core_v1_api.delete_namespaced_service(
-            requested_app.appname, namespace="default", body=delete_apps_v1_api
-        )
-        deletenginxfile(app_id)
+        helpers.delete_service(requested_app.appname)
+        helpers.delete_nginx_file(app_id)
         return render(request, "pages/completely_delete_view.html", data)
 
 
@@ -239,6 +192,6 @@ class RestoreView(TemplateView):
         )
         print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)
-        create_deployment(apps_v1_api, result_1)
+        helpers.create_deployment(result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)
