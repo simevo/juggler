@@ -94,6 +94,8 @@
                       text: $1.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
               include:
                 - /etc/nginx/webapps/*
+              custom_directives:
+                - if ( $host !~* ^saas.simevo.com$ ) { return 444; }
 
 - name: enable juggler nginx config
   file:
