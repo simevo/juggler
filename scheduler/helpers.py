@@ -60,3 +60,8 @@ def create_nginx_file(instance_proxy, instance_id, minikube_ip, instance_port):
 
 def deploy(yaml_file):
     utils.create_from_yaml(k8s_client, yaml_file)
+
+
+def get_nodeports():
+    ret = core_v1_api.list_service_for_all_namespaces(watch=False)
+    return [x.spec.ports[0].node_port for x in ret.items if x.spec.ports[0].node_port]
