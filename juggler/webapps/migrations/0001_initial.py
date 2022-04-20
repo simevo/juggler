@@ -27,6 +27,7 @@ class Migration(migrations.Migration):
                 ("ip", models.CharField(max_length=20)),
                 ("nodeport", models.IntegerField()),
                 ("appname", models.TextField(max_length=100)),
+                ("description", models.TextField()),
             ],
         ),
         migrations.CreateModel(
@@ -58,6 +59,7 @@ class Migration(migrations.Migration):
                 ("template", models.TextField()),
                 ("public_boolean", models.BooleanField()),
                 ("proxy_template", models.TextField()),
+                ("description", models.TextField()),
                 (
                     "user_apps",
                     models.ManyToManyField(

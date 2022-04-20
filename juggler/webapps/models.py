@@ -16,6 +16,7 @@ class Webapp(models.Model):
     public_boolean = models.BooleanField()
     proxy_template = models.TextField()
     user_apps = models.ManyToManyField(User, through="Instance")
+    description = models.TextField()
     # this function will be invoked when this model object is foreign key of other model(for example Employee model.).
 
     def __str__(self):
@@ -57,3 +58,4 @@ class Instance(models.Model):
     ip = models.CharField(max_length=20)
     nodeport = models.IntegerField()
     appname = models.TextField(max_length=100)
+    description = models.TextField()
