@@ -94,15 +94,21 @@ ANYMAIL = {}
 # LOGGING
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#logging
-# See https://docs.djangoproject.com/en/dev/topics/logging for
-# more details on how to customize your logging configuration.
-# A sample logging configuration. The only tangible logging
-# performed by this configuration is to send an email to
-# the site admins on every HTTP 500 error when DEBUG=False.
+# https://docs.djangoproject.com/en/dev/topics/logging/
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "filters": {"require_debug_false": {"()": "django.utils.log.RequireDebugFalse"}},
+    "filters": {
+        "require_debug_false": {"()": "django.utils.log.RequireDebugFalse"},
+        "time_throttled": {
+            "()": "juggler.timethrottledfilter.TimeThrottledFilter",
+            "quantity": 1,
+            "interval": 300,
+            "ignore_lines": [
+                ("django.request", "handle_uncaught_exception"),
+            ],
+        },
+    },
     "formatters": {
         "verbose": {
             "format": "%(levelname)s %(asctime)s %(module)s "
@@ -112,7 +118,7 @@ LOGGING = {
     "handlers": {
         "mail_admins": {
             "level": "ERROR",
-            "filters": ["require_debug_false"],
+            "filters": ["require_debug_false", "time_throttled"],
             "class": "django.utils.log.AdminEmailHandler",
         },
         "console": {
@@ -123,8 +129,8 @@ LOGGING = {
     },
     "root": {"level": "INFO", "handlers": ["console"]},
     "loggers": {
-        "django.request": {
-            "handlers": ["mail_admins"],
+        "django": {
+            "handlers": ["console", "mail_admins"],
             "level": "ERROR",
             "propagate": True,
         },
