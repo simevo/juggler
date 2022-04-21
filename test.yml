@@ -20,9 +20,5 @@ services:
 
   postgres:
     image: postgres:13.6
-    restart: unless-stopped
-    volumes:
-      - juggler_local_postgres_data:/var/lib/postgresql/data:Z
-      - juggler_local_postgres_data_backups:/backups:z
     env_file:
       - ./.envs/.local/.postgres
