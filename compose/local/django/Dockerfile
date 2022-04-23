@@ -11,6 +11,8 @@ ARG BUILD_ENVIRONMENT=local
 
 # Install apt packages
 RUN apt-get update && apt-get install --no-install-recommends -y \
+  # required to generate oidc.key
+  openssl \
   # dependencies for building Python packages
   build-essential \
   # psycopg2 dependencies
@@ -19,9 +21,11 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 # Requirements are installed here to ensure they will be cached.
 COPY ./requirements /.
 
-# Create Python Dependency and Sub-Dependency Wheels.
+# Create Python Dependency and Sub-Dependency Wheels. Generate oidc.key
 RUN pip wheel --wheel-dir /usr/src/app/wheels  \
-  -r ${BUILD_ENVIRONMENT}.txt
+  -r ${BUILD_ENVIRONMENT}.txt \
+  && mkdir /secrets \
+  && openssl genrsa -out /secrets/oidc.key 4096
 
 
 # Python 'run' stage
@@ -49,6 +53,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 # All absolute dir copies ignore workdir instruction. All relative dir copies are wrt to the workdir instruction
 # copy python dependency wheels from python-build-stage
 COPY --from=python-build-stage /usr/src/app/wheels  /wheels/
+# copy generated oidc.key
+COPY --from=python-build-stage /secrets/oidc.key /secrets/oidc.key
 
 # use wheels to install python dependencies
 RUN pip install --no-cache-dir --no-index --find-links=/wheels/ /wheels/* \
