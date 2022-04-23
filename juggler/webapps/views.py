@@ -1,4 +1,5 @@
 import os
+import random
 import time
 import uuid
 from datetime import datetime, timedelta
@@ -54,18 +55,17 @@ class SpinnerView(TemplateView):
         proxy_template = requested_app.proxy_template
         user_id = request.user.id
 
+        # choose a random node port which is not yet used
+        my_nodeports = [x.nodeport for x in Instance.objects.all()]
+        k8s_nodeports = helpers.get_nodeports()
+        nodeports = my_nodeports + k8s_nodeports
+        port = random.randrange(30000, 32768)
+        while port in nodeports:
+            port = random.randrange(30000, 32768)
+        nodeport = str(port)
+
         random_app_id = str(uuid.uuid4())
-        i = 30000
-        while i < 32768:
-            if Instance.objects.all().filter(nodeport=i):
-                i += 1
-            else:
-                port = i
-                break
-        if i == 32768:
-            print("NodePorts are Full!!! You have to delete some instances!!!")
-        else:
-            nodeport = str(port)
+
         app_template1 = Template(app_template)
         server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
         result = app_template1.render(
