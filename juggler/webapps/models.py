@@ -58,4 +58,3 @@ class Instance(models.Model):
     ip = models.CharField(max_length=20)
     nodeport = models.IntegerField()
     appname = models.TextField(max_length=100)
-    description = models.TextField()
