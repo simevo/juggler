@@ -279,40 +279,40 @@ SOCIALACCOUNT_LOGIN_ON_GET = True
 # Your stuff...
 # ------------------------------------------------------------------------------
 SOCIALACCOUNT_PROVIDERS = {
-    'google': {
-        'SCOPE': [
-            'profile',
-            'email',
+    "google": {
+        "SCOPE": [
+            "profile",
+            "email",
         ],
-        'AUTH_PARAMS': {
-            'access_type': 'online',
-        }
+        "AUTH_PARAMS": {
+            "access_type": "online",
+        },
     },
-    'github': {
-        'SCOPE': [
-            'user',
-            'repo',
-            'read:org',
+    "github": {
+        "SCOPE": [
+            "user",
+            "repo",
+            "read:org",
         ],
     },
-    'gitlab': {
-        'GITLAB_URL': 'https://your.gitlab.server.tld',
-        'SCOPE': ['api'],
+    "gitlab": {
+        "GITLAB_URL": "https://your.gitlab.server.tld",
+        "SCOPE": ["api"],
     },
-    'linkedin': {
-        'SCOPE': [
-            'r_basicprofile',
-            'r_emailaddress'
+    "linkedin": {
+        "SCOPE": [
+            "r_basicprofile",
+            "r_emailaddress"
         ],
-        'PROFILE_FIELDS': [
-            'id',
-            'first-name',
-            'last-name',
-            'email-address',
-            'picture-url',
-            'public-profile-url',
-        ]
-    }
+        "PROFILE_FIELDS": [
+            "id",
+            "first-name",
+            "last-name",
+            "email-address",
+            "picture-url",
+            "public-profile-url",
+        ],
+    },
 }
 
 
