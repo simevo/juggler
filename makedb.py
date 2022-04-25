@@ -98,7 +98,7 @@ Webapp.objects.create(
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="Demo-react",
+    name="Demo-react-Private",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
@@ -176,7 +176,7 @@ Webapp.objects.create(
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="Webapp2",
+    name="Webapp2-Private",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
