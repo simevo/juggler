@@ -19,7 +19,7 @@ urlpatterns = [
     path(
         "webapps/",
         WebappsView.as_view(template_name="pages/webapps.html"),
-        name="webapps"
+        name="webapps",
     ),
     path("o/", include("oauth2_provider.urls", namespace="oauth2_provider")),
     path(

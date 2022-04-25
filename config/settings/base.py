@@ -300,10 +300,7 @@ SOCIALACCOUNT_PROVIDERS = {
         "SCOPE": ["api"],
     },
     "linkedin": {
-        "SCOPE": [
-            "r_basicprofile",
-            "r_emailaddress"
-        ],
+        "SCOPE": ["r_basicprofile", "r_emailaddress"],
         "PROFILE_FIELDS": [
             "id",
             "first-name",
