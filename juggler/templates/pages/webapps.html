@@ -38,7 +38,9 @@
             </div>
             <div class="row">
                 <div class="d-flex flex-column" style="margin-top: 50px;">
+                    {% if reserved_app_list %}
                     <h1>Private apps:</h1>
+                    {% endif %}
                     {% for item in reserved_app_list %}
                     <div class="card" style="margin-top: 20px;">
                         <div class="card-body">
