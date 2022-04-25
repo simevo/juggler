@@ -9,9 +9,9 @@ from juggler.webapps.views import (
     CompletelyDeleteView,
     DeleteView,
     IndexPageView,
-    WebappsView,
     RestoreView,
     SpinnerView,
+    WebappsView,
 )
 
 urlpatterns = [
