@@ -40,10 +40,10 @@
 
   </head>
 
-  <body>
-
+  <body >
+    <div style="min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;">
     <div class="mb-1">
-      <nav class="navbar navbar-expand-md navbar-light bg-light">
+      <nav class="navbar navbar-expand-md navbar-dark" style="background-color: #2f7878;">
         <div class="container-fluid">
           <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -52,23 +52,27 @@
             <img src="{% static 'images/juggler.svg' %}" alt="" width="30" height="30">
           </a>
 
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
+          <div class="collapse navbar-collapse d-flex justify-content-between" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto d-flex">
               <li class="nav-item active">
-                <a class="nav-link" href="{% url 'home' %}">Home <span class="visually-hidden">(current)</span></a>
+                <a class="nav-link" href="{% url 'home' %}">simevo SaaS <span class="visually-hidden">(current)</span></a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="{% url 'about' %}">About</a>
               </li>
+            </ul>
+            <ul class="navbar-nav mr-auto">
               {% if request.user.is_authenticated %}
-                <li class="nav-item">
+              <div class="d-flex flex-column">
+                <li class="nav-item d-flex justify-content-end">
                   {# URL provided by django-allauth/account/urls.py #}
-                  <a class="nav-link" href="{% url 'users:detail' request.user.username  %}">{% translate "My Profile" %}</a>
+                  <div class="nav-link" style="padding: 0; color: #9ebdbd;">Welcome, <a href="{% url 'users:detail' request.user.username  %}" style="color: #dddddd;">{{ request.user.username }}</a></div>
                 </li>
                 <li class="nav-item">
                   {# URL provided by django-allauth/account/urls.py #}
-                  <a class="nav-link" href="{% url 'account_logout' %}">{% translate "Sign Out" %}</a>
+                  <div class="nav-link" style="padding: 0; color: #9ebdbd;">Technical, Polisim, Deployers | <a href="{% url 'account_logout' %}" style="color: #dddddd;">Logout</a></div>
                 </li>
+              </div>
               {% else %}
                 {% if ACCOUNT_ALLOW_REGISTRATION %}
               <li class="nav-item">
@@ -104,6 +108,14 @@
       {% endblock content %}
 
     </div> <!-- /container -->
+    <footer class="text-center text-lg-start" style="bottom: 0; width: 100%;">
+      <!-- Copyright -->
+      <div class="text-center p-3" style="background-color: #246061;">
+        Juggler 0.0.1+caaaa12 - Copyright @ 2022 simevo s.r.l
+      </div>
+      <!-- Copyright -->
+    </footer>
+    </div>
 
     {% block modal %}{% endblock modal %}
 
@@ -116,5 +128,6 @@
     </script>
     {% endcomment %}
     {% endblock inline_javascript %}
+    
   </body>
 </html>

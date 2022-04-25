@@ -87,7 +87,7 @@ demo_react_proxy = """location /{{ random_app_id }}/ {
 
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="demo-react-public",
+    name="Demo-react",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
@@ -98,7 +98,7 @@ Webapp.objects.create(
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="demo-react-private",
+    name="Demo-react",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
@@ -165,7 +165,7 @@ webapp2_proxy = """location /{{ random_app_id }}/ {
 
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="webapp2-public",
+    name="Webapp2",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
@@ -176,7 +176,7 @@ Webapp.objects.create(
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="webapp2-private",
+    name="Webapp2",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
@@ -269,7 +269,7 @@ location /{{ random_app_id }}/mqtt/ {
 
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="polisim-private",
+    name="Polisim",
     icon="icons/logo_polisim1.png",
     url="https://gitlab.com/simevo/polisim",
     duration_hour=1,
