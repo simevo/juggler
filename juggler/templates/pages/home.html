@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <div class="container">
             <div class="d-flex flex-column" style="margin-top: 50px;">
+                {% if instance_list %}
                 <h1>Your deployed apps:</h1>
+                {% endif %}
                 {% for item in instance_list %}
                 <div class="card" style="margin-top: 20px;">
                     <div class="card-body">
@@ -43,7 +45,9 @@
             </div>
             {% if request.user.is_superuser or request.user.is_staff %}
             <div class="d-flex flex-column" style="margin-top: 30px;">
+                {% if undo_list %}
                 <h1>Undo:</h1>
+                {% endif %}
                 {% for item in undo_list %}
                 <div class="card" style="margin-top: 20px;">
                     <div class="card-body">
