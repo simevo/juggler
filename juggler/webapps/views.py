@@ -103,7 +103,6 @@ class SpinnerView(TemplateView):
 
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
-        description = requested_app.description
 
         status_alive = Status.objects.all().get(id="ALIVE")
         Instance.objects.create(
