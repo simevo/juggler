@@ -31,14 +31,13 @@
             headers: {
                 'Cache-Control': 'no-cache',
                 'Content-Type': 'application/x-www-form-urlencoded',
-                'Set-Cookie': 'SameSite=Strict; Secure'
             },
             body: formBody
             })
             .then(response => response.text())
             .then(data => {
                 console.log(JSON.parse(data).id_token);
-                document.cookie = "juggler_token=" + JSON.parse(data).id_token + "; path=/{{app_id}}/";
+                document.cookie = "juggler_token=" + JSON.parse(data).id_token + "; path=/{{app_id}}/" + "; SameSite=Strict";
             });
             const waittime = setInterval(function(){
                 fetch("{{url}}")
