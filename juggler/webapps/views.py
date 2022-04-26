@@ -89,7 +89,7 @@ class SpinnerView(TemplateView):
         result = app_template1.render(
             template.Context(
                 {
-                    "webapp_name": requested_app.name,
+                    "webapp_name": requested_app.name.lower(),
                     "webapp_id": random_app_id,
                     "nodeport": nodeport,
                     "public_key": OIDC_RSA_PUBLIC_KEY,
@@ -97,7 +97,7 @@ class SpinnerView(TemplateView):
                 }
             )
         )
-        user_webapp_name = requested_app.name + "-" + random_app_id
+        user_webapp_name = requested_app.name.lower() + "-" + random_app_id
         path = "juggler/media/deployments"
         if os.path.isdir(path):
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
