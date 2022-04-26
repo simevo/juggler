@@ -52,24 +52,6 @@ class IndexPageView(TemplateView):
         return render(request, "pages/home.html", data)
 
 
-class WebappsView(TemplateView):
-
-    template_name = "pages/webapps.html"
-
-    def get(self, request):
-        public_app_list = Webapp.objects.filter(public_boolean=True)
-        reserved_userapps = Userapp.objects.filter(user_id=request.user.id)
-        reserved_app_list = []
-        for reserved_userapp in reserved_userapps:
-            reserved_app_list.append(Webapp.objects.get(id=reserved_userapp.webapp_id))
-
-        data = {
-            "public_app_list": public_app_list,
-            "reserved_app_list": reserved_app_list,
-        }
-        return render(request, "pages/webapps.html", data)
-
-
 class SpinnerView(TemplateView):
 
     template_name = "pages/spinner.html"

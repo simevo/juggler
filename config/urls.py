@@ -12,16 +12,10 @@ from juggler.webapps.views import (
     IndexPageView,
     RestoreView,
     SpinnerView,
-    WebappsView,
 )
 
 urlpatterns = [
     path("", IndexPageView.as_view(template_name="pages/home.html"), name="home"),
-    path(
-        "webapps/",
-        WebappsView.as_view(template_name="pages/webapps.html"),
-        name="webapps",
-    ),
     path("o/", include("oauth2_provider.urls", namespace="oauth2_provider")),
     path(
         "spinner/<str:pk>",
