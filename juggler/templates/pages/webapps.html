@@ -19,7 +19,7 @@
                                     <div class="d-flex flex-column">
                                         <div><h3><strong>{{ item.name }} ({{ item.id }})</strong></h3></div>
                                         <div><h4>{{ item.description }}</h4></div>
-                                        <div style="padding-top: 13px"><h5><a href={{item.url}}>{{ item.url }}</a></h5></div>
+                                        <div style="padding-top: 13px"><h5><a target="_blank" href={{item.url}}>{{ item.url }}</a></h5></div>
                                     </div>
                                 </div>
                                 {% if request.user.is_superuser or request.user.is_staff %}
