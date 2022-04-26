@@ -20,6 +20,14 @@ from scheduler import helpers
 from .models import Instance, Status, Userapp, Webapp
 
 
+class AboutPageView(TemplateView):
+
+    template_name = "pages/about.html"
+
+    def get(self, request):
+        return render(request, "pages/about.html",)
+
+
 class IndexPageView(TemplateView):
 
     template_name = "pages/home.html"
