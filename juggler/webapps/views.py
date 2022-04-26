@@ -209,12 +209,17 @@ class RestoreView(TemplateView):
         requested_app.status = Status.objects.all().get(id="ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
-        app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name
+        app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name.lower()
         url = "/" + app_id + "/"
         app_template_1 = app_template.split("---")[1]
         app_template1 = Template(app_template_1)
+        server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
         result = app_template1.render(
-            template.Context({"webapp_name": app_name, "webapp_id": app_id})
+            template.Context({
+                "webapp_name": app_name,
+                "webapp_id": app_id,
+                "public_key": OIDC_RSA_PUBLIC_KEY,
+                "server_address": server_address})
         )
         print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)
