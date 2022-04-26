@@ -30,7 +30,8 @@
             method: 'POST',
             headers: {
                 'Cache-Control': 'no-cache',
-                'Content-Type': 'application/x-www-form-urlencoded'
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Set-Cookie': 'SameSite=None; Secure'
             },
             body: formBody
             })
