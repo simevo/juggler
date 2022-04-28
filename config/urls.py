@@ -6,6 +6,7 @@ from django.urls import include, path
 from django.views import defaults as default_views
 
 from juggler.webapps.views import (
+    AboutPageView,
     CompletelyDeleteView,
     DeleteView,
     IndexPageView,
@@ -37,7 +38,7 @@ urlpatterns = [
         name="restore",
     ),
     path(
-        "about/", IndexPageView.as_view(template_name="pages/about.html"), name="about"
+        "about/", AboutPageView.as_view(template_name="pages/about.html"), name="about"
     ),
     # Django Admin, use {% url 'admin:index' %}
     path(settings.ADMIN_URL, admin.site.urls),

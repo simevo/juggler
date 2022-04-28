@@ -58,6 +58,7 @@ class Migration(migrations.Migration):
                 ("template", models.TextField()),
                 ("public_boolean", models.BooleanField()),
                 ("proxy_template", models.TextField()),
+                ("description", models.TextField()),
                 (
                     "user_apps",
                     models.ManyToManyField(

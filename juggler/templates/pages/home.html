@@ -5,132 +5,178 @@
 {% block content %}
 
     {% if request.user.is_authenticated %}
-
-        {% trans 'Your username is' %} <b>{{ request.user.username }}</b>.
         <div class="container">
-            <div class="row">
-                <div class="col">
-                    <h1>Public Projects</h1>
-                    <table class="table table-striped table-hover">
-                    <thead>
-                        <th>#</th>
-                        <th>name</th>
-                        <th>icon</th>
-                        <th>deploy</th>
-                    </thead>
-
-                    {% for item in public_app_list %}
-                    <tbody>
-                    <td><strong>{{ item.id }} </strong></td>
-                    <td><strong>{{ item.name }}</strong></td>
-                    <td><strong><img src="static{{ item.icon.url }}" width="100" height="100"></strong></td>
-                    <td>
-                        <form action="{% url 'spinner' item.id %}" method="get">
-                            {% csrf_token %}
-                            <input type="submit" class="btn btn-primary" value="Deploy" name="mybtn">
-                        </form>
-                    </td>
-                    </tbody>
-                    {% endfor %}
-                    </table>
-                <div>
-                <div class="col">
-                    <h1>Reserved Projects</h1>
-                    <table class="table table-striped table-hover">
-                    <thead>
-                        <th>#</th>
-                        <th>name</th>
-                        <th>icon</th>
-                        <th>deploy</th>
-                    </thead>
-
-                    {% for item in reserved_app_list %}
-                    <tbody>
-                    <td><strong>{{ item.id }} </strong></td>
-                    <td><strong>{{ item.name }}</strong></td>
-                    <td><strong><img src="static{{ item.icon.url }}" width="100" height="100"></strong></td>
-                    <td>
-                        <form action="{% url 'spinner' item.id %}" method="get">
-                            {% csrf_token %}
-                            <input type="submit" class="btn btn-primary" value="Deploy" name="mybtn">
-                        </form>
-                    </td>
-                    </tbody>
-                    {% endfor %}
-                    </table>
-                <div>
-            </div>
-            <div class="row">
-                <div class="col">
-                    <h1>Instances</h1>
-                    <table class="table table-striped table-hover">
-                    <thead>
-                        <th>#</th>
-                        <th>name</th>
-                        <th>status</th>
-                        <th>link</th>
-                        {% if request.user.is_superuser or request.user.is_staff %}
-                        <th>delete</th>
-                        {% endif %}
-                    </thead>
-
-                    {% for item in instance_list %}
-                    <tbody>
-                        <td><strong>{{ item.id }} </strong></td>
-                        <td><strong>{{ item.appname }} </strong></td>
-                        <td><strong>{{ item.status_id }}</strong></td>
-                        <td><strong><a href="/{{item.id}}/">connect</a></strong></td>
-                        {% if request.user.is_superuser or request.user.is_staff %}
-                        <td>
-                            <form action="{% url 'delete_view' item.id %}" method="get">
-                                {% csrf_token %}
-                                <input type="submit" class="btn btn-warning" value="Delete" name="mybtn">
-                            </form>
-                        </td>
-                        {% endif %}
-                    </tbody>
-                    {% endfor %}
-                    </table>
-                </div>
-                {% if request.user.is_superuser or request.user.is_staff %}
-                <div class="col">
-                    <h1>Undo</h1>
-                    <table class="table table-striped table-hover">
-                    <thead>
-                        <th>#</th>
-                        <th>name</th>
-                        <th>status</th>
-                        <th>nodeport</th>
-                        <th>delete</th>
-                        <th>restore</th>
-                    </thead>
-
-                    {% for item in undo_list %}
-                    <tbody>
-                        <td><strong>{{ item.id }} </strong></td>
-                        <td><strong>{{ item.appname }} </strong></td>
-                        <td><strong>{{ item.status_id }}</strong></td>
-                        <td><strong><a href="/{{item.id}}/">can't connect</a></strong></td>
-                        <td>
-                            <form action="{% url 'completely_delete_view' item.id %}" method="get">
-                                {% csrf_token %}
-                                <input type="submit" class="btn btn-danger" value="Delete" name="mybtn">
-                            </form>
-                        </td>
-                        <td>
-                            <form action="{% url 'restore' item.id %}" method="get">
-                                {% csrf_token %}
-                                <input type="submit" class="btn btn-secondary" value="Restore" name="mybtn">
-                            </form>
-                        </td>
-                    </tbody>
-                    {% endfor %}
-                    </table>
-                </div>
+            <div class="d-flex flex-column" style="margin-top: 50px;">
+                {% if instance_list %}
+                <h1>Your deployed apps:</h1>
                 {% endif %}
+                {% for item in instance_list %}
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex">
+                                <div class="d-flex flex-column">
+                                    <div class="d-flex" style="padding-right: 20px;"><a href="/{{item.id}}/"><img src="static{{ item.webapp.icon.url }}" alt="app logo" width="100" height="100"></a></div>
+                                    <div class="d-flex justify-content-center" style="padding-right: 20px;"><h5>{{item.status_id}}</h5></div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <div><h3><strong>{{ item.webapp.name }} ({{ item.id }})</strong></h3></div>
+                                    <div><h4>{{ item.webapp.description }}</h4></div>
+                                    <div style="padding-top: 13px"><h5><a target="_blank" href={{item.webapp.url}}>{{ item.webapp.url }}</a></h5></div>
+                                </div>
+                            </div>
+                            {% if request.user.is_superuser or request.user.is_staff %}
+                            <div class="d-flex align-items-center">
+                                <form action="{% url 'delete_view' item.id %}" method="get">
+                                    {% csrf_token %}
+                                    <input type="submit" class="btn btn-warning btn-lg" value="Delete" name="mybtn">
+                                </form>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="d-flex">
+                <button class="btn" data-bs-toggle="modal" data-bs-target="#myModal" style="margin-top: 20px; background-color: #2f7878; width: 180px; color: white"><i class="fa fa-plus" style="color: black;"></i>
+                    Deploy a new app
+                </button>
+            </div>
+            {% if request.user.is_superuser or request.user.is_staff %}
+            <div class="d-flex flex-column" style="margin-top: 30px;">
+                {% if undo_list %}
+                <h1>Undo:</h1>
+                {% endif %}
+                {% for item in undo_list %}
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex">
+                                <div class="d-flex flex-column">
+                                    <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.webapp.icon.url }}" alt="app logo" width="100" height="100"></div>
+                                    <div class="d-flex justify-content-center" style="padding-right: 20px;"><h5>{{item.status_id}}</h5></div>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <div><h3><strong>{{ item.webapp.name }} ({{ item.id }})</strong></h3></div>
+                                    <div><h4>{{ item.webapp.description }}</h4></div>
+                                    <div style="padding-top: 13px"><h5><a href={{item.webapp.url}}>{{ item.webapp.url }}</a></h5></div>
+                                </div>
+                            </div>
+                            {% if request.user.is_superuser or request.user.is_staff %}
+                            <div class="d-flex align-items-center">
+                                <form action="{% url 'completely_delete_view' item.id %}" method="get">
+                                    {% csrf_token %}
+                                    <input type="submit" class="btn btn-danger btn-lg" value="Delete" name="mybtn">
+                                </form>
+                                <form action="{% url 'restore' item.id %}" method="get">
+                                    {% csrf_token %}
+                                    <input style="margin-left: 10px;" type="submit" class="btn btn-secondary btn-lg" value="Restore" name="mybtn">
+                                </form>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- The Modal -->
+            <div class="modal fade" id="myModal">
+                <div class="modal-dialog" style="max-width: 850px;">
+                <div class="modal-content">
+            
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                    <h2 class="modal-title">DEPLOY NEW APPS!</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+            
+                    <!-- Modal body -->
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="d-flex flex-column" style="margin-top: 0px;">
+                                <h3>PUBLIC APPS:</h3>
+                                {% for item in public_app_list %}
+                                <div class="card" style="margin-top: 20px;">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="d-flex">
+                                                <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.icon.url }}" alt="app logo" width="100" height="100"></div>
+                                                <div class="d-flex flex-column">
+                                                    <div><h4><strong>{{ item.name }} ({{ item.id }})</strong></h4></div>
+                                                    <div><h5>{{ item.description }}</h5></div>
+                                                    <div style="padding-top: 13px"><h6><a target="_blank" href={{item.url}}>{{ item.url }}</a></h6></div>
+                                                </div>
+                                            </div>
+                                            {% if request.user.is_superuser or request.user.is_staff %}
+                                            <div class="d-flex align-items-center">
+                                                <form method="get" action="{% url 'spinner' item.id %}">
+                                                    {% csrf_token %}
+                                                    <input type="submit" class="btn btn-primary btn-lg" value="Deploy" name="mybtn">
+                                                </form>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="d-flex flex-column" style="margin-top: 50px;">
+                                {% if reserved_app_list %}
+                                <h3>PRIVATE APPS:</h3>
+                                {% endif %}
+                                {% for item in reserved_app_list %}
+                                <div class="card" style="margin-top: 20px;">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="d-flex">
+                                                <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.icon.url }}" alt="app logo" width="100" height="100"></div>
+                                                <div class="d-flex flex-column">
+                                                    <div><h4><strong>{{ item.name }} ({{ item.id }})</strong></h4></div>
+                                                    <div><h5>{{ item.description }}</h5></div>
+                                                    <div style="padding-top: 13px"><h6><a href={{item.url}}>{{ item.url }}</a></h6></div>
+                                                </div>
+                                            </div>
+                                            {% if request.user.is_superuser or request.user.is_staff %}
+                                            <div class="d-flex align-items-center">
+                                                <form action="{% url 'spinner' item.id %}" method="get">
+                                                    {% csrf_token %}
+                                                    <input type="submit" class="btn btn-primary btn-lg" value="Deploy" name="mybtn">
+                                                </form>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Modal footer -->
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    </div>
+            
+                </div>
+                </div>
             </div>
         </div>
-
+        <script>
+            window.addEventListener( "pageshow", function ( event ) {
+                var historyTraversal = event.persisted || 
+                                        ( typeof window.performance != "undefined" && 
+                                            window.performance.navigation.type === 2 );
+                if ( historyTraversal ) {
+                    // Handle page restore.
+                    window.location.reload();
+                }
+            });
+        </script>
     {% else %}
 
         {% trans 'You are a guest.' %}

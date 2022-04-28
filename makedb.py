@@ -87,23 +87,25 @@ demo_react_proxy = """location /{{ random_app_id }}/ {
 
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="demo-react-public",
+    name="Demo-react",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
     template=demo_react_deployment,
     public_boolean=True,
     proxy_template=demo_react_proxy,
+    description="Demo react app, implements a simple full-page calculator.",
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="demo-react-private",
+    name="Demo-react-Private",
     icon="icons/demo-react.ico",
     url="https://gitlab.com/simevo/demo-react",
     duration_hour=1,
     template=demo_react_deployment,
     public_boolean=False,
     proxy_template=demo_react_proxy,
+    description="Demo react app, implements a simple full-page calculator.",
 )
 
 webapp2_deployment = """apiVersion: v1
@@ -163,24 +165,120 @@ webapp2_proxy = """location /{{ random_app_id }}/ {
 
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="webapp2-public",
+    name="Webapp2",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
     template=webapp2_deployment,
     public_boolean=True,
     proxy_template=webapp2_proxy,
+    description="Demo vuejs app, demonstrates table, tabs, accordion and Sankey chart.",
 )
 Webapp.objects.create(
     id=uuid.uuid4(),
-    name="webapp2-private",
+    name="Webapp2-Private",
     icon="icons/vue_app2.ico",
     url="https://gitlab.com/simevo/webapp2",
     duration_hour=1,
     template=webapp2_deployment,
     public_boolean=False,
     proxy_template=webapp2_proxy,
+    description="Demo vuejs app, demonstrates table, tabs, accordion and Sankey chart.",
 )
+
+polisim_deployment = """apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: {{nodeport}}
+  selector:
+    app: {{webapp_name}}-{{webapp_id}}
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{webapp_name}}-{{webapp_id}}
+  name: {{webapp_name}}-{{webapp_id}}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{webapp_name}}-{{webapp_id}}
+  template:
+    metadata:
+      labels:
+        app: {{webapp_name}}-{{webapp_id}}
+    spec:
+      containers:
+        - image: gitlab.simevo.com:5050/simevo/polisim/frontend:latest
+          name: {{webapp_name}}-frontend-{{webapp_id}}
+          ports:
+            - containerPort: 80
+          resources: {}
+          tty: true
+          imagePullPolicy: Always
+          env:
+            - name: BASE_URL
+              value: {{webapp_id}}
+            - name: MQTT_HOST
+              value: localhost
+            - name: BACKEND_HOST
+              value: localhost
+        - image: gitlab.simevo.com:5050/simevo/polisim/backend:latest
+          name: {{webapp_name}}-backend-{{webapp_id}}
+          resources: {}
+          tty: true
+          imagePullPolicy: Always
+          env:
+            - name: BASE_URL
+              value: {{webapp_id}}
+            - name: MQTT_HOST
+              value: localhost
+            - name: WEBSOCKETS_PROTOCOL
+              value: wss
+            - name: HOSTNAME_AND_PORT
+              value: saas.simevo.com
+        - image: gitlab.simevo.com:5050/simevo/polisim/mqtt:latest
+          name: {{webapp_name}}-mqtt-{{webapp_id}}
+          resources: {}
+          imagePullPolicy: Always
+      imagePullSecrets:
+        - name: regcred
+      restartPolicy: Always"""
+
+polisim_proxy = """location /{{ random_app_id }}/ {
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/;
+  proxy_redirect default;
+}
+location /{{ random_app_id }}/mqtt/ {
+  proxy_pass http://{{ minikube_ip }}:{{ nodeport }}/{{ random_app_id }}/mqtt/;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+}"""
+
+Webapp.objects.create(
+    id=uuid.uuid4(),
+    name="Polisim",
+    icon="icons/logo_polisim1.png",
+    url="https://gitlab.com/simevo/polisim",
+    duration_hour=1,
+    template=polisim_deployment,
+    public_boolean=False,
+    proxy_template=polisim_proxy,
+    description="""Educational Operator Training System (OTS) for the real-time simulation of emergency scenarios for an intensified process of treatment of VOC-containing fumes. Based on a MATLAB® model integrated in an open simulation architecture for OTS, Soft Sensors and Parallel Simulation applications.""",
+)
+
 Status.objects.create(id="STARTING", description="Instance is starting now")
 Status.objects.create(id="ALIVE", description="Instance is alive")
 Status.objects.create(id="DEAD", description="Instance is dead")

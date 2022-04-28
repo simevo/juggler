@@ -73,6 +73,10 @@ THIRD_PARTY_APPS = [
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
+    "allauth.socialaccount.providers.github",
+    "allauth.socialaccount.providers.gitlab",
+    "allauth.socialaccount.providers.google",
+    "allauth.socialaccount.providers.linkedin_oauth2",
 ]
 
 LOCAL_APPS = [
@@ -269,10 +273,46 @@ ACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSignupForm"}
 SOCIALACCOUNT_ADAPTER = "juggler.users.adapters.SocialAccountAdapter"
 # https://django-allauth.readthedocs.io/en/latest/forms.html
 SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
+SOCIALACCOUNT_LOGIN_ON_GET = True
 
 
 # Your stuff...
 # ------------------------------------------------------------------------------
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        "SCOPE": [
+            "profile",
+            "email",
+        ],
+        "AUTH_PARAMS": {
+            "access_type": "online",
+        },
+    },
+    "github": {
+        "SCOPE": [
+            "user",
+            "repo",
+            "read:org",
+        ],
+    },
+    "gitlab": {
+        "GITLAB_URL": "https://your.gitlab.server.tld",
+        "SCOPE": ["api"],
+    },
+    "linkedin": {
+        "SCOPE": ["r_basicprofile", "r_emailaddress"],
+        "PROFILE_FIELDS": [
+            "id",
+            "first-name",
+            "last-name",
+            "email-address",
+            "picture-url",
+            "public-profile-url",
+        ],
+    },
+}
+
+
 with open("/secrets/oidc.key", "r") as secret_file:
     OIDC_RSA_PRIVATE_KEY = secret_file.read()
 private_key = serialization.load_pem_private_key(

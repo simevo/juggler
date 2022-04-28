@@ -24,10 +24,32 @@
   </p>
 
   <div class="socialaccount_ballot">
-
-    <ul class="socialaccount_providers">
-      {% include "socialaccount/snippets/provider_list.html" with process="login" %}
-    </ul>
+    <div class="d-flex flex-column">
+      <div class="d-flex justify-content-between">
+        <div class="w-50">
+          <a class="btn btn-block btn-social btn-google" href="/accounts/google/login/?process=login">
+            <span class="fa fa-google"></span> Sign in with Google
+          </a>
+        </div>
+        <div class="w-50">
+          <a class="btn btn-block btn-social btn-linkedin" href="/accounts/linkedin_oauth2/login/?process=login">
+            <span class="fa fa-linkedin"></span> Sign in with LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between" style="padding-top: 10px;">
+        <div class="w-50">
+          <a class="btn btn-block btn-social btn-github" href="/accounts/github/login/?process=login">
+            <span class="fa fa-github"></span> Sign in with GitHub
+          </a>
+        </div>
+        <div class="w-50">
+          <a class="btn btn-block btn-social btn-github" href="/accounts/gitlab/login/?process=login">
+            <span class="fa fa-gitlab"></span> Sign in with GitLab
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div class="login-or">{% translate "or" %}</div>
 
