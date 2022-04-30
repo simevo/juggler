@@ -1,0 +1,374 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-04-30 17:57+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: juggler/templates/account/account_inactive.html:5
+#: juggler/templates/account/account_inactive.html:8
+msgid "Account Inactive"
+msgstr "Utente inattivo"
+
+#: juggler/templates/account/account_inactive.html:10
+msgid "This account is inactive."
+msgstr "Questo utente è inattivo"
+
+#: juggler/templates/account/email.html:7
+msgid "Account"
+msgstr "Utente"
+
+#: juggler/templates/account/email.html:10
+msgid "E-mail Addresses"
+msgstr "Indirizzi E-mail"
+
+#: juggler/templates/account/email.html:13
+msgid "The following e-mail addresses are associated with your account:"
+msgstr "I seguenti Indirizzi e-mail sono associati col tuo utente"
+
+#: juggler/templates/account/email.html:27
+msgid "Verified"
+msgstr "Verificato"
+
+#: juggler/templates/account/email.html:29
+msgid "Unverified"
+msgstr "Non verificato"
+
+#: juggler/templates/account/email.html:31
+msgid "Primary"
+msgstr "Primario"
+
+#: juggler/templates/account/email.html:37
+msgid "Make Primary"
+msgstr "Rendi primario"
+
+#: juggler/templates/account/email.html:38
+msgid "Re-send Verification"
+msgstr "Riinvia la verifica"
+
+#: juggler/templates/account/email.html:39
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: juggler/templates/account/email.html:46
+msgid "Warning:"
+msgstr "Attenzione:"
+
+#: juggler/templates/account/email.html:46
+msgid ""
+"You currently do not have any e-mail address set up. You should really add "
+"an e-mail address so you can receive notifications, reset your password, etc."
+msgstr ""
+"Al momento non hai alcun indirizzo e-mail impostato. Dovresti davvero "
+"aggiungere un indirizzo e-mail per ricevere notifiche, reimpostare la tua "
+"password, etc."
+
+#: juggler/templates/account/email.html:51
+msgid "Add E-mail Address"
+msgstr "Aggiungi indirizzo E-mail"
+
+#: juggler/templates/account/email.html:56
+msgid "Add E-mail"
+msgstr "Aggiungi E-mail"
+
+#: juggler/templates/account/email.html:66
+msgid "Do you really want to remove the selected e-mail address?"
+msgstr "Vuoi davvero rimuovere l'indirizzo e-mail selezionato?"
+
+#: juggler/templates/account/email_confirm.html:6
+#: juggler/templates/account/email_confirm.html:10
+msgid "Confirm E-mail Address"
+msgstr "Conferma l'indirizzo E-mail"
+
+#: juggler/templates/account/email_confirm.html:16
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail "
+"address for user %(user_display)s."
+msgstr ""
+"Per favore conferma che <a href=\"mailto:%(email)s\">%(email)s</a> è un "
+"indirizzo e-mail per l'utente %(user_display)s."
+
+#: juggler/templates/account/email_confirm.html:20
+msgid "Confirm"
+msgstr "Conferma"
+
+#: juggler/templates/account/email_confirm.html:27
+#, python-format
+msgid ""
+"This e-mail confirmation link expired or is invalid. Please <a href="
+"\"%(email_url)s\">issue a new e-mail confirmation request</a>."
+msgstr ""
+"Questo link di conferma e-mail è scaduto o invalido. Per favore <a href="
+"\"%(email_url)s\">richedi una nuova verifica dell'email</a>."
+
+#: juggler/templates/account/login.html:7
+#: juggler/templates/account/login.html:11
+#: juggler/templates/account/login.html:77 juggler/templates/base.html:88
+msgid "Sign In"
+msgstr "Accedi"
+
+#: juggler/templates/account/login.html:17
+msgid "Please sign in with one of your existing third party accounts:"
+msgstr "Per favore accedi con uno dei tuoi account esterni esistenti:"
+
+#: juggler/templates/account/login.html:50
+#, python-format
+msgid ""
+"or using your %(site_name)s account below (no account yet? <a href="
+"\"%(signup_url)s\">sign up first</a>):"
+msgstr ""
+"o usando il tuo utente %(site_name)s qua sotto (ancora non ne hai uno? <a "
+"href=\"%(signup_url)s\">registrati</a>):"
+
+#: juggler/templates/account/login.html:63
+#, python-format
+msgid ""
+"If you have not created an account yet, then please <a href=\"%(signup_url)s"
+"\">sign up</a> first."
+msgstr ""
+"Se non hai ancora creato un utente, prima per favore <a href=\"%(signup_url)s"
+"\">registrati</a>."
+
+#: juggler/templates/account/login.html:76
+msgid "Forgot Password?"
+msgstr "Dimenticato la password?"
+
+#: juggler/templates/account/logout.html:5
+#: juggler/templates/account/logout.html:8
+#: juggler/templates/account/logout.html:17
+msgid "Sign Out"
+msgstr "Esci"
+
+#: juggler/templates/account/logout.html:10
+msgid "Are you sure you want to sign out?"
+msgstr "Vuoi davvero uscire?"
+
+#: juggler/templates/account/password_change.html:6
+#: juggler/templates/account/password_change.html:9
+#: juggler/templates/account/password_change.html:14
+#: juggler/templates/account/password_reset_from_key.html:5
+#: juggler/templates/account/password_reset_from_key.html:8
+#: juggler/templates/account/password_reset_from_key_done.html:4
+#: juggler/templates/account/password_reset_from_key_done.html:7
+msgid "Change Password"
+msgstr "Cambia la password"
+
+#: juggler/templates/account/password_reset.html:7
+#: juggler/templates/account/password_reset.html:11
+#: juggler/templates/account/password_reset_done.html:6
+#: juggler/templates/account/password_reset_done.html:9
+msgid "Password Reset"
+msgstr "Reimposta la password"
+
+#: juggler/templates/account/password_reset.html:16
+msgid ""
+"Forgotten your password? Enter your e-mail address below, and we'll send you "
+"an e-mail allowing you to reset it."
+msgstr ""
+"Hai dimenticato la tua password? Inserisci il tuo indirizzo e-mail sotto, e "
+"ti invieremo un e-mail che ti permetterà di reimpostarla."
+
+#: juggler/templates/account/password_reset.html:21
+msgid "Reset My Password"
+msgstr "Reimposta la mia Password "
+
+#: juggler/templates/account/password_reset.html:24
+msgid "Please contact us if you have any trouble resetting your password."
+msgstr ""
+
+#: juggler/templates/account/password_reset_done.html:15
+msgid ""
+"We have sent you an e-mail. Please contact us if you do not receive it "
+"within a few minutes."
+msgstr ""
+"Abbiamo inviato un e-mail. Per favore contattaci se non la ricevi entro "
+"alcuni minuti."
+
+#: juggler/templates/account/password_reset_from_key.html:8
+msgid "Bad Token"
+msgstr "Token invalido"
+
+#: juggler/templates/account/password_reset_from_key.html:12
+#, python-format
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
+"a>."
+msgstr ""
+"Il link per reimpostare la password reset non era valido, forse perchè è già "
+"stayo usato. Per favore richiedi di nuovo <a href=\"%(passwd_reset_url)s"
+"\">di reimpostare la password</a>."
+
+#: juggler/templates/account/password_reset_from_key.html:18
+msgid "change password"
+msgstr "cambia password"
+
+#: juggler/templates/account/password_reset_from_key.html:21
+#: juggler/templates/account/password_reset_from_key_done.html:8
+msgid "Your password is now changed."
+msgstr "La tua password è stata cambiata"
+
+#: juggler/templates/account/password_set.html:6
+#: juggler/templates/account/password_set.html:9
+#: juggler/templates/account/password_set.html:14
+msgid "Set Password"
+msgstr "Imposta la password"
+
+#: juggler/templates/account/signup.html:6
+msgid "Signup"
+msgstr "Registrati"
+
+#: juggler/templates/account/signup.html:9
+#: juggler/templates/account/signup.html:19 juggler/templates/base.html:83
+msgid "Sign Up"
+msgstr "Registrati"
+
+#: juggler/templates/account/signup.html:11
+#, python-format
+msgid ""
+"Sign up to %(site_name)s (already have an account? just <a href="
+"\"%(login_url)s\">sign in</a>)."
+msgstr ""
+"Registrati a %(site_name)s (hai già un utente? allora <a href=\"%(login_url)s"
+"\">accedi</a>)."
+
+#: juggler/templates/account/signup_closed.html:5
+#: juggler/templates/account/signup_closed.html:8
+msgid "Sign Up Closed"
+msgstr "Registrazione non disponibile"
+
+#: juggler/templates/account/signup_closed.html:10
+msgid "We are sorry, but the sign up is currently closed."
+msgstr "Putroppo la momento non è consentito registrare nuovi utenti"
+
+#: juggler/templates/account/verification_sent.html:5
+#: juggler/templates/account/verification_sent.html:8
+#: juggler/templates/account/verified_email_required.html:5
+#: juggler/templates/account/verified_email_required.html:8
+msgid "Verify Your E-mail Address"
+msgstr "Verifica il tuo indirizzo E-mail"
+
+#: juggler/templates/account/verification_sent.html:10
+msgid ""
+"We have sent an e-mail to you for verification. Follow the link provided to "
+"finalize the signup process. Please contact us if you do not receive it "
+"within a few minutes."
+msgstr ""
+"Ti abbiamo inviato un e-mail per verifica. Segui il link fornito per "
+"completare la registrazione. Per favore contattaci se non la ricevi entro "
+"alcuni minuti."
+
+#: juggler/templates/account/verified_email_required.html:12
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your e-mail address. "
+msgstr ""
+"Questa parte del sito richiede che verifichiamo che tu sei chi dici di\n"
+"essere. Per questo scopo, devi verificare di avere il controllo del tuo\n"
+"indirizzo e-mail. "
+
+#: juggler/templates/account/verified_email_required.html:16
+msgid ""
+"We have sent an e-mail to you for\n"
+"verification. Please click on the link inside this e-mail. Please\n"
+"contact us if you do not receive it within a few minutes."
+msgstr ""
+"Ti abbiamo inviato un e-mail per\n"
+"verifica. Clicca sul link dentro questa e-mail. Per favore\n"
+"contattaci se non la ricevi entro alcuni minuti."
+
+#: juggler/templates/account/verified_email_required.html:20
+#, python-format
+msgid ""
+"<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your e-"
+"mail address</a>."
+msgstr ""
+"<strong>Nota:</strong> puoi ancora <a href=\"%(email_url)s\">cambiare il tuo "
+"indirizzo e-mail</a>."
+
+#: juggler/templates/base.html:64
+msgid "About"
+msgstr "Info"
+
+#: juggler/templates/base.html:72
+msgid "Welcome"
+msgstr "Benvenut*"
+
+#: juggler/templates/base.html:76
+msgid "Logout"
+msgstr "Esci"
+
+#: juggler/templates/pages/home.html:11
+msgid "Your deployed apps:"
+msgstr "Le tue app attive:"
+
+#: juggler/templates/pages/home.html:13
+msgid "You currently have no deployed apps."
+msgstr "Per ora non hai app attive."
+
+#: juggler/templates/pages/home.html:38 juggler/templates/pages/home.html:49
+msgid "Deploy a new app"
+msgstr "Attiva un'app"
+
+#: juggler/templates/pages/spinner.html:8
+msgid "Deploying the app instance"
+msgstr "Attiazione dell'app"
+
+#: juggler/templates/pages/spinner.html:13
+msgid "The app will start in 1-6 minutes. Please be patient!"
+msgstr "L'app sarà pronta in 1-6 minuti. Sii paziente!"
+
+#: juggler/templates/snippets/webapp.html:15
+msgid "this app is reserved for you"
+msgstr "quest'app è riservata per te"
+
+#: juggler/templates/snippets/webapp.html:20
+msgid "Deploy"
+msgstr "Attiva"
+
+#: juggler/users/admin.py:18
+msgid "Personal info"
+msgstr "Informazioni personali"
+
+#: juggler/users/admin.py:20
+msgid "Permissions"
+msgstr "Permessi"
+
+#: juggler/users/admin.py:31
+msgid "Important dates"
+msgstr "Date importanti"
+
+#: juggler/users/apps.py:7
+msgid "Users"
+msgstr "Utenti"
+
+#: juggler/users/forms.py:25 juggler/users/tests/test_forms.py:39
+msgid "This username has already been taken."
+msgstr "Questo nome utente è già stato assegnato"
+
+#: juggler/users/models.py:15
+msgid "Name of User"
+msgstr "Nome dell'utente"
+
+#: juggler/users/views.py:25
+msgid "Information successfully updated"
+msgstr "Dati aggiornati"
+
+#: juggler/webapps/apps.py:8
+msgid "Webapps"
+msgstr "Web apps"

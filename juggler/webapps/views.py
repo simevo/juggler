@@ -25,7 +25,10 @@ class AboutPageView(TemplateView):
     template_name = "pages/about.html"
 
     def get(self, request):
-        return render(request, "pages/about.html",)
+        return render(
+            request,
+            "pages/about.html",
+        )
 
 
 class IndexPageView(TemplateView):
@@ -37,7 +40,9 @@ class IndexPageView(TemplateView):
         reserved_userapps = Userapp.objects.filter(user_id=request.user.id)
         reserved_app_list = []
         for reserved_userapp in reserved_userapps:
-            reserved_app_list.append(Webapp.objects.get(id=reserved_userapp.webapp_id))
+            webapp = Webapp.objects.get(id=reserved_userapp.webapp_id)
+            if not webapp.public_boolean:
+                reserved_app_list.append(webapp)
 
         instance_list = Instance.objects.filter(
             user_id=request.user.id, status_id="ALIVE"
@@ -197,11 +202,14 @@ class RestoreView(TemplateView):
         app_template1 = Template(app_template_1)
         server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
         result = app_template1.render(
-            template.Context({
-                "webapp_name": app_name,
-                "webapp_id": app_id,
-                "public_key": OIDC_RSA_PUBLIC_KEY,
-                "server_address": server_address})
+            template.Context(
+                {
+                    "webapp_name": app_name,
+                    "webapp_id": app_id,
+                    "public_key": OIDC_RSA_PUBLIC_KEY,
+                    "server_address": server_address,
+                }
+            )
         )
         print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)

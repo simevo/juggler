@@ -5,9 +5,12 @@
 {% block content %}
     {% if request.user.is_authenticated %}
 
-        <h5>Deploying the app instance</h5>
+        <h5>{% translate "Deploying the app instance" %}</h5>
         <div class="spinner-border text-info" role="status">
             <span class="visually-hidden">Loading...</span>
+        </div>
+        <div>
+            <p>{% translate "The app will start in 1-6 minutes. Please be patient!" %}</p>
         </div>
         <script>
             var details = {

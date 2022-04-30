@@ -8,168 +8,70 @@
         <div class="container">
             <div class="d-flex flex-column" style="margin-top: 50px;">
                 {% if instance_list %}
-                <h1>Your deployed apps:</h1>
+                <h1>{% translate "Your deployed apps:" %}</h1>
+                {% else %}
+                <p>{% translate "You currently have no deployed apps." %}</p>
                 {% endif %}
-                {% for item in instance_list %}
-                <div class="card" style="margin-top: 20px;">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div class="d-flex">
-                                <div class="d-flex flex-column">
-                                    <div class="d-flex" style="padding-right: 20px;"><a href="/{{item.id}}/"><img src="static{{ item.webapp.icon.url }}" alt="app logo" width="100" height="100"></a></div>
-                                    <div class="d-flex justify-content-center" style="padding-right: 20px;"><h5>{{item.status_id}}</h5></div>
-                                </div>
-                                <div class="d-flex flex-column">
-                                    <div><h3><strong>{{ item.webapp.name }} ({{ item.id }})</strong></h3></div>
-                                    <div><h4>{{ item.webapp.description }}</h4></div>
-                                    <div style="padding-top: 13px"><h5><a target="_blank" href={{item.webapp.url}}>{{ item.webapp.url }}</a></h5></div>
+                <div id="instance_list">
+                    {% for item in instance_list %}
+                        <a class="text-decoration-none text-reset" href="/{{item.id}}/">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="d-flex">
+                                        <div class="pe-3"><img src="static{{ item.webapp.icon.url }}" alt="app logo" width="100" height="100"></div>
+                                        <div class="flex-column">
+                                            <div><h5><strong>{{ item.webapp.name }}</strong></h5></div>
+                                            <div>{{ item.webapp.description }}</div>
+                                        </div>
+                                        {% if not item.webapp.public_boolean %}
+                                        <span title="this app instance is reserved for you" class="fa fa-lock" style="position: absolute; right: 1.5em"></span>
+                                        {% endif %}
+                                    </div>
                                 </div>
                             </div>
-                            {% if request.user.is_superuser or request.user.is_staff %}
-                            <div class="d-flex align-items-center">
-                                <form action="{% url 'delete_view' item.id %}" method="get">
-                                    {% csrf_token %}
-                                    <input type="submit" class="btn btn-warning btn-lg" value="Delete" name="mybtn">
-                                </form>
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
+                        </a>
+                    {% endfor %}
                 </div>
-                {% endfor %}
             </div>
             <div class="d-flex">
                 <button class="btn" data-bs-toggle="modal" data-bs-target="#myModal" style="margin-top: 20px; background-color: #2f7878; width: 180px; color: white"><i class="fa fa-plus" style="color: black;"></i>
-                    Deploy a new app
+                    {% translate "Deploy a new app" %}
                 </button>
             </div>
-            {% if request.user.is_superuser or request.user.is_staff %}
-            <div class="d-flex flex-column" style="margin-top: 30px;">
-                {% if undo_list %}
-                <h1>Undo:</h1>
-                {% endif %}
-                {% for item in undo_list %}
-                <div class="card" style="margin-top: 20px;">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <div class="d-flex">
-                                <div class="d-flex flex-column">
-                                    <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.webapp.icon.url }}" alt="app logo" width="100" height="100"></div>
-                                    <div class="d-flex justify-content-center" style="padding-right: 20px;"><h5>{{item.status_id}}</h5></div>
-                                </div>
-                                <div class="d-flex flex-column">
-                                    <div><h3><strong>{{ item.webapp.name }} ({{ item.id }})</strong></h3></div>
-                                    <div><h4>{{ item.webapp.description }}</h4></div>
-                                    <div style="padding-top: 13px"><h5><a href={{item.webapp.url}}>{{ item.webapp.url }}</a></h5></div>
-                                </div>
-                            </div>
-                            {% if request.user.is_superuser or request.user.is_staff %}
-                            <div class="d-flex align-items-center">
-                                <form action="{% url 'completely_delete_view' item.id %}" method="get">
-                                    {% csrf_token %}
-                                    <input type="submit" class="btn btn-danger btn-lg" value="Delete" name="mybtn">
-                                </form>
-                                <form action="{% url 'restore' item.id %}" method="get">
-                                    {% csrf_token %}
-                                    <input style="margin-left: 10px;" type="submit" class="btn btn-secondary btn-lg" value="Restore" name="mybtn">
-                                </form>
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
 
             <!-- The Modal -->
-            <div class="modal fade" id="myModal">
-                <div class="modal-dialog" style="max-width: 850px;">
-                <div class="modal-content">
-            
-                    <!-- Modal Header -->
-                    <div class="modal-header">
-                    <h2 class="modal-title">DEPLOY NEW APPS!</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-            
-                    <!-- Modal body -->
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="d-flex flex-column" style="margin-top: 0px;">
-                                <h3>PUBLIC APPS:</h3>
-                                {% for item in public_app_list %}
-                                <div class="card" style="margin-top: 20px;">
-                                    <div class="card-body">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="d-flex">
-                                                <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.icon.url }}" alt="app logo" width="100" height="100"></div>
-                                                <div class="d-flex flex-column">
-                                                    <div><h4><strong>{{ item.name }} ({{ item.id }})</strong></h4></div>
-                                                    <div><h5>{{ item.description }}</h5></div>
-                                                    <div style="padding-top: 13px"><h6><a target="_blank" href={{item.url}}>{{ item.url }}</a></h6></div>
-                                                </div>
-                                            </div>
-                                            {% if request.user.is_superuser or request.user.is_staff %}
-                                            <div class="d-flex align-items-center">
-                                                <form method="get" action="{% url 'spinner' item.id %}">
-                                                    {% csrf_token %}
-                                                    <input type="submit" class="btn btn-primary btn-lg" value="Deploy" name="mybtn">
-                                                </form>
-                                            </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
+            <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl">
+                    <div class="modal-content">
+
+                        <!-- Modal Header -->
+                        <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">{% translate "Deploy a new app" %}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <!-- Modal body -->
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="d-flex flex-column" style="margin-top: 0px;">
+                                    {% for item in reserved_app_list %}
+                                        {% include "snippets/webapp.html" %}
+                                    {% endfor %}
+                                    {% for item in public_app_list %}
+                                        {% include "snippets/webapp.html" %}
+                                    {% endfor %}
                                 </div>
-                                {% endfor %}
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="d-flex flex-column" style="margin-top: 50px;">
-                                {% if reserved_app_list %}
-                                <h3>PRIVATE APPS:</h3>
-                                {% endif %}
-                                {% for item in reserved_app_list %}
-                                <div class="card" style="margin-top: 20px;">
-                                    <div class="card-body">
-                                        <div class="d-flex justify-content-between">
-                                            <div class="d-flex">
-                                                <div class="d-flex" style="padding-right: 20px;"><img src="static{{ item.icon.url }}" alt="app logo" width="100" height="100"></div>
-                                                <div class="d-flex flex-column">
-                                                    <div><h4><strong>{{ item.name }} ({{ item.id }})</strong></h4></div>
-                                                    <div><h5>{{ item.description }}</h5></div>
-                                                    <div style="padding-top: 13px"><h6><a href={{item.url}}>{{ item.url }}</a></h6></div>
-                                                </div>
-                                            </div>
-                                            {% if request.user.is_superuser or request.user.is_staff %}
-                                            <div class="d-flex align-items-center">
-                                                <form action="{% url 'spinner' item.id %}" method="get">
-                                                    {% csrf_token %}
-                                                    <input type="submit" class="btn btn-primary btn-lg" value="Deploy" name="mybtn">
-                                                </form>
-                                            </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
+
                     </div>
-            
-                    <!-- Modal footer -->
-                    <div class="modal-footer">
-                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
-                    </div>
-            
-                </div>
                 </div>
             </div>
         </div>
         <script>
             window.addEventListener( "pageshow", function ( event ) {
-                var historyTraversal = event.persisted || 
-                                        ( typeof window.performance != "undefined" && 
+                var historyTraversal = event.persisted ||
+                                        ( typeof window.performance != "undefined" &&
                                             window.performance.navigation.type === 2 );
                 if ( historyTraversal ) {
                     // Handle page restore.
@@ -179,7 +81,12 @@
         </script>
     {% else %}
 
-        {% trans 'You are a guest.' %}
+        <div class="container">
+            <div class="d-flex flex-column mt-5">
+                <h1>Welcome to {{ site_name }}</h1>
+                <div>Please <a href="/accounts/login/">log in</a> to deploy apps.</div>
+            </div>
+        </div>
 
     {% endif %}
 

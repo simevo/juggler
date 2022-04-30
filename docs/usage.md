@@ -1,15 +1,27 @@
 # Juggler User Guide
 
-Log in to Juggler as a normal user at [http://localhost:8000](http://localhost:8000) (for local development) or [https://saas.example.com](https://saas.example.com) (for production); you'll be offered a list of secondary web-apps that you can run.
+The Juggler app acts as a gatekeeper to controlled access web applications.
 
-When you select a web-app for the first time, Juggler starts showing a spinner and does some preparation in the background.
+Log in to Juggler as a normal user at [http://localhost:8000](http://localhost:8000) (for local development) or [https://saas.example.com](https://saas.example.com) (for production).
 
-After a while, the spinner disappears and your browser changes location to [http://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c](http://localhost:8000/47edfce2-e838-46cd-8bbf-81a01e49457c) (example address), where you can use your own reserved instance of the chosen web-app.
+You'll be shown the list of web applications that you have deployed; this list is initially empty:
 
-If the secondary web-app allows it, you can also freely share links to your instance with your colleagues.
+![screen-shot of Juggler showing an empty list of deployed apps](/juggler/static/images/juggler1.png)
 
-If you go back to the Juggler homepage at [http://localhost:8000](http://localhost:8000), you can see the list of live web-app instances you have. Upon clicking on one of them, for example the one you started before, you'll be brough to the same address and see again your reserved instance. 
+Clicking on the "_Deploy a new app_" button opens a modal window with the list of web applications that you can deploy (some apps may be reserved, these are marked with the lock icon):
 
-Each user can deploy several web-apps and even multiple instances of the same web-app; the list of app instances associated with each user is saved in the Instances model. 
+![screen-shot of Juggler showing the available apps that can be deployed](/juggler/static/images/juggler2.png)
 
-Reserved instances are alive for a predefined amount of time. If you try to open a reserved instance after that, the link will return "502 Bad Gateway". Luckily you can start from scratch again and spin a new one!
+If you click "_Deploy_" for one of these apps, Juggler starts showing a spinner and does some preparation in the background as the app is started in a Kubernetes cluster (this can take anywhere from 1 to 6 minutes, please be patient!):
+
+![screen-shot of Juggler showing an app being deployed with rotating spinner icon](/juggler/static/images/juggler3.png)
+
+After a while, the spinner disappears and the browser changes location to something like `https://saas.example.com/47edfce2-e838-46cd-8bbf-81a01e49457c` (example address), where you can use your own reserved instance of the chosen app. If the app allows it, you can also freely share links to your instance with your colleagues.
+
+Now if you get back to the Juggler home page, the new app is shown in the list of deployed web applications, and can be reopened at will:
+
+![screen-shot of Juggler showing the list of deployed apps](/juggler/static/images/juggler4.png)
+
+Each user can deploy several apps and even multiple instances of the same app; each user gets an independent instance of each app she deploys ("_multi-instance Software-as-a-Service_").
+
+The deployed apps will be available for a predefined amount of time, after that they will be automatically deleted. If you try to open a deployed app after that, the link will return "_502 Bad Gateway_". Luckily you can start from scratch and deploy a new one!
