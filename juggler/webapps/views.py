@@ -46,6 +46,8 @@ class IndexPageView(TemplateView):
 
         instance_list = Instance.objects.filter(
             user_id=request.user.id, status_id="ALIVE"
+        ) | Instance.objects.filter(
+            user_id=request.user.id, status_id="STARTING"
         )
         undo_list = Instance.objects.filter(user_id=request.user.id, status_id="DEAD")
         data = {
@@ -117,12 +119,12 @@ class SpinnerView(TemplateView):
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
 
-        status_alive = Status.objects.all().get(id="ALIVE")
+        status_starting = Status.objects.all().get(id="STARTING")
         Instance.objects.create(
             id=random_app_id,
             user=user,
             webapp=requested_app,
-            status=status_alive,
+            status=status_starting,
             valid_until=valid_until,
             ip=ip,
             nodeport=nodeport,
