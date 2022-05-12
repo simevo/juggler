@@ -5,57 +5,62 @@
 {% block content %}
     {% if request.user.is_authenticated %}
 
-        <h5>{% translate "Deploying the app instance" %}</h5>
-        <div class="spinner-border text-info" role="status">
-            <span class="visually-hidden">Loading...</span>
+        <div class="row">
+          <div class="col-md-6 offset-md-3">
+
+              <h1>{% blocktranslate %}Deploying the {{ webapp_name }} app instance{% endblocktranslate %}</h1>
+              <div class="spinner-border text-info" role="status">
+                  <span class="visually-hidden">Loading...</span>
+              </div>
+              <div>
+                  <p>{% translate "The app will start in 1-6 minutes. Please be patient!" %}</p>
+              </div>
+              <script>
+                  var details = {
+                      'client_id': '{{client_id}}',
+                      'client_secret': '{{client_secret}}',
+                      'grant_type': 'authorization_code',
+                      'code': '{{code}}',
+                      'redirect_uri': '{{url}}',
+                  };
+
+                  var formBody = [];
+                  for (var property in details) {
+                      var encodedKey = encodeURIComponent(property);
+                      var encodedValue = encodeURIComponent(details[property]);
+                      formBody.push(encodedKey + "=" + encodedValue);
+                  }
+                  formBody = formBody.join("&");
+
+                  fetch('/o/token/', {
+                      method: 'POST',
+                      headers: {
+                          'Cache-Control': 'no-cache',
+                          'Content-Type': 'application/x-www-form-urlencoded',
+                      },
+                      body: formBody
+                  })
+                  .then(response => response.text())
+                  .then(data => {
+                      console.log(JSON.parse(data).id_token);
+                      document.cookie = "juggler_token=" + JSON.parse(data).id_token + "; path=/{{app_id}}/" + "; SameSite=Strict";
+                  });
+                  const waittime = setInterval(function(){
+                      fetch("{{url}}")
+                          .then(resp => {
+                              if (resp.status==200){
+                                  clearInterval(waittime)
+                                  window.location.replace('{{url}}')
+                                  return;
+                              }
+                          })
+                          .catch(err => {
+                              console.log(err)
+                          })}, 1000)
+              </script>
+
+          </div>
         </div>
-        <div>
-            <p>{% translate "The app will start in 1-6 minutes. Please be patient!" %}</p>
-        </div>
-        <script>
-            var details = {
-                'client_id': '{{client_id}}',
-                'client_secret': '{{client_secret}}',
-                'grant_type': 'authorization_code',
-                'code': '{{code}}',
-                'redirect_uri': '{{url}}',
-            };
-
-            var formBody = [];
-            for (var property in details) {
-            var encodedKey = encodeURIComponent(property);
-            var encodedValue = encodeURIComponent(details[property]);
-            formBody.push(encodedKey + "=" + encodedValue);
-            }
-            formBody = formBody.join("&");
-
-            fetch('/o/token/', {
-            method: 'POST',
-            headers: {
-                'Cache-Control': 'no-cache',
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: formBody
-            })
-            .then(response => response.text())
-            .then(data => {
-                console.log(JSON.parse(data).id_token);
-                document.cookie = "juggler_token=" + JSON.parse(data).id_token + "; path=/{{app_id}}/" + "; SameSite=Strict";
-            });
-            const waittime = setInterval(function(){
-                fetch("{{url}}")
-                    .then(resp => {
-                        if (resp.status==200){
-                            clearInterval(waittime)
-                            window.location.replace('{{url}}')
-                            return;
-                        }
-                    })
-                    .catch(err => {
-                        console.log(err)
-                    })}, 1000)
-        </script>
-
 
     {% endif %}
 

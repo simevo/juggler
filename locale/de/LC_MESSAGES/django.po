@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-30 17:57+0000\n"
+"POT-Creation-Date: 2022-05-02 06:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,74 +21,77 @@ msgstr ""
 #: juggler/templates/account/account_inactive.html:5
 #: juggler/templates/account/account_inactive.html:8
 msgid "Account Inactive"
-msgstr ""
+msgstr "Konto inaktiv"
 
 #: juggler/templates/account/account_inactive.html:10
 msgid "This account is inactive."
-msgstr ""
+msgstr "Dieses Konto ist inaktiv"
 
 #: juggler/templates/account/email.html:7
 msgid "Account"
-msgstr ""
+msgstr "Konto"
 
 #: juggler/templates/account/email.html:10
 msgid "E-mail Addresses"
-msgstr ""
+msgstr "E-Mail-Adressen"
 
 #: juggler/templates/account/email.html:13
 msgid "The following e-mail addresses are associated with your account:"
-msgstr ""
+msgstr "Die folgenden E-Mail-Adressen sind mit Ihrem Konto verbunden"
 
 #: juggler/templates/account/email.html:27
 msgid "Verified"
-msgstr ""
+msgstr "Bestätigt"
 
 #: juggler/templates/account/email.html:29
 msgid "Unverified"
-msgstr ""
+msgstr "Nicht bestätigt"
 
 #: juggler/templates/account/email.html:31
 msgid "Primary"
-msgstr ""
+msgstr "Erste"
 
 #: juggler/templates/account/email.html:37
 msgid "Make Primary"
-msgstr ""
+msgstr "Erste machen"
 
 #: juggler/templates/account/email.html:38
 msgid "Re-send Verification"
-msgstr ""
+msgstr "Überprüfung erneut senden"
 
 #: juggler/templates/account/email.html:39
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 #: juggler/templates/account/email.html:46
 msgid "Warning:"
-msgstr ""
+msgstr "Warnung:"
 
 #: juggler/templates/account/email.html:46
 msgid ""
 "You currently do not have any e-mail address set up. You should really add "
 "an e-mail address so you can receive notifications, reset your password, etc."
 msgstr ""
+"Sie haben derzeit keine E-Mail-Adresse eingerichtet. Sie sollten unbedingt "
+"eine E-Mail-Adresse hinzufügen, damit Sie Benachrichtigungen erhalten, Ihr "
+"Passwort zurücksetzen können usw."
 
 #: juggler/templates/account/email.html:51
 msgid "Add E-mail Address"
-msgstr ""
+msgstr "E-Mail-Adresse hinfügen"
 
 #: juggler/templates/account/email.html:56
 msgid "Add E-mail"
-msgstr ""
+msgstr "E-Mail hinfügen"
 
 #: juggler/templates/account/email.html:66
 msgid "Do you really want to remove the selected e-mail address?"
-msgstr ""
+msgstr "Möchten Sie die ausgewählte E-Mail-Adresse wirklich entfernen?"
 
 #: juggler/templates/account/email_confirm.html:6
 #: juggler/templates/account/email_confirm.html:10
 msgid "Confirm E-mail Address"
-msgstr ""
+msgstr "E-Mail-Adresse bestätigen"
 
 #: juggler/templates/account/email_confirm.html:16
 #, python-format
@@ -96,10 +99,12 @@ msgid ""
 "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an e-mail "
 "address for user %(user_display)s."
 msgstr ""
+"Bitte bestätigen Sie, dass <a href=\"mailto:%(email)s\">%(email)s</a> die E-"
+"Mail-Adresse des Benutzers %(user_display)s ist."
 
 #: juggler/templates/account/email_confirm.html:20
 msgid "Confirm"
-msgstr ""
+msgstr "Bestätigen"
 
 #: juggler/templates/account/email_confirm.html:27
 #, python-format
@@ -107,16 +112,19 @@ msgid ""
 "This e-mail confirmation link expired or is invalid. Please <a href="
 "\"%(email_url)s\">issue a new e-mail confirmation request</a>."
 msgstr ""
+"Dieser E-Mail-Bestätigungslink ist abgelaufen oder ungültig. Bitte <a href="
+"\"%(email_url)s\">fordern Sie eine neue E-Mail-Bestätigung an</a>."
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
 #: juggler/templates/account/login.html:77 juggler/templates/base.html:88
 msgid "Sign In"
-msgstr ""
+msgstr "Anmelden"
 
 #: juggler/templates/account/login.html:17
 msgid "Please sign in with one of your existing third party accounts:"
 msgstr ""
+"Bitte melden Sie sich mit einem Ihrer bestehenden Drittanbieterkonten an:"
 
 #: juggler/templates/account/login.html:50
 #, python-format
@@ -124,6 +132,8 @@ msgid ""
 "or using your %(site_name)s account below (no account yet? <a href="
 "\"%(signup_url)s\">sign up first</a>):"
 msgstr ""
+"oder melden Sie sich mit Ihrem %(site_name)s Konto an (noch kein Konto? <a "
+"href=\"%(signup_url)s\">registrieren Sie sich zuerst an</a>):"
 
 #: juggler/templates/account/login.html:63
 #, python-format
@@ -131,20 +141,22 @@ msgid ""
 "If you have not created an account yet, then please <a href=\"%(signup_url)s"
 "\">sign up</a> first."
 msgstr ""
+"Wenn Sie noch kein Konto haben, dann <a href=\"%(signup_url)s\">registrieren "
+"Sie sich bitte an.</a>"
 
 #: juggler/templates/account/login.html:76
 msgid "Forgot Password?"
-msgstr ""
+msgstr "Kennwort vergessen?"
 
 #: juggler/templates/account/logout.html:5
 #: juggler/templates/account/logout.html:8
 #: juggler/templates/account/logout.html:17
 msgid "Sign Out"
-msgstr ""
+msgstr "Abmelden"
 
 #: juggler/templates/account/logout.html:10
 msgid "Are you sure you want to sign out?"
-msgstr ""
+msgstr "Sind Sie sicher, dass Sie sich abmelden wollen?"
 
 #: juggler/templates/account/password_change.html:6
 #: juggler/templates/account/password_change.html:9
@@ -154,38 +166,45 @@ msgstr ""
 #: juggler/templates/account/password_reset_from_key_done.html:4
 #: juggler/templates/account/password_reset_from_key_done.html:7
 msgid "Change Password"
-msgstr ""
+msgstr "Kennwort ändern"
 
 #: juggler/templates/account/password_reset.html:7
 #: juggler/templates/account/password_reset.html:11
 #: juggler/templates/account/password_reset_done.html:6
 #: juggler/templates/account/password_reset_done.html:9
 msgid "Password Reset"
-msgstr ""
+msgstr "Kennwortzurücksetzung"
 
 #: juggler/templates/account/password_reset.html:16
 msgid ""
 "Forgotten your password? Enter your e-mail address below, and we'll send you "
 "an e-mail allowing you to reset it."
 msgstr ""
+"Haben Sie Ihr Kennwort vergessen? Geben Sie unten Ihre E-Mail-Adresse ein, "
+"wir werden Ihnen eine E-Mail senden, mit der Sie Ihr Kennwort zurücksetzen "
+"können."
 
 #: juggler/templates/account/password_reset.html:21
 msgid "Reset My Password"
-msgstr ""
+msgstr "Mein Kennwort zurücksetzen"
 
 #: juggler/templates/account/password_reset.html:24
 msgid "Please contact us if you have any trouble resetting your password."
 msgstr ""
+"Bitte kontaktieren Sie uns, wenn Sie Probleme beim Zurücksetzen Ihres "
+"Kennwort haben."
 
 #: juggler/templates/account/password_reset_done.html:15
 msgid ""
 "We have sent you an e-mail. Please contact us if you do not receive it "
 "within a few minutes."
 msgstr ""
+"Wir haben Ihnen eine E-Mail geschickt. Bitte kontaktieren Sie uns, wenn Sie "
+"diese nicht innerhalb weniger Minuten erhalten."
 
 #: juggler/templates/account/password_reset_from_key.html:8
 msgid "Bad Token"
-msgstr ""
+msgstr "Ungültiges Token"
 
 #: juggler/templates/account/password_reset_from_key.html:12
 #, python-format
@@ -194,30 +213,30 @@ msgid ""
 "used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
 "a>."
 msgstr ""
+"Der Link zum Zurücksetzen des Kennwort war ungültig, möglicherweise weil er "
+"bereits verwendet wurde. Bitte fordern Sie <a href=\"%(passwd_reset_url)s"
+"\">eine neue Kennwortzurücksetzung an</a>."
 
 #: juggler/templates/account/password_reset_from_key.html:18
 msgid "change password"
-msgstr ""
+msgstr "Kennwort ändern"
 
 #: juggler/templates/account/password_reset_from_key.html:21
 #: juggler/templates/account/password_reset_from_key_done.html:8
 msgid "Your password is now changed."
-msgstr ""
+msgstr "Ihr Passwort ist jetzt geändert"
 
 #: juggler/templates/account/password_set.html:6
 #: juggler/templates/account/password_set.html:9
 #: juggler/templates/account/password_set.html:14
 msgid "Set Password"
-msgstr ""
+msgstr "Kennwort festlegen"
 
 #: juggler/templates/account/signup.html:6
-msgid "Signup"
-msgstr ""
-
 #: juggler/templates/account/signup.html:9
 #: juggler/templates/account/signup.html:19 juggler/templates/base.html:83
 msgid "Sign Up"
-msgstr ""
+msgstr "Registrierung"
 
 #: juggler/templates/account/signup.html:11
 #, python-format
@@ -225,22 +244,24 @@ msgid ""
 "Sign up to %(site_name)s (already have an account? just <a href="
 "\"%(login_url)s\">sign in</a>)."
 msgstr ""
+"Melden Sie sich bei %(site_name)s an (Sie haben bereits ein Konto? <a href="
+"\"%(login_url)s\">sMelden Sie sich einfach an</a>)."
 
 #: juggler/templates/account/signup_closed.html:5
 #: juggler/templates/account/signup_closed.html:8
 msgid "Sign Up Closed"
-msgstr ""
+msgstr "Registrierung geschlossen"
 
 #: juggler/templates/account/signup_closed.html:10
 msgid "We are sorry, but the sign up is currently closed."
-msgstr ""
+msgstr "Es tut uns leid, aber die Registrierung ist derzeit geschlossen."
 
 #: juggler/templates/account/verification_sent.html:5
 #: juggler/templates/account/verification_sent.html:8
 #: juggler/templates/account/verified_email_required.html:5
 #: juggler/templates/account/verified_email_required.html:8
 msgid "Verify Your E-mail Address"
-msgstr ""
+msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
 #: juggler/templates/account/verification_sent.html:10
 msgid ""
@@ -248,6 +269,10 @@ msgid ""
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
 msgstr ""
+"Wir haben Ihnen eine E-Mail zur Überprüfung geschickt. Folgen Sie dem "
+"angegebenen Link, um den Registrierungsvorgang abzuschließen. Bitte "
+"kontaktieren Sie uns, wenn Sie die E-Mail nicht innerhalb weniger Minuten "
+"erhalten."
 
 #: juggler/templates/account/verified_email_required.html:12
 msgid ""
@@ -255,6 +280,9 @@ msgid ""
 "you are who you claim to be. For this purpose, we require that you\n"
 "verify ownership of your e-mail address. "
 msgstr ""
+"In diesem Teil der Website müssen wir überprüfen,\n"
+"ob Sie derjenige sind, der Sie vorgeben zu sein. Zu diesem Zweck müssen Sie\n"
+"den Besitz Ihrer E-Mail-Adresse nachweisen. "
 
 #: juggler/templates/account/verified_email_required.html:16
 msgid ""
@@ -262,6 +290,9 @@ msgid ""
 "verification. Please click on the link inside this e-mail. Please\n"
 "contact us if you do not receive it within a few minutes."
 msgstr ""
+"Wir haben Ihnen eine E-Mail zur\n"
+"Überprüfung geschickt. Klicken Sie auf den Link in dieser E-Mail. Bitte\n"
+"kontaktieren Sie uns, wenn Sie die nicht innerhalb weniger Minuten erhalten."
 
 #: juggler/templates/account/verified_email_required.html:20
 #, python-format
@@ -269,75 +300,88 @@ msgid ""
 "<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your e-"
 "mail address</a>."
 msgstr ""
+"<strong>Hinweis</strong>: Sie können <a href=\"%(email_url)s\">Ihre E-Mail-"
+"Adresse immer noch ändern</a>."
 
 #: juggler/templates/base.html:64
 msgid "About"
-msgstr ""
+msgstr "Info"
 
 #: juggler/templates/base.html:72
 msgid "Welcome"
-msgstr ""
+msgstr "Willkommen"
 
 #: juggler/templates/base.html:76
 msgid "Logout"
-msgstr ""
+msgstr "Abmelden"
 
 #: juggler/templates/pages/home.html:11
 msgid "Your deployed apps:"
-msgstr ""
+msgstr "Ihre bereitgestellten Anwendungen:"
 
 #: juggler/templates/pages/home.html:13
 msgid "You currently have no deployed apps."
-msgstr ""
+msgstr "Sie haben derzeit keine bereitgestellten Anwendungen"
 
 #: juggler/templates/pages/home.html:38 juggler/templates/pages/home.html:49
 msgid "Deploy a new app"
-msgstr ""
+msgstr "Neue Anwendung bereitstellen"
 
-#: juggler/templates/pages/spinner.html:8
-msgid "Deploying the app instance"
-msgstr ""
+#: juggler/templates/pages/home.html:86
+msgid "Welcome to"
+msgstr "Willkommen bei"
 
-#: juggler/templates/pages/spinner.html:13
+#: juggler/templates/pages/home.html:87
+msgid "Please <a href=\"/accounts/login/\">log in</a> to deploy apps."
+msgstr ""
+"Bitte <a href=\"/accounts/login/\">melden Sie sich an</a>, um Anwendungen "
+"bereitzustellen."
+
+#: juggler/templates/pages/spinner.html:11
+#, python-format
+msgid "Deploying the %(webapp_name)s app instance"
+msgstr "Bereitstellen der %(webapp_name)s Anwendungsinstanz"
+
+#: juggler/templates/pages/spinner.html:16
 msgid "The app will start in 1-6 minutes. Please be patient!"
-msgstr ""
+msgstr "Die Anwendung wird in 1-6 Minuten gestartet. Bitte haben Sie Geduld!"
 
 #: juggler/templates/snippets/webapp.html:15
 msgid "this app is reserved for you"
-msgstr ""
+msgstr "diese Anwendung ist für Sie reserviert"
 
 #: juggler/templates/snippets/webapp.html:20
 msgid "Deploy"
-msgstr ""
+msgstr "Bereitstellen"
 
 #: juggler/users/admin.py:18
 msgid "Personal info"
-msgstr ""
+msgstr "Persönliche Informationen"
 
 #: juggler/users/admin.py:20
 msgid "Permissions"
-msgstr ""
+msgstr "Berechtigungen"
 
 #: juggler/users/admin.py:31
 msgid "Important dates"
-msgstr ""
+msgstr "Wichtige Daten"
 
 #: juggler/users/apps.py:7
 msgid "Users"
-msgstr ""
+msgstr "Benutzern"
 
 #: juggler/users/forms.py:25 juggler/users/tests/test_forms.py:39
 msgid "This username has already been taken."
-msgstr ""
+msgstr "Dieser Benutzername ist bereits vergeben."
 
 #: juggler/users/models.py:15
 msgid "Name of User"
-msgstr ""
+msgstr "Benutzername"
 
 #: juggler/users/views.py:25
 msgid "Information successfully updated"
-msgstr ""
+msgstr "Informationen erfolgreich aktualisiert"
 
 #: juggler/webapps/apps.py:8
 msgid "Webapps"
-msgstr ""
+msgstr "Webanwendungen"

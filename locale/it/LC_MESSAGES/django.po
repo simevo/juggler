@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-30 17:57+0000\n"
+"POT-Creation-Date: 2022-05-02 06:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -189,6 +189,7 @@ msgstr "Reimposta la mia Password "
 #: juggler/templates/account/password_reset.html:24
 msgid "Please contact us if you have any trouble resetting your password."
 msgstr ""
+"Per favore contattaci se hai delle difficoltà a reimpostare la tua password."
 
 #: juggler/templates/account/password_reset_done.html:15
 msgid ""
@@ -209,9 +210,9 @@ msgid ""
 "used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
 "a>."
 msgstr ""
-"Il link per reimpostare la password reset non era valido, forse perchè è già "
-"stayo usato. Per favore richiedi di nuovo <a href=\"%(passwd_reset_url)s"
-"\">di reimpostare la password</a>."
+"Il link per reimpostare la password non era valido, forse perchè è già stato "
+"usato. Per favore richiedi di nuovo <a href=\"%(passwd_reset_url)s\">di "
+"reimpostare la password</a>."
 
 #: juggler/templates/account/password_reset_from_key.html:18
 msgid "change password"
@@ -229,9 +230,6 @@ msgid "Set Password"
 msgstr "Imposta la password"
 
 #: juggler/templates/account/signup.html:6
-msgid "Signup"
-msgstr "Registrati"
-
 #: juggler/templates/account/signup.html:9
 #: juggler/templates/account/signup.html:19 juggler/templates/base.html:83
 msgid "Sign Up"
@@ -253,7 +251,7 @@ msgstr "Registrazione non disponibile"
 
 #: juggler/templates/account/signup_closed.html:10
 msgid "We are sorry, but the sign up is currently closed."
-msgstr "Putroppo la momento non è consentito registrare nuovi utenti"
+msgstr "Putroppo al momento non è consentito registrare nuovi utenti"
 
 #: juggler/templates/account/verification_sent.html:5
 #: juggler/templates/account/verification_sent.html:8
@@ -325,11 +323,21 @@ msgstr "Per ora non hai app attive."
 msgid "Deploy a new app"
 msgstr "Attiva un'app"
 
-#: juggler/templates/pages/spinner.html:8
-msgid "Deploying the app instance"
-msgstr "Attiazione dell'app"
+#: juggler/templates/pages/home.html:86
+msgid "Welcome to"
+msgstr "Benvenut* su"
 
-#: juggler/templates/pages/spinner.html:13
+#: juggler/templates/pages/home.html:87
+msgid "Please <a href=\"/accounts/login/\">log in</a> to deploy apps."
+msgstr ""
+"Per favore <a href=\"/accounts/login/\">accedi</a> per attivare le app."
+
+#: juggler/templates/pages/spinner.html:11
+#, python-format
+msgid "Deploying the %(webapp_name)s app instance"
+msgstr "Attivazione dell'app %(webapp_name)s"
+
+#: juggler/templates/pages/spinner.html:16
 msgid "The app will start in 1-6 minutes. Please be patient!"
 msgstr "L'app sarà pronta in 1-6 minuti. Sii paziente!"
 

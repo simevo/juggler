@@ -67,3 +67,19 @@ then reinstall them:
 To **add a new dependency**, install it with `yarnpkg add ...` or `yarnpkg add -D ...`, update the `Makefile` to put in place the files you need and `git add ...` them.
 
 Dont't forget to commit your changes!
+
+### Translations
+
+Create a `.po` message file for a new language in `locales/xx/LC_MESSAGES/` with:
+
+    docker-compose -f local.yml run --rm django python manage.py makemessages -l xx
+
+After modifying the templates, update the existing `.po` files with:
+
+    docker-compose -f local.yml run --rm django python manage.py makemessages -a
+
+Convert the `.po` files into `.mo` files with:
+
+    docker-compose -f local.yml run --rm django python manage.py compilemessages
+
+For more details see the [Django translations docs](https://docs.djangoproject.com/en/4.0/topics/i18n/translation/).

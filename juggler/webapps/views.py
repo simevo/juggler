@@ -150,6 +150,7 @@ class SpinnerView(TemplateView):
             scope="openid",
         )
         data = {
+            "webapp_name": requested_app.name,
             "url": url,
             "app_id": random_app_id,
             "client_id": curr_application.client_id,
