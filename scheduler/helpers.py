@@ -1,8 +1,9 @@
 import os
 
 from django import template
-from juggler.webapps.models import Instance, Status
 from kubernetes import client, config, utils
+
+from juggler.webapps.models import Instance, Status
 
 config.load_kube_config()
 k8s_client = client.ApiClient()
@@ -73,6 +74,10 @@ def detect_status():
     starting_instances = Instance.objects.all().filter(status_id="STARTING")
     for starting_instance in starting_instances:
         for i in ret.items:
-            if i.metadata.namespace == "default" and i.status.phase == "Running" and starting_instance.id in i.metadata.name:
+            if (
+                i.metadata.namespace == "default"
+                and i.status.phase == "Running"
+                and starting_instance.id in i.metadata.name
+            ):
                 starting_instance.status = Status.objects.all().get(id="ALIVE")
                 starting_instance.save()
