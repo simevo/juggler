@@ -16,3 +16,4 @@ def auto_delete():
             helpers.delete_service(instance.appname)
             instance.delete()
             print(instance.appname + " has been deleted automatically")
+    helpers.detect_status()

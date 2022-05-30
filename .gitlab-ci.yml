@@ -14,15 +14,14 @@ variables:
   # they get rebuilt automatically when touching files under `compose/` or `requirements/`
   # or `package.json` or `yarn.lock`
   DEPS_STAMP: '20220314-0'
+  # disable shallow cloning or `git rev-list --count` used below won't work
+  GIT_DEPTH: 0
 
 prepare:
   stage: prepare and lint
   image:
     name: alpine/git
     entrypoint: [""]
-  variables:
-    # disable shallow cloning or `git rev-list --count` used below won't work
-    GIT_DEPTH: 0
   script:
     - GIT_VERSION=$(git log -n1 --pretty='%h')
     - TAG=${GIT_VERSION}-${CI_PIPELINE_ID}

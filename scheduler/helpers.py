@@ -3,6 +3,8 @@ import os
 from django import template
 from kubernetes import client, config, utils
 
+from juggler.webapps.models import Instance, Status
+
 config.load_kube_config()
 k8s_client = client.ApiClient()
 core_v1_api = client.CoreV1Api()
@@ -65,3 +67,17 @@ def deploy(yaml_file):
 def get_nodeports():
     ret = core_v1_api.list_service_for_all_namespaces(watch=False)
     return [x.spec.ports[0].node_port for x in ret.items if x.spec.ports[0].node_port]
+
+
+def detect_status():
+    ret = core_v1_api.list_pod_for_all_namespaces(watch=False)
+    starting_instances = Instance.objects.all().filter(status_id="STARTING")
+    for starting_instance in starting_instances:
+        for i in ret.items:
+            if (
+                i.metadata.namespace == "default"
+                and i.status.phase == "Running"
+                and starting_instance.id in i.metadata.name
+            ):
+                starting_instance.status = Status.objects.all().get(id="ALIVE")
+                starting_instance.save()
