@@ -5,5 +5,5 @@ from scheduler import autodelete
 
 def start():
     scheduler = BackgroundScheduler()
-    scheduler.add_job(autodelete.auto_delete, "interval", seconds=1)
+    scheduler.add_job(autodelete.auto_delete, "interval", seconds=60)
     scheduler.start()
