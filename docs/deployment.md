@@ -45,13 +45,17 @@ To run Juggler in production, you need to:
 
 - configure access to a real kubernetes cluster (ideally billed on a pay-per-pod fashion) for the `juggler` user
 
-- set up a non-ephemeral external IP address for your cluster (this must be saved in the `CLUSTER_IP` environment variable), example for GKC it would be [a regional static IP address](https://cloud.google.com/kubernetes-engine/docs/tutorials/configuring-domain-name-static-ip=
+- upload credentials required to pull images from your private registry, for example:
 
-- open the port range 30000-32767 on this public IP address, for example [for GKC you need to use the command](https://cloud.google.com/kubernetes-engine/docs/how-to/exposing-apps):
+      # cp ~/.docker/config.json docker_config.json
+      # edit docker_config.json to only keep the required auth key
+      kubectl create secret generic regcred --from-file=.dockerconfigjson=docker_config.json --type=kubernetes.io/dockerconfigjson
+
+- open the port range 30000-32767, for example [for GKC you need to use the command](https://cloud.google.com/kubernetes-engine/docs/how-to/exposing-apps):
 
       gcloud compute firewall-rules create test-node-port --project my-project-112233 --allow tcp:30000-32767
 
-With the real kubernetes cluster the pods hop between the nodes of the cluster, but the `NodePort` service makes them available from the configured external IP, each on a different port.
+With the real kubernetes cluster the pods hop between the nodes of the cluster, but the `NodePort` service makes them available from the external IP, each on a different port.
 
 ## Manual steps
 
@@ -63,7 +67,6 @@ Create the `saas.simevo.com:/srv/juggler/.env` file:
     DATABASE_URL=postgres://juggler:juggler@127.0.0.1:5432/juggler
     REDIS_URL=redis://127.0.0.1:6379/1
     DJANGO_ADMIN_URL=admin/
-    CLUSTER_IP=34.118.87.22
     DJANGO_ACCOUNT_ALLOW_REGISTRATION=True
 
 For getting the verification email if the MTA fails:

@@ -125,7 +125,7 @@ it means the `django` service can not reach the minikube instance. Verify the ne
     docker-compose -f local.yml exec django bash
     apt update
     apt install iputils-ping
-    ping "$CLUSTER_IP"
+    ping 192.168.49.2
 
 When you click Deploy button the django container executes load_kube_config(), for that to work we share the host `.kube` and `.minikube` dirs from the host computer into the container; you can troubleshoot that part by installing `kubectl` inside the django container, see https://gitlab.com/simevo/juggler/-/blob/main/docs/usage.md#connect-juggler-to-minikube (optional part). 
 

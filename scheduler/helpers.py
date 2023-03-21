@@ -1,5 +1,6 @@
 import os
 
+import polling2
 from django import template
 from kubernetes import client, config, utils
 
@@ -86,3 +87,17 @@ def detect_status():
             ):
                 starting_instance.status = Status.objects.all().get(id="ALIVE")
                 starting_instance.save()
+
+
+@polling2.poll_decorator(check_success=lambda x: len(x) > 0, step=5, timeout=360)
+def get_external_ips():
+    # poll k8s API for the list of nodes and return a non-empty list of external IPs, sorted by decreasing creation time
+    try:
+        ret = core_v1_api.list_node(watch=False)
+        nodes = {
+            x.status.addresses[0].address: x.metadata.creation_timestamp
+            for x in ret.items
+        }
+        return sorted(nodes, key=nodes.get, reverse=True)
+    except Exception:
+        return []

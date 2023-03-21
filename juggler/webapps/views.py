@@ -104,8 +104,9 @@ class SpinnerView(TemplateView):
         with open(yaml_file, "w") as fout:
             fout.write(result)
 
-        ip = env("CLUSTER_IP")
         helpers.deploy(yaml_file)
+        ips = helpers.get_external_ips()
+        ip = ips[0]
         helpers.create_nginx_file(proxy_template, random_app_id, ip, nodeport)
 
         # os.remove(yaml_file)
