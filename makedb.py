@@ -23,6 +23,10 @@ except ImportError:
     )
 
 
+if os.path.isdir("staticfiles"):
+    print("`staticfiles` directory already exist")
+else:
+    os.mkdir("staticfiles")
 if os.path.isdir("staticfiles/media"):
     print("`staticfiles/media` directory already exist")
 else:
