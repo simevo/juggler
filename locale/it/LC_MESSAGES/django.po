@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-02 06:09+0000\n"
+"POT-Creation-Date: 2023-03-21 10:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -323,11 +323,15 @@ msgstr "Per ora non hai app attive."
 msgid "Deploy a new app"
 msgstr "Attiva un'app"
 
-#: juggler/templates/pages/home.html:86
+#: juggler/templates/pages/home.html:64
+msgid "There are no apps available for deployment."
+msgstr "Non ci sono applicazioni disponibili per l'attivazione."
+
+#: juggler/templates/pages/home.html:89
 msgid "Welcome to"
 msgstr "Benvenut* su"
 
-#: juggler/templates/pages/home.html:87
+#: juggler/templates/pages/home.html:90
 msgid "Please <a href=\"/accounts/login/\">log in</a> to deploy apps."
 msgstr ""
 "Per favore <a href=\"/accounts/login/\">accedi</a> per attivare le app."

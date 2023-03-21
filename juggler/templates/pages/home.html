@@ -60,6 +60,9 @@
                                     {% for item in public_app_list %}
                                         {% include "snippets/webapp.html" %}
                                     {% endfor %}
+                                    {% if not reserved_app_list and not public_app_list %}
+                                        <p>{% translate "There are no apps available for deployment." %}</p>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
