@@ -101,7 +101,7 @@ double-check that`~/.kube/config` does not contain absolute paths only valid on 
 
 If you get the error `The connection to the server localhost:8080 was refused - did you specify the right host or port?` it means that Juggler is not aware of your kube config.
 
-Do nut use `sudo` to start `docker-compose`.
+Do not use `sudo` to start `docker-compose`.
 
 Make sure you run `docker-compose` with the same user that installed and started minikube. Otherwise you need to create symlinks from `/home/<minikubeuser>/.kube`  and `/home/<dockercomposeuser>/.minikube`  to  `/home/<minikubeuser>/.kube` and  `/home/<dockercomposeuser>/.minikube`:
 
