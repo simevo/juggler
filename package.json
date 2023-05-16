@@ -8,11 +8,11 @@
   "license": "AGPL-3.0-or-later",
   "private": false,
   "dependencies": {
-    "@fortawesome/fontawesome-free": "^6.3.0",
+    "@fortawesome/fontawesome-free": "^6.4.0",
     "bootstrap": "^5.2.3",
     "bootstrap-social": "^5.1.1"
   },
   "devDependencies": {
-    "eslint": "^8.36.0"
+    "eslint": "^8.40.0"
   }
 }
