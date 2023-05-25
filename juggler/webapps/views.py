@@ -99,7 +99,7 @@ class SpinnerView(TemplateView):
         if os.path.isdir(path):
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         else:
-            os.mkdir(os.path.join("juggler/media", "deployments"))
+            os.makedirs(path)
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         with open(yaml_file, "w") as fout:
             fout.write(result)
