@@ -13,7 +13,7 @@ from django.views.generic import TemplateView
 from oauth2_provider.models import Application, Grant
 from oauthlib.common import generate_token
 
-from config.settings.base import OIDC_RSA_PUBLIC_KEY, env
+from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
@@ -82,7 +82,12 @@ class SpinnerView(TemplateView):
         random_app_id = str(uuid.uuid4())
 
         app_template1 = Template(app_template)
-        server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
+        # with protocol but without port and trailing slash
+        server_address = (
+            "https://" + os.getenv("DJANGO_ALLOWED_HOSTS")
+            if os.getenv("DJANGO_ALLOWED_HOSTS")
+            else "http://localhost"
+        )
         result = app_template1.render(
             template.Context(
                 {
@@ -204,7 +209,12 @@ class RestoreView(TemplateView):
         url = "/" + app_id + "/"
         app_template_1 = app_template.split("---")[1]
         app_template1 = Template(app_template_1)
-        server_address = env("DJANGO_ALLOWED_HOSTS", default="http://localhost")
+        # with protocol but without port and trailing slash
+        server_address = (
+            "https://" + os.getenv("DJANGO_ALLOWED_HOSTS")
+            if os.getenv("DJANGO_ALLOWED_HOSTS")
+            else "http://localhost"
+        )
         result = app_template1.render(
             template.Context(
                 {
