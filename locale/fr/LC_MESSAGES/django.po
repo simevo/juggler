@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-21 10:57+0000\n"
+"POT-Creation-Date: 2023-08-10 16:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -345,8 +345,8 @@ msgid "Deploying the %(webapp_name)s app instance"
 msgstr "Déploiement de l'instance d'application %(webapp_name)s"
 
 #: juggler/templates/pages/spinner.html:16
-msgid "The app will start in 1-6 minutes. Please be patient!"
-msgstr "L'application démarrera dans 1 à 6 minutes. Veuillez être patient!"
+msgid "The app should start in less than one minute. Please be patient!"
+msgstr "L'application devrait démarrer en moins d'une minute. Veuillez être patient!"
 
 #: juggler/templates/snippets/webapp.html:15
 msgid "this app is reserved for you"
