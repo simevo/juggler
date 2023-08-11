@@ -11,17 +11,6 @@ then you can install the **Juggler** web-app outside of the cluster (for example
 
 For example if Juggler is installed at https://saas.example.com, the users will access their own reserved instances of the secondary web-apps at throwaway addresses such as https://saas.example.com/47edfce2-e838-46cd-8bbf-81a01e49457c.
 
-The requirements on the secondary web-apps are:
-
-- they have a `deployment.yml` template
-- they are based on public docker images
-- either they can be served from any relative path, or they can be reconfigured to do so.
-
-Sample secondary web-apps:
-
-- [webapp2](https://gitlab.com/simevo/webapp2/): demo Vue 3 web-app
-- [demo-react](https://gitlab.com/simevo/demo-react): demo React web-app
-
 Project home: https://gitlab.com/simevo/juggler
 
 ## Functionalities
@@ -62,7 +51,7 @@ Project home: https://gitlab.com/simevo/juggler
 
 If you want to use Juggler, read the **user docs**:
 
-- [System Administraton Guide](docs/admin.md) to learn how to manage an instance.
+- [System Administraton Guide](docs/admin.md) to learn how to manage an instance and publish your web-apps.
 
 - [User Guide](docs/usage.md), for the end-users
 
