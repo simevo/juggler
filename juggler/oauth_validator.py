@@ -7,7 +7,8 @@ class CustomOAuth2Validator(OAuth2Validator):
         claims["email"] = request.user.email
         claims["username"] = request.user.username
         claims["token_type"] = "access"
-        claims["groups"] = []
+        groups = [group.name for group in request.user.groups.all()]
+        claims["groups"] = groups
         claims["user_id"] = 1
 
         return claims
