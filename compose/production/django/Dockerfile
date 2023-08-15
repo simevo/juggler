@@ -1,4 +1,4 @@
-ARG PYTHON_VERSION=3.11.3-slim-bullseye
+ARG PYTHON_VERSION=3.11.4-slim-bookworm
 
 
 

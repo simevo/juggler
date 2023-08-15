@@ -1,4 +1,4 @@
-FROM nginx:1.21.6
+FROM nginx:1.25.1
 
 COPY ./compose/local/front/40-watch-webapps.sh /docker-entrypoint.d/40-watch-webapps.sh
 COPY ./compose/local/front/nginxReloader.sh /usr/local/bin/nginxReloader.sh

@@ -39,7 +39,7 @@ services:
     command: /start
 
   postgres:
-    image: postgres:13.6
+    image: postgres:15
     container_name: juggler_local_postgres
     volumes:
       - juggler_local_postgres_data:/var/lib/postgresql/data:Z
