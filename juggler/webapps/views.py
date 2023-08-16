@@ -143,7 +143,7 @@ class SpinnerView(TemplateView):
             nodeport=nodeport,
             appname=user_webapp_name,
         )
-        Application.objects.create(
+        curr_application = Application(
             name=user_webapp_name,
             user=user,
             client_id=random_app_id,
@@ -153,7 +153,8 @@ class SpinnerView(TemplateView):
             redirect_uris=url,
             algorithm=Application.RS256_ALGORITHM,
         )
-        curr_application = Application.objects.all().get(name=user_webapp_name)
+        client_secret = curr_application.client_secret
+        curr_application.save()
         tok = generate_token()
         Grant.objects.create(
             code=tok,
@@ -169,7 +170,7 @@ class SpinnerView(TemplateView):
             "url": url,
             "app_id": random_app_id,
             "client_id": curr_application.client_id,
-            "client_secret": curr_application.client_secret,
+            "client_secret": client_secret,
             "code": tok,
         }
 
