@@ -45,55 +45,54 @@
 
   <body >
     <div style="min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto;">
-    <div class="mb-1">
-      <nav class="navbar navbar-expand-md navbar-dark" style="background-color: #2f7878;">
-        <div class="container-fluid">
-          <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <a class="navbar-brand" href="{% url 'home' %}" title="Juggler">
-            <img src="{% static 'images/juggler.svg' %}" alt="juggler.svg" width="30" height="30">
-          </a>
+      <div class="mb-1">
+        <nav class="navbar navbar-expand-sm navbar-dark" style="background-color: #2f7878;">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}" title="Juggler">
+              <img src="{% static 'images/juggler.svg' %}" alt="juggler.svg" width="30" height="30">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample03" aria-controls="navbarsExample03" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
 
-          <div class="collapse navbar-collapse d-flex justify-content-between" id="navbarSupportedContent">
-            <div class="navbar-nav mr-auto d-flex">
-              <div class="nav-item active">
-                <a class="nav-link" href="{% url 'home' %}">{{ site_name }} <span class="visually-hidden">(current)</span></a>
+            <div class="collapse navbar-collapse" id="navbarsExample03">
+              <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'home' %}">{{ site_name }} <span class="visually-hidden">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'about' %}">{% translate "About" %}</a>
+                </li>
+              </ul>
+              <div class="navbar-nav">
+                {% if request.user.is_authenticated %}
+                  <div class="d-flex flex-column">
+                    <div class="nav-item d-flex justify-content-end">
+                      {# URL provided by django-allauth/account/urls.py #}
+                      <div class="nav-link" style="padding: 0; color: #9ebdbd;">{% translate "Welcome" %}, <a href="{% url 'users:detail' request.user.username  %}" style="color: #dddddd;">{{ request.user.username }}</a></div>
+                    </div>
+                    <div class="nav-item d-flex justify-content-end">
+                      {# URL provided by django-allauth/account/urls.py #}
+                      <div class="nav-link" style="padding: 0; color: #9ebdbd;"><!-- Technical, Polisim, Deployers | --><a href="{% url 'account_logout' %}" style="color: #dddddd;">{% translate "Logout" %}</a></div>
+                    </div>
+                  </div>
+                {% else %}
+                  {% if ACCOUNT_ALLOW_REGISTRATION %}
+                    <div class="nav-item d-flex justify-content-end">
+                      {# URL provided by django-allauth/account/urls.py #}
+                      <a id="sign-up-link" class="nav-link" href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
+                    </div>
+                  {% endif %}
+                  <div class="nav-item d-flex justify-content-end">
+                    {# URL provided by django-allauth/account/urls.py #}
+                    <a id="log-in-link" class="nav-link" href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
+                  </div>
+                {% endif %}
               </div>
-              <div class="nav-item">
-                <a class="nav-link" href="{% url 'about' %}">{% translate "About" %}</a>
-              </div>
-            </div>
-            <div class="navbar-nav mr-auto">
-              {% if request.user.is_authenticated %}
-              <div class="d-flex flex-column">
-                <div class="nav-item d-flex justify-content-end">
-                  {# URL provided by django-allauth/account/urls.py #}
-                  <div class="nav-link" style="padding: 0; color: #9ebdbd;">{% translate "Welcome" %}, <a href="{% url 'users:detail' request.user.username  %}" style="color: #dddddd;">{{ request.user.username }}</a></div>
-                </div>
-                <div class="nav-item">
-                  {# URL provided by django-allauth/account/urls.py #}
-                  <div class="nav-link" style="padding: 0; color: #9ebdbd;"><!-- Technical, Polisim, Deployers | --><a href="{% url 'account_logout' %}" style="color: #dddddd;">{% translate "Logout" %}</a></div>
-                </div>
-              </div>
-              {% else %}
-                {% if ACCOUNT_ALLOW_REGISTRATION %}
-              <div class="nav-item">
-                {# URL provided by django-allauth/account/urls.py #}
-                <a id="sign-up-link" class="nav-link" href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
-              </div>
-              {% endif %}
-                <div class="nav-item">
-                  {# URL provided by django-allauth/account/urls.py #}
-                  <a id="log-in-link" class="nav-link" href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
-                </div>
-              {% endif %}
             </div>
           </div>
-        </div>
-      </nav>
-
-    </div>
+        </nav>
+      </div>
 
     <div class="container">
 
