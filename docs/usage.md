@@ -12,7 +12,7 @@ Clicking on the "_Deploy a new app_" button opens a modal window with the list o
 
 ![screen-shot of Juggler showing the available apps that can be deployed](/juggler/static/images/juggler2.png)
 
-If you click "_Deploy_" for one of these apps, Juggler starts showing a spinner and does some preparation in the background as the app is started in a Kubernetes cluster (this can take anywhere from 1 to 6 minutes, please be patient!):
+If you click "_Deploy_" for one of these apps, Juggler starts showing a spinner and does some preparation in the background as the app is started in (this should take less than one minute, please be patient!):
 
 ![screen-shot of Juggler showing an app being deployed with rotating spinner icon](/juggler/static/images/juggler3.png)
 
