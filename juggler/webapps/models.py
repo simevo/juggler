@@ -79,3 +79,39 @@ class Instance(models.Model):
     appname = models.TextField(max_length=100)
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
+
+
+class ReportsUserapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    count = models.BigIntegerField(blank=True, null=True)
+    total_lifetime = models.DurationField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_userapps"
+
+
+class ReportsLiveapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    age = models.DurationField(blank=True, null=True)
+    status = models.ForeignKey(Status, on_delete=models.CASCADE)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_liveapps"
+
+
+class ReportsGroupapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    count = models.BigIntegerField(blank=True, null=True)
+    total_lifetime = models.DurationField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_groupapps"

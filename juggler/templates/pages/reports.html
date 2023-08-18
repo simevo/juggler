@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="row">
+  <div class="col mb-5">
+    <h1>Reports</h1>
+    <hr>
+    <ul>
+      <li>list who started how many dead webapps and how long they were alive</li>
+      {{ reports_userapps | json_script:"reports-userapps" }}
+      <li>list live (non-DEAD status) webapps, their age and who started them</li>
+      {{ reports_liveapps | json_script:"reports-liveapps" }}
+      <li>list which group started how many dead webapps and how long they were alive</li>
+      {{ reports_groupapps |json_script:"reports-groupapps" }}
+    </ul>
+  </div>
+</div>
+{% endblock %}

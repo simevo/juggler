@@ -7,6 +7,8 @@ from datetime import datetime, timedelta
 import pytz
 import yaml
 from django import template
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.core import serializers
 from django.shortcuts import render
 from django.template import Template
 from django.views.generic import TemplateView
@@ -17,7 +19,20 @@ from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
-from .models import Groupapp, Instance, Userapp, Webapp
+from .models import (
+    Groupapp,
+    Instance,
+    ReportsGroupapps,
+    ReportsLiveapps,
+    ReportsUserapps,
+    Userapp,
+    Webapp,
+)
+
+
+class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_superuser
 
 
 class AboutPageView(TemplateView):
@@ -235,3 +250,22 @@ class RestoreView(TemplateView):
         helpers.create_deployment(result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)
+
+
+class ReportsPageView(SuperUserRequiredMixin, TemplateView):
+
+    template_name = "pages/reports.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        reports_userapps = ReportsUserapps.objects.all()
+        context["reports_userapps"] = serializers.serialize("python", reports_userapps)
+        reports_liveapps = ReportsLiveapps.objects.all()
+        context["reports_liveapps"] = serializers.serialize("python", reports_liveapps)
+        reports_groupapps = ReportsGroupapps.objects.all()
+        context["reports_groupapps"] = serializers.serialize(
+            "python", reports_groupapps
+        )
+
+        return context
