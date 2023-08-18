@@ -51,17 +51,13 @@ class IndexPageView(TemplateView):
                 if not webapp.public_boolean:
                     reserved_app_list.append(webapp)
 
-        instance_list = Instance.objects.filter(
-            user_id=request.user.id, status_id="ALIVE"
-        ) | Instance.objects.filter(
-            user_id=request.user.id, status_id="STARTING"
+        instance_list = Instance.objects.filter(user_id=request.user.id).exclude(
+            status_id="DEAD"
         )
-        undo_list = Instance.objects.filter(user_id=request.user.id, status_id="DEAD")
         data = {
             "public_app_list": public_app_list,
             "reserved_app_list": reserved_app_list,
             "instance_list": instance_list,
-            "undo_list": undo_list,
         }
         return render(request, "pages/home.html", data)
 
@@ -78,7 +74,8 @@ class SpinnerView(TemplateView):
         user_id = request.user.id
 
         # choose a random node port which is not yet used
-        my_nodeports = [x.nodeport for x in Instance.objects.all()]
+        instances = Instance.objects.exclude(status_id="DEAD")
+        my_nodeports = [x.nodeport for x in instances]
         k8s_nodeports = helpers.get_nodeports()
         nodeports = my_nodeports + k8s_nodeports
         port = random.randrange(30000, 32768)

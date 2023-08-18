@@ -14,6 +14,7 @@ def auto_delete():
             helpers.delete_nginx_file(instance.id)
             helpers.delete_deployment(instance.appname)
             helpers.delete_service(instance.appname)
-            instance.delete()
+            instance.status = helpers.get_status("DEAD")
+            instance.save()
             print(instance.appname + " has been deleted automatically")
     helpers.detect_status()

@@ -75,6 +75,10 @@ def get_nodeports():
         return []
 
 
+def get_status(status_id):
+    return Status.objects.all().get(id=status_id)
+
+
 def detect_status():
     ret = core_v1_api.list_pod_for_all_namespaces(watch=False)
     starting_instances = Instance.objects.all().filter(status_id="STARTING")
