@@ -13,3 +13,4 @@ all:
 	cp node_modules/font-awesome/fonts/fontawesome-webfont.ttf juggler/static/fonts/.
 	cp node_modules/font-awesome/fonts/fontawesome-webfont.eot juggler/static/fonts/.
 	cp node_modules/font-awesome/fonts/fontawesome-webfont.svg juggler/static/fonts/.
+	cp node_modules/alpinejs/dist/cdn.min.js juggler/static/js/alpine.js

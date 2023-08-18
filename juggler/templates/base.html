@@ -39,6 +39,9 @@
       <!-- place project specific Javascript in this file -->
       <script defer src="{% static 'js/project.js' %}"></script>
 
+      <!-- hook for pages to insert the additional Javascript they need -->
+      {% block page_specific_js %}
+      {% endblock %}
     {% endblock javascript %}
 
   </head>

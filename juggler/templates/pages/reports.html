@@ -2,19 +2,60 @@
 
 {% load static %}
 
+{% block page_specific_js %}
+  <script defer src="{% static 'js/alpine.js' %}"></script>
+{% endblock %}
+
 {% block content %}
+{{ reports_userapps | json_script:"reports-userapps" }}
+{{ reports_liveapps | json_script:"reports-liveapps" }}
+{{ reports_groupapps |json_script:"reports-groupapps" }}
+
 <div class="row">
   <div class="col mb-5">
     <h1>Reports</h1>
     <hr>
-    <ul>
+    <ul x-data="reports">
       <li>list who started how many dead webapps and how long they were alive</li>
-      {{ reports_userapps | json_script:"reports-userapps" }}
+      <ul>
+        <template x-for="item in reports_userapps" :key="item.pk">
+          <li>
+            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
+          </li>
+        </template>
+      </ul>
       <li>list live (non-DEAD status) webapps, their age and who started them</li>
-      {{ reports_liveapps | json_script:"reports-liveapps" }}
+      <ul>
+        <template x-for="item in reports_liveapps" :key="item.pk">
+          <li>
+            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
+          </li>
+        </template>
+      </ul>
       <li>list which group started how many dead webapps and how long they were alive</li>
-      {{ reports_groupapps |json_script:"reports-groupapps" }}
+      <ul>
+        <template x-for="item in reports_groupapps" :key="item.pk">
+          <li>
+            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
+          </li>
+        </template>
+      </ul>
     </ul>
   </div>
 </div>
+
+<script>
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('reports', () => ({
+      open: false,
+      reports_userapps: JSON.parse(document.getElementById('reports-userapps').textContent),
+      reports_liveapps: JSON.parse(document.getElementById('reports-liveapps').textContent),
+      reports_groupapps: JSON.parse(document.getElementById('reports-groupapps').textContent),
+  
+      toggle() {
+          this.open = ! this.open
+      }
+    }))
+  })
+</script>
 {% endblock %}
