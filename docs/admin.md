@@ -147,10 +147,13 @@ Edit the `Webapps.webapp` model and add your own secondary web-apps; to configur
 - `url`: link with additional info on the web-app
 - `duration`: time in hours after which instances will be killed
 - `template`: insert here the k8s `deployment.yml`
-- `public`: if true, the app will be visible to all logged-in users; otherwise it will be visible only to those users associated to the app in the `Webapps.userapp` model
+- `public`: if true, the app will be visible to all logged-in users; otherwise it will be visible only to those users associated to the app in the `Webapps.userapp` model and to members of groups associated to the app in the `Webapps.groupapp`
 - `proxy`: the nginx snippets template
 
-For non-public secondary web-apps, configure which users will see which app by editing the `Webapps.userapp` model.
+For non-public secondary web-apps:
+
+- configure which users will see which app by editing the `Webapps.userapp` model
+- configure which groups will see which app by editing the `Webapps.groupapp` model.
 
 ## Test the web-app
 

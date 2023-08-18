@@ -1,5 +1,6 @@
 import uuid
 
+from django.contrib.auth.models import Group
 from django.db import models
 
 from juggler.users.models import User
@@ -38,6 +39,19 @@ class Userapp(models.Model):
 
     class Meta:
         unique_together = ["user", "webapp"]
+
+
+class Groupapp(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+
+    def __str__(self):
+        ret = self.group.name + "<->" + self.webapp.name
+        return ret
+
+    class Meta:
+        unique_together = ["group", "webapp"]
 
 
 class Status(models.Model):

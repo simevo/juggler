@@ -17,7 +17,7 @@ from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
-from .models import Instance, Status, Userapp, Webapp
+from .models import Groupapp, Instance, Status, Userapp, Webapp
 
 
 class AboutPageView(TemplateView):
@@ -37,12 +37,19 @@ class IndexPageView(TemplateView):
 
     def get(self, request):
         public_app_list = Webapp.objects.filter(public_boolean=True)
-        reserved_userapps = Userapp.objects.filter(user_id=request.user.id)
         reserved_app_list = []
+        reserved_userapps = Userapp.objects.filter(user_id=request.user.id)
         for reserved_userapp in reserved_userapps:
             webapp = Webapp.objects.get(id=reserved_userapp.webapp_id)
             if not webapp.public_boolean:
                 reserved_app_list.append(webapp)
+        groups = [group for group in request.user.groups.all()]
+        for group in groups:
+            reserved_groupapps = Groupapp.objects.filter(group_id=group.id)
+            for reserved_groupapp in reserved_groupapps:
+                webapp = Webapp.objects.get(id=reserved_groupapp.webapp_id)
+                if not webapp.public_boolean:
+                    reserved_app_list.append(webapp)
 
         instance_list = Instance.objects.filter(
             user_id=request.user.id, status_id="ALIVE"
@@ -136,7 +143,7 @@ class SpinnerView(TemplateView):
             nodeport=nodeport,
             appname=user_webapp_name,
         )
-        Application.objects.create(
+        curr_application = Application(
             name=user_webapp_name,
             user=user,
             client_id=random_app_id,
@@ -146,7 +153,8 @@ class SpinnerView(TemplateView):
             redirect_uris=url,
             algorithm=Application.RS256_ALGORITHM,
         )
-        curr_application = Application.objects.all().get(name=user_webapp_name)
+        client_secret = curr_application.client_secret
+        curr_application.save()
         tok = generate_token()
         Grant.objects.create(
             code=tok,
@@ -162,7 +170,7 @@ class SpinnerView(TemplateView):
             "url": url,
             "app_id": random_app_id,
             "client_id": curr_application.client_id,
-            "client_secret": curr_application.client_secret,
+            "client_secret": client_secret,
             "code": tok,
         }
 

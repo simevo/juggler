@@ -323,6 +323,7 @@ pem = public_key.public_bytes(
 OIDC_RSA_PUBLIC_KEY = pem.decode()
 OAUTH2_PROVIDER = {
     "OIDC_ENABLED": True,
+    "PKCE_REQUIRED": False,
     "OIDC_RSA_PRIVATE_KEY": OIDC_RSA_PRIVATE_KEY,
     "SCOPES": {
         "openid": "OpenID Connect scope",

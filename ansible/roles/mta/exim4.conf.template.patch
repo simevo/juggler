@@ -1,10 +1,18 @@
---- /etc/exim4/exim4.conf.template      2017-01-07 14:38:00.000000000 +0100
-+++ exim4.conf.template 2017-03-02 05:53:30.633088485 +0100
-@@ -1702,6 +1702,7 @@
+--- /etc/exim4/exim4.conf.template    2023-07-02 14:56:17.000000000 +0200
++++ exim4.conf.template 2023-08-16 07:19:01.675917866 +0200
+@@ -1639,6 +1639,7 @@
+ remote_smtp:
+   debug_print = "T: remote_smtp for $local_part@$domain"
+   driver = smtp
++  protocol = smtps
+ .ifdef REMOTE_SMTP_HOSTS_AVOID_TLS
+   hosts_avoid_tls = REMOTE_SMTP_HOSTS_AVOID_TLS
+ .endif
+@@ -1714,6 +1715,7 @@
  remote_smtp_smarthost:
    debug_print = "T: remote_smtp_smarthost for $local_part@$domain"
    driver = smtp
 +  protocol = smtps
- .ifndef IGNORE_SMTP_LINE_LENGTH_LIMIT
-   message_size_limit = ${if > {$max_received_linelength}{998} {1}{0}}
- .endif
+   multi_domain
+   hosts_try_auth = <; ${if exists{CONFDIR/passwd.client} \
+         {\
