@@ -6,7 +6,7 @@ from scheduler import helpers
 
 def auto_delete():
     print("loading scheduled job...")
-    instances = Instance.objects.all()
+    instances = Instance.objects.exclude(status_id="DEAD")
     for instance in instances:
         if datetime.timestamp(instance.valid_until) <= datetime.timestamp(
             datetime.now()
