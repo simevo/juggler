@@ -17,7 +17,7 @@ from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
-from .models import Groupapp, Instance, Status, Userapp, Webapp
+from .models import Groupapp, Instance, Userapp, Webapp
 
 
 class AboutPageView(TemplateView):
@@ -129,7 +129,7 @@ class SpinnerView(TemplateView):
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
 
-        status_starting = Status.objects.all().get(id="STARTING")
+        status_starting = helpers.get_status("STARTING")
         Instance.objects.create(
             id=random_app_id,
             user=user,
@@ -181,7 +181,7 @@ class DeleteView(TemplateView):
         app_id = pk
         requested_app = Instance.objects.all().get(id=app_id)
         data = {"pk": requested_app.id}
-        requested_app.status = Status.objects.all().get(id="DEAD")
+        requested_app.status = helpers.get_status("DEAD")
         helpers.delete_deployment(requested_app.appname)
         time.sleep(5)
         requested_app.save()
@@ -207,7 +207,7 @@ class RestoreView(TemplateView):
     def get(self, request, pk):
         app_id = pk
         requested_app = Instance.objects.all().get(id=app_id)
-        requested_app.status = Status.objects.all().get(id="ALIVE")
+        requested_app.status = helpers.get_status("ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
         app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name.lower()

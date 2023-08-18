@@ -89,7 +89,7 @@ def detect_status():
                 and i.status.phase == "Running"
                 and starting_instance.id in i.metadata.name
             ):
-                starting_instance.status = Status.objects.all().get(id="ALIVE")
+                starting_instance.status = get_status("ALIVE")
                 starting_instance.save()
 
 
