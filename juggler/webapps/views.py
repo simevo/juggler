@@ -260,16 +260,12 @@ class ReportsPageView(SuperUserRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
 
         reports_userapps = ReportsUserapps.objects.all()
-        context["reports_userapps"] = serializers.serialize(
-            "python", reports_userapps, use_natural_foreign_keys=True
-        )
+        context["reports_userapps"] = serializers.serialize("python", reports_userapps)
         reports_liveapps = ReportsLiveapps.objects.all()
-        context["reports_liveapps"] = serializers.serialize(
-            "python", reports_liveapps, use_natural_foreign_keys=True
-        )
+        context["reports_liveapps"] = serializers.serialize("python", reports_liveapps)
         reports_groupapps = ReportsGroupapps.objects.all()
         context["reports_groupapps"] = serializers.serialize(
-            "python", reports_groupapps, use_natural_foreign_keys=True
+            "python", reports_groupapps
         )
 
         return context
