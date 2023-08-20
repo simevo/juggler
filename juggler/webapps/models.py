@@ -25,6 +25,17 @@ class Webapp(models.Model):
         ret = self.name
         return ret
 
+    def allowed_fields(self):
+        return [
+            "id",
+            "name",
+            "url",
+            "description",
+        ]
+
+    def natural_key(self):
+        return django_sub_dict(self)
+
     class Meta:
         unique_together = ["name"]
 
@@ -79,6 +90,18 @@ class Instance(models.Model):
     appname = models.TextField(max_length=100)
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
+
+
+def django_sub_dict(obj):
+    allowed_fields = obj.allowed_fields()
+    sub_dict = {}
+    for field in obj._meta.fields:
+        if field.name in allowed_fields:
+            if field.is_relation:
+                sub_dict[field.name] = django_sub_dict(getattr(obj, field.name))
+            else:
+                sub_dict[field.name] = getattr(obj, field.name)
+    return sub_dict
 
 
 class ReportsUserapps(models.Model):

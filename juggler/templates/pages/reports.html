@@ -29,8 +29,8 @@
           <tbody>
             <template x-for="item in reports_userapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
-                <td x-text="item.fields.user"></td>
+                <td x-text="JSON.stringify(item.fields.webapp)"></td>
+                <td x-text="JSON.stringify(item.fields.user)"></td>
                 <td x-text="item.fields.count"></td>
                 <td x-text="item.fields.total_lifetime"></td>
               </tr>
@@ -51,8 +51,8 @@
           <tbody>
             <template x-for="item in reports_liveapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
-                <td x-text="item.fields.user"></td>
+                <td x-text="JSON.stringify(item.fields.webapp)"></td>
+                <td x-text="JSON.stringify(item.fields.user)"></td>
                 <td x-text="item.fields.status"></td>
                 <td x-text="item.fields.age"></td>
               </tr>
@@ -73,7 +73,7 @@
           <tbody>
             <template x-for="item in reports_groupapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
+                <td x-text="JSON.stringify(item.fields.webapp)"></td>
                 <td x-text="item.fields.group"></td>
                 <td x-text="item.fields.count"></td>
                 <td x-text="item.fields.total_lifetime"></td>
