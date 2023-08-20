@@ -16,30 +16,72 @@
     <h1>Reports</h1>
     <hr>
     <ul x-data="reports">
-      <li>list who started how many dead webapps and how long they were alive</li>
-      <ul>
-        <template x-for="item in reports_userapps" :key="item.pk">
-          <li>
-            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
-          </li>
-        </template>
-      </ul>
-      <li>list live (non-DEAD status) webapps, their age and who started them</li>
-      <ul>
-        <template x-for="item in reports_liveapps" :key="item.pk">
-          <li>
-            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
-          </li>
-        </template>
-      </ul>
-      <li>list which group started how many dead webapps and how long they were alive</li>
-      <ul>
-        <template x-for="item in reports_groupapps" :key="item.pk">
-          <li>
-            <pre x-text="JSON.stringify(item.fields, null, '  ')"/>
-          </li>
-        </template>
-      </ul>
+      <li>list who started how many dead webapps and how long they were alive
+        <table class="table table-striped table-bordered border-secondary">
+          <thead>
+            <tr>
+              <th scope="col">webapp</th>
+              <th scope="col">user</th>
+              <th scope="col">count</th>
+              <th scope="col">total lifetime</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="item in reports_userapps" :key="item.pk">
+              <tr>
+                <td x-text="item.fields.webapp"></td>
+                <td x-text="item.fields.user"></td>
+                <td x-text="item.fields.count"></td>
+                <td x-text="item.fields.total_lifetime"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </li>
+      <li>list live (non-DEAD status) webapps, their age and who started them
+        <table class="table table-striped table-bordered border-secondary">
+          <thead>
+            <tr>
+              <th scope="col">webapp</th>
+              <th scope="col">user</th>
+              <th scope="col">status</th>
+              <th scope="col">age</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="item in reports_liveapps" :key="item.pk">
+              <tr>
+                <td x-text="item.fields.webapp"></td>
+                <td x-text="item.fields.user"></td>
+                <td x-text="item.fields.status"></td>
+                <td x-text="item.fields.age"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </li>
+      <li>list which group started how many dead webapps and how long they were alive
+        <table class="table table-striped table-bordered border-secondary">
+          <thead>
+            <tr>
+              <th scope="col">webapp</th>
+              <th scope="col">group</th>
+              <th scope="col">count</th>
+              <th scope="col">total lifetime</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="item in reports_groupapps" :key="item.pk">
+              <tr>
+                <td x-text="item.fields.webapp"></td>
+                <td x-text="item.fields.group"></td>
+                <td x-text="item.fields.count"></td>
+                <td x-text="item.fields.total_lifetime"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </li>
     </ul>
   </div>
 </div>
