@@ -8,6 +8,7 @@ import pytz
 import yaml
 from django import template
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.models import Group
 from django.core import serializers
 from django.shortcuts import render
 from django.template import Template
@@ -252,6 +253,15 @@ class RestoreView(TemplateView):
         return render(request, "pages/restore.html", data)
 
 
+def rearrange(array, allowed_fields):
+    rearranged = {}
+    for item in array:
+        rearranged[item["pk"]] = {
+            k: v for k, v in item["fields"].items() if k in allowed_fields
+        }
+    return rearranged
+
+
 class ReportsPageView(SuperUserRequiredMixin, TemplateView):
 
     template_name = "pages/reports.html"
@@ -259,6 +269,17 @@ class ReportsPageView(SuperUserRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
+        users = User.objects.filter(is_active=True)
+        context["users"] = rearrange(
+            serializers.serialize("python", users), ["username", "email"]
+        )
+        groups = Group.objects.all()
+        context["groups"] = rearrange(serializers.serialize("python", groups), ["name"])
+        webapps = Webapp.objects.all()
+        context["webapps"] = rearrange(
+            serializers.serialize("python", webapps),
+            ["name", "url", "description", "public_boolean"],
+        )
         reports_userapps = ReportsUserapps.objects.all()
         context["reports_userapps"] = serializers.serialize("python", reports_userapps)
         reports_liveapps = ReportsLiveapps.objects.all()

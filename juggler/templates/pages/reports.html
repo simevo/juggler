@@ -7,6 +7,9 @@
 {% endblock %}
 
 {% block content %}
+{{ users | json_script:"users" }}
+{{ groups | json_script:"groups" }}
+{{ webapps | json_script:"webapps" }}
 {{ reports_userapps | json_script:"reports-userapps" }}
 {{ reports_liveapps | json_script:"reports-liveapps" }}
 {{ reports_groupapps |json_script:"reports-groupapps" }}
@@ -29,8 +32,8 @@
           <tbody>
             <template x-for="item in reports_userapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
-                <td x-text="item.fields.user"></td>
+                <td x-text="webapps[item.fields.webapp].name"></td>
+                <td x-text="users[item.fields.user].username"></td>
                 <td x-text="item.fields.count"></td>
                 <td x-text="item.fields.total_lifetime"></td>
               </tr>
@@ -51,8 +54,8 @@
           <tbody>
             <template x-for="item in reports_liveapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
-                <td x-text="item.fields.user"></td>
+                <td x-text="webapps[item.fields.webapp].name"></td>
+                <td x-text="users[item.fields.user].username"></td>
                 <td x-text="item.fields.status"></td>
                 <td x-text="item.fields.age"></td>
               </tr>
@@ -73,8 +76,8 @@
           <tbody>
             <template x-for="item in reports_groupapps" :key="item.pk">
               <tr>
-                <td x-text="item.fields.webapp"></td>
-                <td x-text="item.fields.group"></td>
+                <td x-text="webapps[item.fields.webapp].name"></td>
+                <td x-text="groups[item.fields.group].name"></td>
                 <td x-text="item.fields.count"></td>
                 <td x-text="item.fields.total_lifetime"></td>
               </tr>
@@ -90,6 +93,9 @@
   document.addEventListener('alpine:init', () => {
     Alpine.data('reports', () => ({
       open: false,
+      users: JSON.parse(document.getElementById('users').textContent),
+      groups: JSON.parse(document.getElementById('groups').textContent),
+      webapps: JSON.parse(document.getElementById('webapps').textContent),
       reports_userapps: JSON.parse(document.getElementById('reports-userapps').textContent),
       reports_liveapps: JSON.parse(document.getElementById('reports-liveapps').textContent),
       reports_groupapps: JSON.parse(document.getElementById('reports-groupapps').textContent),
