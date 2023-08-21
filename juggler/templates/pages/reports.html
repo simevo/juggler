@@ -20,70 +20,13 @@
     <hr>
     <ul x-data="reports">
       <li>list who started how many dead webapps and how long they were alive
-        <table class="table table-striped table-bordered border-secondary">
-          <thead>
-            <tr>
-              <th scope="col">webapp</th>
-              <th scope="col">user</th>
-              <th scope="col">count</th>
-              <th scope="col">total lifetime</th>
-            </tr>
-          </thead>
-          <tbody>
-            <template x-for="item in reports_userapps" :key="item.pk">
-              <tr>
-                <td x-text="webapps[item.fields.webapp].name"></td>
-                <td x-text="users[item.fields.user].username"></td>
-                <td x-text="item.fields.count"></td>
-                <td x-text="item.fields.total_lifetime"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
+        {% include "snippets/table.html" with data='{"index": 0, "columns": [{"label": "Webapp", "variable": "webapp", "display": "webapps[item.fields.webapp].name"}, {"label": "User", "variable": "user", "display": "users[item.fields.user].username"}, {"label": "Count", "variable": "count", "display": "item.fields.count"}, {"label": "Total lifetime (hours)", "variable": "total_lifetime", "display": "item.fields.total_lifetime"}]}' %}
       </li>
       <li>list live (non-DEAD status) webapps, their age and who started them
-        <table class="table table-striped table-bordered border-secondary">
-          <thead>
-            <tr>
-              <th scope="col">webapp</th>
-              <th scope="col">user</th>
-              <th scope="col">status</th>
-              <th scope="col">age</th>
-            </tr>
-          </thead>
-          <tbody>
-            <template x-for="item in reports_liveapps" :key="item.pk">
-              <tr>
-                <td x-text="webapps[item.fields.webapp].name"></td>
-                <td x-text="users[item.fields.user].username"></td>
-                <td x-text="item.fields.status"></td>
-                <td x-text="item.fields.age"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
+        {% include "snippets/table.html" with data='{"index": 1, "columns": [{ "label": "Webapp", "variable": "webapp", "display": "webapps[item.fields.webapp].name" }, { "label": "User", "variable": "user", "display": "users[item.fields.user].username" }, { "label": "Status", "variable": "status", "display": "item.fields.status" }, { "label": "Age (hours)", "variable": "age", "display": "item.fields.age" }] }' %}
       </li>
       <li>list which group started how many dead webapps and how long they were alive
-        <table class="table table-striped table-bordered border-secondary">
-          <thead>
-            <tr>
-              <th scope="col">webapp</th>
-              <th scope="col">group</th>
-              <th scope="col">count</th>
-              <th scope="col">total lifetime</th>
-            </tr>
-          </thead>
-          <tbody>
-            <template x-for="item in reports_groupapps" :key="item.pk">
-              <tr>
-                <td x-text="webapps[item.fields.webapp].name"></td>
-                <td x-text="groups[item.fields.group].name"></td>
-                <td x-text="item.fields.count"></td>
-                <td x-text="item.fields.total_lifetime"></td>
-              </tr>
-            </template>
-          </tbody>
-        </table>
+        {% include "snippets/table.html" with data='{ "index": 2, "columns": [{ "label": "Webapp", "variable": "webapp", "display": "webapps[item.fields.webapp].name" }, { "label": "Group", "variable": "group", "display": "groups[item.fields.group].name" }, { "label": "Count", "variable": "count", "display": "item.fields.count" }, { "label": "Total lifetime (hours)", "variable": "total_lifetime", "display": "item.fields.total_lifetime" }] }' %}
       </li>
     </ul>
   </div>
@@ -93,13 +36,25 @@
   document.addEventListener('alpine:init', () => {
     Alpine.data('reports', () => ({
       open: false,
+      sortCol: [null, null, null],
+      sortAsc: [false, false, false],
+      sort(col, index) {
+        if(this.sortCol[index] === col) this.sortAsc[index] = !this.sortAsc[index]
+        this.sortCol[index] = col
+        this.reports[index].sort((a, b) => {
+          if(a.fields[this.sortCol[index]] < b.fields[this.sortCol[index]]) return this.sortAsc[index]?1:-1
+          if(a.fields[this.sortCol[index]] > b.fields[this.sortCol[index]]) return this.sortAsc[index]?-1:1
+          return 0
+        })
+      },
       users: JSON.parse(document.getElementById('users').textContent),
       groups: JSON.parse(document.getElementById('groups').textContent),
       webapps: JSON.parse(document.getElementById('webapps').textContent),
-      reports_userapps: JSON.parse(document.getElementById('reports-userapps').textContent),
-      reports_liveapps: JSON.parse(document.getElementById('reports-liveapps').textContent),
-      reports_groupapps: JSON.parse(document.getElementById('reports-groupapps').textContent),
-  
+      reports: [
+        JSON.parse(document.getElementById('reports-userapps').textContent),
+        JSON.parse(document.getElementById('reports-liveapps').textContent),
+        JSON.parse(document.getElementById('reports-groupapps').textContent)
+      ],
       toggle() {
           this.open = ! this.open
       }

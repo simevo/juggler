@@ -78,6 +78,7 @@ THIRD_PARTY_APPS = [
 ]
 
 LOCAL_APPS = [
+    "juggler",
     "juggler.users",
     "juggler.webapps.apps.WebappsConfig",
 ]
