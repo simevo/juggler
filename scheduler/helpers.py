@@ -75,6 +75,10 @@ def get_nodeports():
         return []
 
 
+def get_status(status_id):
+    return Status.objects.all().get(id=status_id)
+
+
 def detect_status():
     ret = core_v1_api.list_pod_for_all_namespaces(watch=False)
     starting_instances = Instance.objects.all().filter(status_id="STARTING")
@@ -85,7 +89,7 @@ def detect_status():
                 and i.status.phase == "Running"
                 and starting_instance.id in i.metadata.name
             ):
-                starting_instance.status = Status.objects.all().get(id="ALIVE")
+                starting_instance.status = get_status("ALIVE")
                 starting_instance.save()
 
 

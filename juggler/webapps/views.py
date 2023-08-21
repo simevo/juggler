@@ -7,6 +7,9 @@ from datetime import datetime, timedelta
 import pytz
 import yaml
 from django import template
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.models import Group
+from django.core import serializers
 from django.shortcuts import render
 from django.template import Template
 from django.views.generic import TemplateView
@@ -17,7 +20,20 @@ from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
-from .models import Groupapp, Instance, Status, Userapp, Webapp
+from .models import (
+    Groupapp,
+    Instance,
+    ReportsGroupapps,
+    ReportsLiveapps,
+    ReportsUserapps,
+    Userapp,
+    Webapp,
+)
+
+
+class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_superuser
 
 
 class AboutPageView(TemplateView):
@@ -51,17 +67,13 @@ class IndexPageView(TemplateView):
                 if not webapp.public_boolean:
                     reserved_app_list.append(webapp)
 
-        instance_list = Instance.objects.filter(
-            user_id=request.user.id, status_id="ALIVE"
-        ) | Instance.objects.filter(
-            user_id=request.user.id, status_id="STARTING"
+        instance_list = Instance.objects.filter(user_id=request.user.id).exclude(
+            status_id="DEAD"
         )
-        undo_list = Instance.objects.filter(user_id=request.user.id, status_id="DEAD")
         data = {
             "public_app_list": public_app_list,
             "reserved_app_list": reserved_app_list,
             "instance_list": instance_list,
-            "undo_list": undo_list,
         }
         return render(request, "pages/home.html", data)
 
@@ -78,7 +90,8 @@ class SpinnerView(TemplateView):
         user_id = request.user.id
 
         # choose a random node port which is not yet used
-        my_nodeports = [x.nodeport for x in Instance.objects.all()]
+        instances = Instance.objects.exclude(status_id="DEAD")
+        my_nodeports = [x.nodeport for x in instances]
         k8s_nodeports = helpers.get_nodeports()
         nodeports = my_nodeports + k8s_nodeports
         port = random.randrange(30000, 32768)
@@ -132,7 +145,7 @@ class SpinnerView(TemplateView):
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
 
-        status_starting = Status.objects.all().get(id="STARTING")
+        status_starting = helpers.get_status("STARTING")
         Instance.objects.create(
             id=random_app_id,
             user=user,
@@ -184,7 +197,7 @@ class DeleteView(TemplateView):
         app_id = pk
         requested_app = Instance.objects.all().get(id=app_id)
         data = {"pk": requested_app.id}
-        requested_app.status = Status.objects.all().get(id="DEAD")
+        requested_app.status = helpers.get_status("DEAD")
         helpers.delete_deployment(requested_app.appname)
         time.sleep(5)
         requested_app.save()
@@ -210,7 +223,7 @@ class RestoreView(TemplateView):
     def get(self, request, pk):
         app_id = pk
         requested_app = Instance.objects.all().get(id=app_id)
-        requested_app.status = Status.objects.all().get(id="ALIVE")
+        requested_app.status = helpers.get_status("ALIVE")
         requested_app.save()
         app_template = Webapp.objects.all().get(id=requested_app.webapp_id).template
         app_name = Webapp.objects.all().get(id=requested_app.webapp_id).name.lower()
@@ -238,3 +251,42 @@ class RestoreView(TemplateView):
         helpers.create_deployment(result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
         return render(request, "pages/restore.html", data)
+
+
+def rearrange(array, allowed_fields):
+    rearranged = {}
+    for item in array:
+        rearranged[item["pk"]] = {
+            k: v for k, v in item["fields"].items() if k in allowed_fields
+        }
+    return rearranged
+
+
+class ReportsPageView(SuperUserRequiredMixin, TemplateView):
+
+    template_name = "pages/reports.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        users = User.objects.filter(is_active=True)
+        context["users"] = rearrange(
+            serializers.serialize("python", users), ["username", "email"]
+        )
+        groups = Group.objects.all()
+        context["groups"] = rearrange(serializers.serialize("python", groups), ["name"])
+        webapps = Webapp.objects.all()
+        context["webapps"] = rearrange(
+            serializers.serialize("python", webapps),
+            ["name", "url", "description", "public_boolean"],
+        )
+        reports_userapps = ReportsUserapps.objects.all()
+        context["reports_userapps"] = serializers.serialize("python", reports_userapps)
+        reports_liveapps = ReportsLiveapps.objects.all()
+        context["reports_liveapps"] = serializers.serialize("python", reports_liveapps)
+        reports_groupapps = ReportsGroupapps.objects.all()
+        context["reports_groupapps"] = serializers.serialize(
+            "python", reports_groupapps
+        )
+
+        return context

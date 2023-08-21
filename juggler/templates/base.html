@@ -39,6 +39,9 @@
       <!-- place project specific Javascript in this file -->
       <script defer src="{% static 'js/project.js' %}"></script>
 
+      <!-- hook for pages to insert the additional Javascript they need -->
+      {% block page_specific_js %}
+      {% endblock %}
     {% endblock javascript %}
 
   </head>
@@ -63,6 +66,14 @@
                 <li class="nav-item">
                   <a class="nav-link" href="{% url 'about' %}">{% translate "About" %}</a>
                 </li>
+                {% if request.user.is_superuser %}
+                <li class="nav-item ">
+                  <a class="nav-link" href="{% url 'reports' %}" title="Usage reports">
+                    Reports
+                    <span title="{% translate 'this feature is reserved for you' %}" class="fa fa-lock"></span>
+                  </a>
+                </li>
+                {% endif %}  
               </ul>
               <div class="navbar-nav">
                 {% if request.user.is_authenticated %}

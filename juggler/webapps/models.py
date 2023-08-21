@@ -7,7 +7,6 @@ from juggler.users.models import User
 
 
 class Webapp(models.Model):
-    # define department name and description columns, the id column will be added automatically.
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=20)
     icon = models.FileField(upload_to="icons/")
@@ -18,6 +17,8 @@ class Webapp(models.Model):
     proxy_template = models.TextField()
     user_apps = models.ManyToManyField(User, through="Instance")
     description = models.TextField()
+    ctime = models.DateTimeField(auto_now_add=True, null=True)
+    mtime = models.DateTimeField(auto_now=True)
     # this function will be invoked when this model object is foreign key of other model(for example Employee model.).
 
     def __str__(self):
@@ -32,6 +33,8 @@ class Userapp(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    ctime = models.DateTimeField(auto_now_add=True, null=True)
+    mtime = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         ret = self.user.name + "<->" + self.webapp.name
@@ -45,6 +48,8 @@ class Groupapp(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
     webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    ctime = models.DateTimeField(auto_now_add=True, null=True)
+    mtime = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         ret = self.group.name + "<->" + self.webapp.name
@@ -72,3 +77,41 @@ class Instance(models.Model):
     ip = models.CharField(max_length=20)
     nodeport = models.IntegerField()
     appname = models.TextField(max_length=100)
+    ctime = models.DateTimeField(auto_now_add=True, null=True)
+    mtime = models.DateTimeField(auto_now=True)
+
+
+class ReportsUserapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    count = models.BigIntegerField(blank=True, null=True)
+    total_lifetime = models.DurationField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_userapps"
+
+
+class ReportsLiveapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    age = models.DurationField(blank=True, null=True)
+    status = models.ForeignKey(Status, on_delete=models.CASCADE)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_liveapps"
+
+
+class ReportsGroupapps(models.Model):
+    id = models.TextField(primary_key=True)
+    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
+    group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    count = models.BigIntegerField(blank=True, null=True)
+    total_lifetime = models.DurationField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = "webapps_reports_groupapps"
