@@ -41,9 +41,11 @@ Launch the install with:
 
 ## Kubernetes cluster
 
-To run Juggler in production, you need to:
+To run Juggler in production, you need access to a real kubernetes cluster (ideally billed on a pay-per-pod fashion) or for a small deployment, a single-host [k3s](https://k3s.io/) cluster.
 
-- configure access to a real kubernetes cluster (ideally billed on a pay-per-pod fashion) for the `juggler` user
+You'll need to:
+
+- on the Juggler host, install `kubectl` and configure access to the kubernetes cluster for the `juggler` user
 
 - upload credentials required to pull images from your private registry, for example:
 
@@ -56,6 +58,72 @@ To run Juggler in production, you need to:
       gcloud compute firewall-rules create test-node-port --project my-project-112233 --allow tcp:30000-32767
 
 With the real kubernetes cluster the pods hop between the nodes of the cluster, but the `NodePort` service makes them available from the external IP, each on a different port.
+
+### DB sharing
+
+Ths easiest way to share DB between secondary webapp instances is to install Postgres on the k3s host itself, using a multi-cluster config to separate the DBs as required. 
+
+**NOTE**: you'll still need to properly configure the webapps to access the shared DB!
+
+Log in to the k3s host, and find out the control plane IP address with `ip addr` (look for the `cni0` interface); in the following we'll assume it's `10.42.0.1`.
+
+Install Postgres, delete the default cluster then create a cluster for your app (example: `mywebapp`):
+
+```sh
+sudo apt install postgresql
+pg_lsclusters
+sudo pg_dropcluster 13 main --stop
+sudo pg_createcluster -p 12121 13 mywebapp
+sudo pg_ctlcluster 13 mywebapp start
+pg_lsclusters
+```
+
+Configure Postgres to listen to the control plane IP address by editing the `/etc/postgresql/13/mywebapp/postgresql.conf` file so that this line is present:
+
+```
+listen_addresses = 'localhost,10.42.0.1'
+```
+
+Configure Postgres to allow connections coming from the pods by editing the `/etc/postgresql/13/mywebapp/pg_hba.conf` file so that this line is present:
+
+```
+host    all             all             10.42.0.0/24            md5
+```
+
+finally restart Postgres:
+
+```sh
+sudo systemctl restart postgresql
+```
+
+To make the DB accessible from the pods, we'll now configure `Endpoint` and `Service` for it.
+
+Apply this deployment with the command `kubectl apply -f postgres-mywebapp-server-endpoint.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: postgres-mywebapp-server
+subsets:
+  - addresses:
+      - ip: 10.42.0.1
+    ports:
+      - port: 12121
+```
+
+Apply this deployment with the command `kubectl apply -f postgres-mywebapp-service.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-mywebapp-server
+spec:
+  ports:
+    - port: 12121
+      targetPort: 12121
+```
 
 ## Manual steps
 
