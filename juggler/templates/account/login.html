@@ -18,31 +18,21 @@
   </p>
 
   <div class="socialaccount_ballot">
-    <div class="d-flex flex-column">
-      <div class="d-flex justify-content-between">
-        <div class="w-50">
-          <a class="btn btn-block btn-social btn-google" href="/accounts/google/login/?process=login">
-            <span class="fa fa-google"></span> Sign in with Google
-          </a>
-        </div>
-        <div class="w-50">
-          <a class="btn btn-block btn-social btn-linkedin" href="/accounts/linkedin_oauth2/login/?process=login">
-            <span class="fa fa-linkedin"></span> Sign in with LinkedIn
-          </a>
-        </div>
-      </div>
-      <div class="d-flex justify-content-between" style="padding-top: 10px;">
-        <div class="w-50">
-          <a class="btn btn-block btn-social btn-github" href="/accounts/github/login/?process=login">
-            <span class="fa fa-github"></span> Sign in with GitHub
-          </a>
-        </div>
-        <div class="w-50">
-          <a class="btn btn-block btn-social btn-github" href="/accounts/gitlab/login/?process=login">
-            <span class="fa fa-gitlab"></span> Sign in with GitLab
-          </a>
-        </div>
-      </div>
+    <div class="d-grid d-lg-block">
+      <a class="btn btn-secondary mb-2" role="button" href="/accounts/google/login/?process=login">
+        <span class="fa fa-google"></span> {% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}
+      </a>
+      <!--
+        <a class="btn btn-secondary mb-2" role="button" href="/accounts/linkedin_oauth2/login/?process=login">
+          <span class="fa fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
+        </a>
+      -->
+      <a class="btn btn-secondary mb-2" role="button" href="/accounts/github/login/?process=login">
+        <span class="fa fa-github"></span> {% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}
+      </a>
+      <a class="btn btn-secondary mb-2" role="button" href="/accounts/gitlab/login/?process=login">
+        <span class="fa fa-gitlab"></span> {% blocktranslate with provider="GitLab" %}Sign in with {{ provider }}{% endblocktranslate %}
+      </a>
     </div>
 
     <div class="login-or mt-2 mb-3">

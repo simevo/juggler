@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-10 16:13+0000\n"
+"POT-Creation-Date: 2023-08-25 10:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,15 +109,15 @@ msgstr "Conferma"
 #: juggler/templates/account/email_confirm.html:27
 #, python-format
 msgid ""
-"This e-mail confirmation link expired or is invalid. Please <a href="
-"\"%(email_url)s\">issue a new e-mail confirmation request</a>."
+"This e-mail confirmation link expired or is invalid. Please <a "
+"href=\"%(email_url)s\">issue a new e-mail confirmation request</a>."
 msgstr ""
-"Questo link di conferma e-mail è scaduto o invalido. Per favore <a href="
-"\"%(email_url)s\">richedi una nuova verifica dell'email</a>."
+"Questo link di conferma e-mail è scaduto o invalido. Per favore <a "
+"href=\"%(email_url)s\">richedi una nuova verifica dell'email</a>."
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:77 juggler/templates/base.html:88
+#: juggler/templates/account/login.html:65 juggler/templates/base.html:99
 msgid "Sign In"
 msgstr "Accedi"
 
@@ -125,25 +125,32 @@ msgstr "Accedi"
 msgid "Please sign in with one of your existing third party accounts:"
 msgstr "Per favore accedi con uno dei tuoi account esterni esistenti:"
 
-#: juggler/templates/account/login.html:50
+#: juggler/templates/account/login.html:23
+#: juggler/templates/account/login.html:26
+#: juggler/templates/account/login.html:29
+#: juggler/templates/account/login.html:32
+msgid "Sign in with %(provider)s"
+msgstr "Accedi con %(provider)s"
+
+#: juggler/templates/account/login.html:38
 #, python-format
 msgid ""
-"or using your %(site_name)s account below (no account yet? <a href="
-"\"%(signup_url)s\">sign up first</a>):"
+"or using your %(site_name)s account below (no account yet? <a "
+"href=\"%(signup_url)s\">sign up first</a>):"
 msgstr ""
 "o usando il tuo utente %(site_name)s qua sotto (ancora non ne hai uno? <a "
 "href=\"%(signup_url)s\">registrati</a>):"
 
-#: juggler/templates/account/login.html:63
+#: juggler/templates/account/login.html:51
 #, python-format
 msgid ""
-"If you have not created an account yet, then please <a href=\"%(signup_url)s"
-"\">sign up</a> first."
+"If you have not created an account yet, then please <a "
+"href=\"%(signup_url)s\">sign up</a> first."
 msgstr ""
-"Se non hai ancora creato un utente, prima per favore <a href=\"%(signup_url)s"
-"\">registrati</a>."
+"Se non hai ancora creato un utente, prima per favore <a "
+"href=\"%(signup_url)s\">registrati</a>."
 
-#: juggler/templates/account/login.html:76
+#: juggler/templates/account/login.html:64
 msgid "Forgot Password?"
 msgstr "Dimenticato la password?"
 
@@ -231,18 +238,18 @@ msgstr "Imposta la password"
 
 #: juggler/templates/account/signup.html:6
 #: juggler/templates/account/signup.html:9
-#: juggler/templates/account/signup.html:19 juggler/templates/base.html:83
+#: juggler/templates/account/signup.html:19 juggler/templates/base.html:94
 msgid "Sign Up"
 msgstr "Registrati"
 
 #: juggler/templates/account/signup.html:11
 #, python-format
 msgid ""
-"Sign up to %(site_name)s (already have an account? just <a href="
-"\"%(login_url)s\">sign in</a>)."
+"Sign up to %(site_name)s (already have an account? just <a "
+"href=\"%(login_url)s\">sign in</a>)."
 msgstr ""
-"Registrati a %(site_name)s (hai già un utente? allora <a href=\"%(login_url)s"
-"\">accedi</a>)."
+"Registrati a %(site_name)s (hai già un utente? allora <a "
+"href=\"%(login_url)s\">accedi</a>)."
 
 #: juggler/templates/account/signup_closed.html:5
 #: juggler/templates/account/signup_closed.html:8
@@ -299,15 +306,19 @@ msgstr ""
 "<strong>Nota:</strong> puoi ancora <a href=\"%(email_url)s\">cambiare il tuo "
 "indirizzo e-mail</a>."
 
-#: juggler/templates/base.html:64
+#: juggler/templates/base.html:67
 msgid "About"
 msgstr "Info"
 
-#: juggler/templates/base.html:72
+#: juggler/templates/base.html:73
+msgid "this feature is reserved for you"
+msgstr "questa funzione è riservata per te"
+
+#: juggler/templates/base.html:83
 msgid "Welcome"
 msgstr "Benvenut*"
 
-#: juggler/templates/base.html:76
+#: juggler/templates/base.html:87
 msgid "Logout"
 msgstr "Esci"
 
@@ -345,11 +356,11 @@ msgstr "Attivazione dell'app %(webapp_name)s"
 msgid "The app should start in less than one minute. Please be patient!"
 msgstr "L'app dovrebbe essere pronta in meno di un minuto. Sii paziente!"
 
-#: juggler/templates/snippets/webapp.html:15
+#: juggler/templates/snippets/webapp.html:16
 msgid "this app is reserved for you"
 msgstr "quest'app è riservata per te"
 
-#: juggler/templates/snippets/webapp.html:20
+#: juggler/templates/snippets/webapp.html:21
 msgid "Deploy"
 msgstr "Attiva"
 
@@ -377,7 +388,7 @@ msgstr "Questo nome utente è già stato assegnato"
 msgid "Name of User"
 msgstr "Nome dell'utente"
 
-#: juggler/users/views.py:25
+#: juggler/users/views.py:25 views.py:25
 msgid "Information successfully updated"
 msgstr "Dati aggiornati"
 

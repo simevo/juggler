@@ -4,7 +4,6 @@ all:
 	cp node_modules/bootstrap/dist/css/bootstrap.min.css.map juggler/static/css/.
 	cp node_modules/bootstrap/dist/js/bootstrap.min.js juggler/static/js/.
 	cp node_modules/bootstrap/dist/js/bootstrap.min.js.map juggler/static/js/.
-	cp node_modules/bootstrap-social/bootstrap-social.css juggler/static/css/.
 	cp node_modules/font-awesome/css/font-awesome.css juggler/static/css/.
 	cp node_modules/font-awesome/css/font-awesome.min.css juggler/static/css/.
 	cp node_modules/font-awesome/css/font-awesome.css.map juggler/static/css/.
