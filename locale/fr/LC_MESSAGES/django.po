@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-25 10:05+0000\n"
+"POT-Creation-Date: 2023-09-07 08:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,7 +118,7 @@ msgstr ""
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:65 juggler/templates/base.html:99
+#: juggler/templates/account/login.html:65 juggler/templates/base.html:105
 msgid "Sign In"
 msgstr "Connexion"
 
@@ -130,6 +130,7 @@ msgstr "Veuillez vous connecter avec l'un de vos comptes tiers existants:"
 #: juggler/templates/account/login.html:26
 #: juggler/templates/account/login.html:29
 #: juggler/templates/account/login.html:32
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Connexion avec %(provider)s"
 
@@ -242,7 +243,7 @@ msgstr "Définir le mot de passe"
 
 #: juggler/templates/account/signup.html:6
 #: juggler/templates/account/signup.html:9
-#: juggler/templates/account/signup.html:19 juggler/templates/base.html:94
+#: juggler/templates/account/signup.html:19 juggler/templates/base.html:100
 msgid "Sign Up"
 msgstr "Création de compte"
 
@@ -313,15 +314,15 @@ msgstr ""
 msgid "About"
 msgstr "À propos"
 
-#: juggler/templates/base.html:73
+#: juggler/templates/base.html:73 juggler/templates/base.html:79
 msgid "this feature is reserved for you"
 msgstr "cette fonctionnalité vous est réservée"
 
-#: juggler/templates/base.html:83
+#: juggler/templates/base.html:89
 msgid "Welcome"
 msgstr "Bienvenue"
 
-#: juggler/templates/base.html:87
+#: juggler/templates/base.html:93
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -368,6 +369,14 @@ msgstr "cette application vous est réservée"
 #: juggler/templates/snippets/webapp.html:21
 msgid "Deploy"
 msgstr "Déployer"
+
+#: juggler/templates/users/user_detail.html:13
+msgid "Profile page for user:"
+msgstr "Page de profil de l’utilisateur"
+
+#: juggler/templates/users/user_detail.html:18
+msgid "To start, go to the homepage."
+msgstr "Pour commencer, rendez-vous sur la page d’accueil."
 
 #: juggler/users/admin.py:18
 msgid "Personal info"

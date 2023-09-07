@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+
+{% load i18n %}
 {% load static %}
 
 {% block title %}User: {{ object.username }}{% endblock %}
@@ -8,11 +10,13 @@
 
   <div class="row">
     <div class="col-sm-12">
-
-      <h2>{{ object.username }}</h2>
+      <h2>{% translate "Profile page for user:" %} {{ object.username }}</h2>
       {% if object.name %}
         <p>{{ object.name }}</p>
       {% endif %}
+      <p>
+        {% translate "To start, go to the homepage." %}
+      </p>
     </div>
   </div>
 
