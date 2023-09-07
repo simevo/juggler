@@ -22,11 +22,9 @@
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/google/login/?process=login">
         <span class="fa fa-google"></span> {% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>
-      <!--
-        <a class="btn btn-secondary mb-2" role="button" href="/accounts/linkedin_oauth2/login/?process=login">
-          <span class="fa fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
-        </a>
-      -->
+      <a class="btn btn-secondary mb-2" role="button" href="/accounts/openid_connect/login/?process=login">
+        <span class="fa fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
+      </a>
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/github/login/?process=login">
         <span class="fa fa-github"></span> {% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>

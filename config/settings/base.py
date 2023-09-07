@@ -74,7 +74,7 @@ THIRD_PARTY_APPS = [
     "allauth.socialaccount.providers.github",
     "allauth.socialaccount.providers.gitlab",
     "allauth.socialaccount.providers.google",
-    # "allauth.socialaccount.providers.linkedin_oauth2",
+    "allauth.socialaccount.providers.openid_connect",
 ]
 
 LOCAL_APPS = [
@@ -289,15 +289,6 @@ SOCIALACCOUNT_PROVIDERS = {
     "gitlab": {
         "GITLAB_URL": "https://gitlab.com",
         "SCOPE": ["read_user"],
-    },
-    "linkedin": {
-        "SCOPE": ["r_liteprofile", "r_emailaddress"],
-        "PROFILE_FIELDS": [
-            "first-name",
-            "last-name",
-            "email-address",
-        ],
-        "HEADERS": {"x-li-src": "msdk"},
     },
 }
 
