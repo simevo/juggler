@@ -87,8 +87,37 @@
         <div class="container">
             <div class="d-flex flex-column mt-5">
                 <h1>{% translate "Welcome to" %} {{ site_name }}</h1>
-                <div>{% blocktranslate %}Please <a href="/accounts/login/">log in</a> to deploy apps.{% endblocktranslate %}</div>
+                <div>{% blocktranslate %}Please <a href="/accounts/login/">log in</a> to deploy our apps, such as:{% endblocktranslate %}</div>
             </div>
+            {% if not request.user.is_authenticated %}
+            <div class="container">
+                <div class="row">
+                    <div class="d-flex flex-column" style="margin-top: 0px;">
+                        {% for item in public_app_list %}
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex m-3">
+                                <div class="d-flex pe-3 d-none d-sm-inline">
+                                    <img src="static{{ item.icon.url }}" alt="app logo" width="100" height="100">
+                                </div>
+                                <div class="d-flex flex-column">
+                                    <img class="d-flex d-sm-none" src="static{{ item.icon.url }}" alt="app logo" width="100" height="100">
+                                    <div>
+                                        <h5><strong>{{ item.name }}</strong></h5>
+                                    </div>
+                                    <div>
+                                        {{ item.description }}
+                                    </div>
+                                    <div class="pt-3">
+                                        <h6 class="text-break"><a target="_blank" href={{item.url}}>{{ item.url }}</a></h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
         </div>
 
     {% endif %}

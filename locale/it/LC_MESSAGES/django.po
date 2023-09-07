@@ -117,7 +117,7 @@ msgstr ""
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:65 juggler/templates/base.html:105
+#: juggler/templates/account/login.html:67 juggler/templates/base.html:105
 msgid "Sign In"
 msgstr "Accedi"
 
@@ -126,14 +126,14 @@ msgid "Please sign in with one of your existing third party accounts:"
 msgstr "Per favore accedi con uno dei tuoi account esterni esistenti:"
 
 #: juggler/templates/account/login.html:23
-#: juggler/templates/account/login.html:26
-#: juggler/templates/account/login.html:29
-#: juggler/templates/account/login.html:32
+#: juggler/templates/account/login.html:27
+#: juggler/templates/account/login.html:31
+#: juggler/templates/account/login.html:34
 #, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Accedi con %(provider)s"
 
-#: juggler/templates/account/login.html:38
+#: juggler/templates/account/login.html:40
 #, python-format
 msgid ""
 "or using your %(site_name)s account below (no account yet? <a "
@@ -142,7 +142,7 @@ msgstr ""
 "o usando il tuo utente %(site_name)s qua sotto (ancora non ne hai uno? <a "
 "href=\"%(signup_url)s\">registrati</a>):"
 
-#: juggler/templates/account/login.html:51
+#: juggler/templates/account/login.html:53
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
@@ -151,7 +151,7 @@ msgstr ""
 "Se non hai ancora creato un utente, prima per favore <a "
 "href=\"%(signup_url)s\">registrati</a>."
 
-#: juggler/templates/account/login.html:64
+#: juggler/templates/account/login.html:66
 msgid "Forgot Password?"
 msgstr "Dimenticato la password?"
 
@@ -344,9 +344,11 @@ msgid "Welcome to"
 msgstr "Benvenut* su"
 
 #: juggler/templates/pages/home.html:90
-msgid "Please <a href=\"/accounts/login/\">log in</a> to deploy apps."
+msgid ""
+"Please <a href=\"/accounts/login/\">log in</a> to deploy our apps, such as:"
 msgstr ""
-"Per favore <a href=\"/accounts/login/\">accedi</a> per attivare le app."
+"Per favore <a href=\"/accounts/login/\">accedi</a> per attivare le nostre "
+"app, come:"
 
 #: juggler/templates/pages/spinner.html:11
 #, python-format
@@ -397,7 +399,7 @@ msgstr "Questo nome utente è già stato assegnato"
 msgid "Name of User"
 msgstr "Nome dell'utente"
 
-#: juggler/users/views.py:25 views.py:25
+#: juggler/users/views.py:25
 msgid "Information successfully updated"
 msgstr "Dati aggiornati"
 
