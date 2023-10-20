@@ -48,9 +48,16 @@
                           fetch("{{url}}")
                               .then(resp => {
                                   if (resp.status==200){
-                                      clearInterval(waittime)
-                                      window.location.replace('{{url}}')
-                                      return;
+                                      resp.text().then(function(text) {
+                                          // console.log("App is ready, resp = " + text + ", timestamp = " + Date.now())
+                                          clearInterval(waittime)
+                                          setTimeout(function(){
+                                              // console.log("Now redirecting to {{url}}, timestamp = " + Date.now())
+                                              window.location.replace('{{url}}')
+                                              return;
+                                          }, 5000)
+                                          return;
+                                      })
                                   }
                               })
                               .catch(err => {
