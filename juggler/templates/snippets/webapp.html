@@ -16,7 +16,7 @@
             <span title="{% translate 'this app is reserved for you' %}" class="fa fa-lock" style="position: absolute; right: 1.5em"></span>
             {% endif %}
             <div class="d-flex align-items-end">
-                <form action="{% url 'spinner' item.id %}" method="get" class="mt-auto">
+                <form action="{% url 'start_view' item.id %}" method="get" class="mt-auto">
                     {% csrf_token %}
                     <input type="submit" class="btn btn-primary btn-lg" value="{% translate 'Deploy' %}" name="mybtn">
                 </form>

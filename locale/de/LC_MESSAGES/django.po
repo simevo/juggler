@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-07 08:51+0000\n"
+"POT-Creation-Date: 2023-10-30 15:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,7 +117,7 @@ msgstr ""
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:67 juggler/templates/base.html:105
+#: juggler/templates/account/login.html:65 juggler/templates/base.html:105
 msgid "Sign In"
 msgstr "Anmelden"
 
@@ -127,14 +127,14 @@ msgstr ""
 "Bitte melden Sie sich mit einem Ihrer bestehenden Drittanbieterkonten an:"
 
 #: juggler/templates/account/login.html:23
-#: juggler/templates/account/login.html:27
-#: juggler/templates/account/login.html:31
-#: juggler/templates/account/login.html:34
+#: juggler/templates/account/login.html:26
+#: juggler/templates/account/login.html:29
+#: juggler/templates/account/login.html:32
 #, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Anmelden mit %(provider)s an"
 
-#: juggler/templates/account/login.html:40
+#: juggler/templates/account/login.html:38
 #, python-format
 msgid ""
 "or using your %(site_name)s account below (no account yet? <a "
@@ -143,7 +143,7 @@ msgstr ""
 "oder melden Sie sich mit Ihrem %(site_name)s Konto an (noch kein Konto? <a "
 "href=\"%(signup_url)s\">registrieren Sie sich zuerst an</a>):"
 
-#: juggler/templates/account/login.html:53
+#: juggler/templates/account/login.html:51
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
@@ -152,7 +152,7 @@ msgstr ""
 "Wenn Sie noch kein Konto haben, dann <a href=\"%(signup_url)s\">registrieren "
 "Sie sich bitte an.</a>"
 
-#: juggler/templates/account/login.html:66
+#: juggler/templates/account/login.html:64
 msgid "Forgot Password?"
 msgstr "Kennwort vergessen?"
 
@@ -354,12 +354,12 @@ msgstr ""
 "Bitte <a href=\"/accounts/login/\">melden Sie sich an</a>, um unsere "
 "Anwendungen einzusetzen, wie z. B:"
 
-#: juggler/templates/pages/spinner.html:11
+#: juggler/templates/pages/start.html:11
 #, python-format
 msgid "Deploying the %(webapp_name)s app instance"
 msgstr "Bereitstellen der %(webapp_name)s Anwendungsinstanz"
 
-#: juggler/templates/pages/spinner.html:16
+#: juggler/templates/pages/start.html:16
 msgid "The app should start in less than one minute. Please be patient!"
 msgstr ""
 "Die Anwendung sollte in weniger als einer Minute starten. Bitte haben Sie "
@@ -405,7 +405,7 @@ msgstr "Dieser Benutzername ist bereits vergeben."
 msgid "Name of User"
 msgstr "Benutzername"
 
-#: juggler/users/views.py:25
+#: juggler/users/views.py:25 views.py:25
 msgid "Information successfully updated"
 msgstr "Informationen erfolgreich aktualisiert"
 

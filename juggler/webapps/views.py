@@ -78,9 +78,9 @@ class IndexPageView(TemplateView):
         return render(request, "pages/home.html", data)
 
 
-class SpinnerView(TemplateView):
+class StartView(TemplateView):
 
-    template_name = "pages/spinner.html"
+    template_name = "pages/start.html"
 
     def get(self, request, pk):
         app_id = pk
@@ -187,7 +187,7 @@ class SpinnerView(TemplateView):
             "code": tok,
         }
 
-        return render(request, "pages/spinner.html", data)
+        return render(request, "pages/start.html", data)
 
 
 class DeleteView(TemplateView):
