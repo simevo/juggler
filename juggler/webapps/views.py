@@ -10,7 +10,7 @@ from django import template
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.models import Group
 from django.core import serializers
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.template import Template
 from django.views.generic import TemplateView
 from oauth2_provider.models import Application, Grant
@@ -83,6 +83,9 @@ class StartView(TemplateView):
     template_name = "pages/start.html"
 
     def get(self, request, pk):
+        if not request.user.is_authenticated:
+            return redirect("/accounts/login/?next=%s" % request.path)
+
         app_id = pk
         requested_app = Webapp.objects.all().get(id=app_id)
         app_template = requested_app.template
