@@ -157,8 +157,6 @@ Other stuff:
     hostname --fqdn
     systemctl restart exim4
 
-    echo "My message" | mail -s subject paolo.greppi@libpf.com
-
     chown juggler:juggler juggler/media/deployments/
     mkdir /srv/juggler/webapps
     chown juggler:juggler /srv/juggler/webapps
@@ -172,6 +170,45 @@ Other stuff:
 Install `gcloud` tools as per https://cloud.google.com/sdk/docs/install#deb.
 
 Configure k8s as per https://console.cloud.google.com/kubernetes/config.
+
+# Email
+
+Test the SMTP configuration:
+
+    echo "My message" | mail -s subject paolo.greppi@libpf.com
+
+Check what exim is doing:
+
+    systemctl status exim4
+    exiwhat
+
+Count the messages in the queue:
+
+    exim -bpc
+
+List outbound emails in exim4 queue:
+
+    mailq
+
+Force reprocessing of the quete and retry sending all messages (verbose mode):
+
+    exim4 -qff -v
+
+View e-mail headers for a specific message in the queue:
+
+    exim -Mvh <message_id>
+
+View e-mail body for a specific message in the queue:
+
+    exim -Mvb <message_id>
+
+Remove one or more messages from the queue:
+
+    exim -Mrm <message_id_1> <message_id_2> <...>
+
+Clear all frozen messages from the queue:
+
+    mailq | awk '/frozen/{print "exim4 -Mrm "$3}' | /bin/sh
 
 ## Galaxy dependencies
 
