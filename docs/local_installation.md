@@ -12,7 +12,7 @@ Install docker and docker-compose:
 
 - on macOS 10.14 and later: install Docker Desktop for Mac from https://docker.com (make sure Docker Desktop is running !)
 
-- on Debian 11 (bullseye):
+- on Debian 11 (bullseye) or later:
 
     ```sh
     sudo apt install docker.io docker-compose
@@ -56,7 +56,7 @@ this command builds the images if required; to manualy force the rebuild (if dep
 
     docker-compose -f local.yml build
 
-**NOTE**: fron time to time, refresh the base images with: `docker pull python:3.9-slim-bullseye && docker pull nginx:1.21.6 && docker pull postgres:13.6 && docker pull adminer` and rebuild.
+**NOTE**: fron time to time, refresh the base images with: `docker pull python:3.11.6-slim-bullseye && docker pull nginx:1.25.3 && docker pull postgres:15 && docker pull adminer` and rebuild.
 
 ## Set up your users
 

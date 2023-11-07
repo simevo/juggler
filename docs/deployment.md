@@ -12,7 +12,7 @@ Ansible must be called with the [COLLECTIONS_PATH](https://docs.ansible.com/ansi
 
 Install it on the control host:
 
-- Debian 11 (bullseye): `sudo apt install ansible`
+- Debian 11 (bullseye) or later: `sudo apt install ansible`
 
 - macOS:
 
