@@ -83,8 +83,8 @@ class Instance(models.Model):
 
 class ReportsUserapps(models.Model):
     id = models.TextField(primary_key=True)
-    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    webapp = models.ForeignKey(Webapp, on_delete=models.DO_NOTHING)
+    user = models.ForeignKey(User, on_delete=models.DO_NOTHING)
     count = models.BigIntegerField(blank=True, null=True)
     total_lifetime = models.DurationField(blank=True, null=True)
 
@@ -95,10 +95,10 @@ class ReportsUserapps(models.Model):
 
 class ReportsLiveapps(models.Model):
     id = models.TextField(primary_key=True)
-    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    webapp = models.ForeignKey(Webapp, on_delete=models.DO_NOTHING)
+    user = models.ForeignKey(User, on_delete=models.DO_NOTHING)
     age = models.DurationField(blank=True, null=True)
-    status = models.ForeignKey(Status, on_delete=models.CASCADE)
+    status = models.ForeignKey(Status, on_delete=models.DO_NOTHING)
 
     class Meta:
         managed = False
@@ -107,8 +107,8 @@ class ReportsLiveapps(models.Model):
 
 class ReportsGroupapps(models.Model):
     id = models.TextField(primary_key=True)
-    webapp = models.ForeignKey(Webapp, on_delete=models.CASCADE)
-    group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    webapp = models.ForeignKey(Webapp, on_delete=models.DO_NOTHING)
+    group = models.ForeignKey(Group, on_delete=models.DO_NOTHING)
     count = models.BigIntegerField(blank=True, null=True)
     total_lifetime = models.DurationField(blank=True, null=True)
 
