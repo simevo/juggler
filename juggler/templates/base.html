@@ -20,8 +20,9 @@
     {% block css %}
     <!-- Latest compiled and minified Bootstrap CSS -->
     <link rel="stylesheet" href="/static/css/bootstrap.min.css" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/static/css/bootstrap-social.css" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/static/css/brands.min.css">
+    <link rel="stylesheet" href="/static/css/solid.min.css">
     <link rel="stylesheet" href="/static/css/project.css">
 
     <!-- Your stuff: Third-party CSS libraries go here -->
@@ -79,7 +80,7 @@
                     <span title="{% translate 'this feature is reserved for you' %}" class="fa fa-lock"></span>
                   </a>
                 </li>
-                {% endif %}  
+                {% endif %}
               </ul>
               <div class="navbar-nav">
                 {% if request.user.is_authenticated %}
@@ -130,7 +131,7 @@
     <footer class="text-center text-lg-start" style="bottom: 0; width: 100%;">
       <!-- Copyright -->
       <div class="text-center p-3" style="background-color: #246061;">
-        Juggler {{ version }} - Copyright @ 2022-2023 simevo s.r.l
+        Juggler {{ version }} - Copyright @ 2022-2023 simevo s.r.l.
       </div>
       <!-- Copyright -->
     </footer>
