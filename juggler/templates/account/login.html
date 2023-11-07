@@ -20,16 +20,16 @@
   <div class="socialaccount_ballot">
     <div class="d-grid d-lg-block">
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/google/login/?process=login">
-        <span class="fa fa-google"></span> {% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}
+        <span class="fa-brands fa-google"></span> {% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/openid_connect/login/?process=login">
-        <span class="fa fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
+        <span class="fa-brands fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/github/login/?process=login">
-        <span class="fa fa-github"></span> {% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}
+        <span class="fa-brands fa-github"></span> {% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>
       <a class="btn btn-secondary mb-2" role="button" href="/accounts/gitlab/login/?process=login">
-        <span class="fa fa-gitlab"></span> {% blocktranslate with provider="GitLab" %}Sign in with {{ provider }}{% endblocktranslate %}
+        <span class="fa-brands fa-gitlab"></span> {% blocktranslate with provider="GitLab" %}Sign in with {{ provider }}{% endblocktranslate %}
       </a>
     </div>
 
@@ -61,7 +61,6 @@
   {% if redirect_field_value %}
   <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
   {% endif %}
-  <a class="button secondaryAction" href="{% url 'account_reset_password' %}">{% translate "Forgot Password?" %}</a>
   <button class="primaryAction btn btn-primary" type="submit">{% translate "Sign In" %}</button>
 </form>
 

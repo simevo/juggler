@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-30 15:19+0000\n"
+"POT-Creation-Date: 2023-11-07 14:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,7 +118,7 @@ msgstr ""
 
 #: juggler/templates/account/login.html:7
 #: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:65 juggler/templates/base.html:105
+#: juggler/templates/account/login.html:64 juggler/templates/base.html:106
 msgid "Sign In"
 msgstr "Connexion"
 
@@ -151,10 +151,6 @@ msgid ""
 msgstr ""
 "Si vous n'avez pas encore créé de compte, veuillez d'abord <a "
 "href=\"%(signup_url)s\">vous inscrire</a>."
-
-#: juggler/templates/account/login.html:64
-msgid "Forgot Password?"
-msgstr "Mot de passe oublié?"
 
 #: juggler/templates/account/logout.html:5
 #: juggler/templates/account/logout.html:8
@@ -243,7 +239,7 @@ msgstr "Définir le mot de passe"
 
 #: juggler/templates/account/signup.html:6
 #: juggler/templates/account/signup.html:9
-#: juggler/templates/account/signup.html:19 juggler/templates/base.html:100
+#: juggler/templates/account/signup.html:19 juggler/templates/base.html:101
 msgid "Sign Up"
 msgstr "Création de compte"
 
@@ -252,8 +248,9 @@ msgstr "Création de compte"
 msgid ""
 "Sign up to %(site_name)s (already have an account? just <a "
 "href=\"%(login_url)s\">sign in</a>)."
-msgstr "Inscrivez-vous sur %(site_name)s (vous avez déjà un compte ? il vous "
-"suffit de <a href=\"%(login_url)s\">vous connecter</a>)."
+msgstr ""
+"Inscrivez-vous sur %(site_name)s (vous avez déjà un compte ? il vous suffit "
+"de <a href=\"%(login_url)s\">vous connecter</a>)."
 
 #: juggler/templates/account/signup_closed.html:5
 #: juggler/templates/account/signup_closed.html:8
@@ -311,19 +308,19 @@ msgstr ""
 "<strong>Note:</strong> vous pouvez encore <a href=\"%(email_url)s\">changer "
 "votre adresse e-mail</a>."
 
-#: juggler/templates/base.html:67
+#: juggler/templates/base.html:68
 msgid "About"
 msgstr "À propos"
 
-#: juggler/templates/base.html:73 juggler/templates/base.html:79
+#: juggler/templates/base.html:74 juggler/templates/base.html:80
 msgid "this feature is reserved for you"
 msgstr "cette fonctionnalité vous est réservée"
 
-#: juggler/templates/base.html:89
+#: juggler/templates/base.html:90
 msgid "Welcome"
 msgstr "Bienvenue"
 
-#: juggler/templates/base.html:93
+#: juggler/templates/base.html:94
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -411,3 +408,6 @@ msgstr "Informations mises à jour avec succès"
 #: juggler/webapps/apps.py:8
 msgid "Webapps"
 msgstr "Applications web "
+
+#~ msgid "Forgot Password?"
+#~ msgstr "Mot de passe oublié?"
