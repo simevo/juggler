@@ -316,3 +316,11 @@ OAUTH2_PROVIDER = {
     "OAUTH2_VALIDATOR_CLASS": "juggler.oauth_validator.CustomOAuth2Validator",
     # ... any other settings you want
 }
+
+
+PIPEDRIVE_API_TOKEN = env.str(
+    "PIPEDRIVE_API_TOKEN", default="0123456789abcdef0123456789abcdef01234567"
+)
+PIPEDRIVE_BASE_URL = env.str(
+    "PIPEDRIVE_BASE_URL", default="https://company.pipedrive.com/api/v1"
+)
