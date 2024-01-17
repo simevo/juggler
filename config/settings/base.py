@@ -6,6 +6,11 @@ from pathlib import Path
 import environ
 from cryptography.hazmat.primitives import serialization
 
+
+def gettext_noop(s):
+    return s
+
+
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # juggler/
 APPS_DIR = BASE_DIR / "juggler"
@@ -31,6 +36,13 @@ LANGUAGE_CODE = "en-us"
 SITE_ID = 1
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = True
+LANGUAGES = [
+    ("de", gettext_noop("German")),
+    ("en", gettext_noop("English")),
+    ("fr", gettext_noop("French")),
+    ("it", gettext_noop("Italian")),
+]
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "it")}
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True
 # https://docs.djangoproject.com/en/dev/ref/settings/#locale-paths
@@ -61,6 +73,7 @@ DJANGO_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # "django.contrib.humanize", # Handy template tags
+    "modeltranslation",
     "django.contrib.admin",
     "django.forms",
     "oauth2_provider",
