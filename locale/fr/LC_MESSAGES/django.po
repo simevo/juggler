@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-07 14:25+0000\n"
+"POT-Creation-Date: 2024-01-17 16:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: config/settings/base.py:40
+msgid "German"
+msgstr "Allemand"
+
+#: config/settings/base.py:41
+msgid "English"
+msgstr "Anglais"
+
+#: config/settings/base.py:42
+msgid "French"
+msgstr "Français"
+
+#: config/settings/base.py:43
+msgid "Italian"
+msgstr "Italien"
 
 #: juggler/templates/account/account_inactive.html:5
 #: juggler/templates/account/account_inactive.html:8
@@ -323,6 +339,107 @@ msgstr "Bienvenue"
 #: juggler/templates/base.html:94
 msgid "Logout"
 msgstr "Déconnexion"
+
+#: juggler/templates/pages/about.html:8
+#, python-format
+msgid "About %(site_name)s"
+msgstr "À propos de %(site_name)s"
+
+#: juggler/templates/pages/about.html:10
+#, python-format
+msgid ""
+"%(site_name)s is the gatekeeper to controlled access web applications. It is "
+"based on the open source <a href=\"https://gitlab.com/simevo/juggler\" "
+"target=\"_blank\">Juggler project</a>."
+msgstr ""
+"%(site_name)s est le gardien des applications Web à accès contrôlé. Il est "
+"basé sur le projet open source <a href=\"https://gitlab.com/simevo/juggler\" "
+"target=\"_blank\">Juggler</a>."
+
+#: juggler/templates/pages/about.html:14
+msgid "How it works"
+msgstr "Comment ça fonctionne"
+
+#: juggler/templates/pages/about.html:16
+#, python-format
+msgid ""
+"When you sign in to %(site_name)s you are shown the list of web applications "
+"that you  have deployed; this list is initially empty:<br/>"
+msgstr ""
+"Lorsque vous vous connectez à %(site_name)s, la liste des applications Web "
+"que vous avez déployées s'affiche ; cette liste est initialement vide :"
+
+#: juggler/templates/pages/about.html:24
+msgid ""
+"Clicking on the “<i>Deploy a new app</i>” button opens a modal window with "
+"the list of web applications that you can deploy (some apps may be reserved, "
+"these are marked with the lock icon):"
+msgstr ""
+"Cliquer sur le bouton « <i>Déployer une nouvelle application</i> » ouvre une "
+"fenêtre modale avec la liste des applications web que vous pouvez déployer "
+"(certaines applications peuvent être réservées, celles-ci sont marquées de "
+"l'icône de cadenas) :"
+
+#: juggler/templates/pages/about.html:32
+#, python-format
+msgid ""
+"If you click “<i>Deploy</i>” for one of these apps, %(site_name)s starts "
+"showing a spinner and does some preparation in the background as the app is "
+"started in a Kubernetes cluster (this should take less than one minute, "
+"please be patient!):"
+msgstr ""
+"Si vous cliquez sur « <i>Déployer</i> » pour l'une de ces applications, "
+"%(site_name)s commence à afficher un spinner et effectue une préparation "
+"en arrière-plan lorsque l'application est démarrée dans un cluster Kubernetes "
+"(cela devrait prendre moins d'une minute, soyez patient !) :"
+
+#: juggler/templates/pages/about.html:40
+msgid ""
+"After a while, the spinner disappears and the browser changes location to "
+"something like <code>https://saas.example.com/47edfce2-"
+"e838-46cd-8bbf-81a01e49457c</code> (example address), where you can use your "
+"own reserved instance of the chosen app. If the app allows it, you can also "
+"freely share links to your instance with your colleagues."
+msgstr ""
+"Après un certain temps, la double flèche disparaît et le navigateur change "
+"d'emplacement pour ressembler à <code>https://saas.example.com/47edfce2-e838-"
+"46cd-8bbf-81a01e49457c</code> (exemple d'adresse), où vous pouvez utiliser "
+"votre propre instance réservée de l'application choisie. Si l'application le "
+"permet, vous pouvez également partager librement les liens vers votre "
+"instance avec vos collègues."
+
+#: juggler/templates/pages/about.html:45
+#, python-format
+msgid ""
+"Now if you get back to the %(site_name)s home page, the new app is shown in "
+"the list of deployed web applications, and can be reopened at will:"
+msgstr ""
+"Désormais, si vous revenez à la page d'accueil de %(site_name)s, la nouvelle "
+"application apparaît dans la liste des applications Web déployées et peut "
+"être rouverte à volonté :"
+
+#: juggler/templates/pages/about.html:53
+msgid ""
+"Each user can deploy several apps and even multiple instances of the same "
+"app; each user gets an independent instance of each app she deploys "
+"(”<i>multi-instance Software-as-a-Service</i>”)."
+msgstr ""
+"Chaque utilisateur peut déployer plusieurs applications et même plusieurs "
+"instances de la même application ; chaque utilisateur obtient une instance "
+"indépendante de chaque application qu'il déploie (« <i>Software-as-a-Service "
+"multi-instance</i> »)."
+
+#: juggler/templates/pages/about.html:58
+msgid ""
+"The deployed apps will be available for a predefined amount of time, after "
+"that they will be automatically deleted. If you try to open a deployed app "
+"after that, the link will return “<i>502 Bad Gateway</i>”. Luckily you can "
+"start from scratch and deploy a new one!"
+msgstr ""
+"Les applications déployées seront disponibles pendant une durée prédéfinie, "
+"après quoi elles seront automatiquement supprimées. Si vous essayez d'ouvrir "
+"une application déployée après cela, le lien renverra « <i>502 Bad Gateway</i>"
+" ». Heureusement, vous pouvez repartir de zéro et en déployer un nouveau !"
 
 #: juggler/templates/pages/home.html:11
 msgid "Your deployed apps:"
