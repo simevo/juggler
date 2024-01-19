@@ -1,5 +1,6 @@
 #!/bin/sh
-# Juggler release script: update the version string in `config/version.py
+# Juggler release script: update the version string in `config/version.py`
+# and in `package.json`
 #
 # Usage:
 # - commit all the changes you want to release to whatever branch
@@ -23,4 +24,5 @@ GIT_VERSION="$GIT_MAJOR.$GIT_MINOR.$GIT_PATCH+$GIT_COMMIT"
 echo "__version__ = \"$GIT_VERSION\"" > config/version.py
 echo "__date__ = \"$DATE\"" >> config/version.py
 
+sed -i "s/\"version\": \".*\",/\"version\": \"$GIT_VERSION\",/g" package.json
 echo "$GIT_VERSION"
