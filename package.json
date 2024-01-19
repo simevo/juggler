@@ -1,6 +1,6 @@
 {
   "name": "juggler",
-  "version": "0.1.0",
+  "version": "1.0.87+16eb44a",
   "description": "Manages multi-instance apps hosted on a Kubernetes cluster",
   "main": "index.js",
   "repository": "git@gitlab.com:simevo/juggler.git",
@@ -8,11 +8,11 @@
   "license": "AGPL-3.0-or-later",
   "private": false,
   "dependencies": {
-    "@fortawesome/fontawesome-free": "^6.4.2",
-    "alpinejs": "^3.13.2",
+    "@fortawesome/fontawesome-free": "^6.5.1",
+    "alpinejs": "^3.13.3",
     "bootstrap": "^5.3.2"
   },
   "devDependencies": {
-    "eslint": "^8.53.0"
+    "eslint": "^8.56.0"
   }
 }
