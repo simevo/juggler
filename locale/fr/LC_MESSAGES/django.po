@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-17 16:18+0000\n"
+"POT-Creation-Date: 2024-02-19 10:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -133,24 +133,28 @@ msgstr ""
 "mail</a>."
 
 #: juggler/templates/account/login.html:7
-#: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:64 juggler/templates/base.html:106
+#: juggler/templates/account/login.html:37
+#: juggler/templates/account/login.html:91 juggler/templates/base.html:106
 msgid "Sign In"
 msgstr "Connexion"
 
-#: juggler/templates/account/login.html:17
+#: juggler/templates/account/login.html:12
+msgid "Sign In to start: "
+msgstr "S'identifier pour lancer l'application: "
+
+#: juggler/templates/account/login.html:44
 msgid "Please sign in with one of your existing third party accounts:"
 msgstr "Veuillez vous connecter avec l'un de vos comptes tiers existants:"
 
-#: juggler/templates/account/login.html:23
-#: juggler/templates/account/login.html:26
-#: juggler/templates/account/login.html:29
-#: juggler/templates/account/login.html:32
+#: juggler/templates/account/login.html:50
+#: juggler/templates/account/login.html:53
+#: juggler/templates/account/login.html:56
+#: juggler/templates/account/login.html:59
 #, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Connexion avec %(provider)s"
 
-#: juggler/templates/account/login.html:38
+#: juggler/templates/account/login.html:65
 #, python-format
 msgid ""
 "or using your %(site_name)s account below (no account yet? <a "
@@ -159,7 +163,7 @@ msgstr ""
 "or en utilisant votre compte %(site_name)s ci-dessous (pas encore de compte? "
 "<a href=\"%(signup_url)s\">inscrivez-vous d'abord</a>):"
 
-#: juggler/templates/account/login.html:51
+#: juggler/templates/account/login.html:78
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
@@ -389,8 +393,8 @@ msgid ""
 "please be patient!):"
 msgstr ""
 "Si vous cliquez sur « <i>Déployer</i> » pour l'une de ces applications, "
-"%(site_name)s commence à afficher un spinner et effectue une préparation "
-"en arrière-plan lorsque l'application est démarrée dans un cluster Kubernetes "
+"%(site_name)s commence à afficher un spinner et effectue une préparation en "
+"arrière-plan lorsque l'application est démarrée dans un cluster Kubernetes "
 "(cela devrait prendre moins d'une minute, soyez patient !) :"
 
 #: juggler/templates/pages/about.html:40
@@ -402,11 +406,11 @@ msgid ""
 "freely share links to your instance with your colleagues."
 msgstr ""
 "Après un certain temps, la double flèche disparaît et le navigateur change "
-"d'emplacement pour ressembler à <code>https://saas.example.com/47edfce2-e838-"
-"46cd-8bbf-81a01e49457c</code> (exemple d'adresse), où vous pouvez utiliser "
-"votre propre instance réservée de l'application choisie. Si l'application le "
-"permet, vous pouvez également partager librement les liens vers votre "
-"instance avec vos collègues."
+"d'emplacement pour ressembler à <code>https://saas.example.com/47edfce2-"
+"e838-46cd-8bbf-81a01e49457c</code> (exemple d'adresse), où vous pouvez "
+"utiliser votre propre instance réservée de l'application choisie. Si "
+"l'application le permet, vous pouvez également partager librement les liens "
+"vers votre instance avec vos collègues."
 
 #: juggler/templates/pages/about.html:45
 #, python-format
@@ -438,8 +442,8 @@ msgid ""
 msgstr ""
 "Les applications déployées seront disponibles pendant une durée prédéfinie, "
 "après quoi elles seront automatiquement supprimées. Si vous essayez d'ouvrir "
-"une application déployée après cela, le lien renverra « <i>502 Bad Gateway</i>"
-" ». Heureusement, vous pouvez repartir de zéro et en déployer un nouveau !"
+"une application déployée après cela, le lien renverra « <i>502 Bad Gateway</"
+"i> ». Heureusement, vous pouvez repartir de zéro et en déployer un nouveau !"
 
 #: juggler/templates/pages/home.html:11
 msgid "Your deployed apps:"
@@ -518,7 +522,7 @@ msgstr "Ce pseudonyme a déjà été pris."
 msgid "Name of User"
 msgstr "Nom de l'utilisateur"
 
-#: juggler/users/views.py:25 views.py:25
+#: juggler/users/views.py:38 views.py:25
 msgid "Information successfully updated"
 msgstr "Informations mises à jour avec succès"
 

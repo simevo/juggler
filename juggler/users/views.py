@@ -1,3 +1,6 @@
+from uuid import UUID
+
+from allauth.account.views import LoginView
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -5,7 +8,17 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import DetailView, RedirectView, UpdateView
 
+from juggler.webapps.models import Webapp
+
 User = get_user_model()
+
+
+def is_valid_uuid(val):
+    try:
+        UUID(str(val))
+        return True
+    except ValueError:
+        return False
 
 
 class UserDetailView(LoginRequiredMixin, DetailView):
@@ -47,3 +60,18 @@ class UserRedirectView(LoginRequiredMixin, RedirectView):
 
 
 user_redirect_view = UserRedirectView.as_view()
+
+
+class JugglerLoginView(LoginView):
+    def get_context_data(self, **kwargs):
+        ret = super(JugglerLoginView, self).get_context_data(**kwargs)
+        next = self.request.GET.get("next")
+        if next and next.startswith("/start/"):
+            uuid = next[7:]
+            if is_valid_uuid(uuid):
+                ret.update(
+                    {
+                        "webapp": Webapp.objects.get(pk=uuid),
+                    }
+                )
+        return ret
