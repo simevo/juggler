@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-17 16:18+0000\n"
+"POT-Creation-Date: 2024-02-19 10:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,24 +132,28 @@ msgstr ""
 "href=\"%(email_url)s\">richedi una nuova verifica dell'email</a>."
 
 #: juggler/templates/account/login.html:7
-#: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:64 juggler/templates/base.html:106
+#: juggler/templates/account/login.html:37
+#: juggler/templates/account/login.html:91 juggler/templates/base.html:106
 msgid "Sign In"
 msgstr "Accedi"
 
-#: juggler/templates/account/login.html:17
+#: juggler/templates/account/login.html:12
+msgid "Sign In to start: "
+msgstr "Accedi per avviare: "
+
+#: juggler/templates/account/login.html:44
 msgid "Please sign in with one of your existing third party accounts:"
 msgstr "Per favore accedi con uno dei tuoi account esterni esistenti:"
 
-#: juggler/templates/account/login.html:23
-#: juggler/templates/account/login.html:26
-#: juggler/templates/account/login.html:29
-#: juggler/templates/account/login.html:32
+#: juggler/templates/account/login.html:50
+#: juggler/templates/account/login.html:53
+#: juggler/templates/account/login.html:56
+#: juggler/templates/account/login.html:59
 #, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Accedi con %(provider)s"
 
-#: juggler/templates/account/login.html:38
+#: juggler/templates/account/login.html:65
 #, python-format
 msgid ""
 "or using your %(site_name)s account below (no account yet? <a "
@@ -158,7 +162,7 @@ msgstr ""
 "o usando il tuo utente %(site_name)s qua sotto (ancora non ne hai uno? <a "
 "href=\"%(signup_url)s\">registrati</a>):"
 
-#: juggler/templates/account/login.html:51
+#: juggler/templates/account/login.html:78
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
@@ -347,9 +351,9 @@ msgid ""
 "based on the open source <a href=\"https://gitlab.com/simevo/juggler\" "
 "target=\"_blank\">Juggler project</a>."
 msgstr ""
-"%(site_name)s è il guardiano per le applicazioni web ad accesso controllato."
-" Si basa sul progetto <a href=\"https://gitlab.com/simevo/juggler\" target=\""
-"_blank\">Juggler</a> open source."
+"%(site_name)s è il guardiano per le applicazioni web ad accesso controllato. "
+"Si basa sul progetto <a href=\"https://gitlab.com/simevo/juggler\" "
+"target=\"_blank\">Juggler</a> open source."
 
 #: juggler/templates/pages/about.html:14
 msgid "How it works"
@@ -370,9 +374,10 @@ msgid ""
 "the list of web applications that you can deploy (some apps may be reserved, "
 "these are marked with the lock icon):"
 msgstr ""
-"Facendo clic sul pulsante \"<i>Attiva un'app</i>\" si apre una finestra modale "
-"con l'elenco delle applicazioni web che puoi attivare (alcune app potrebbero "
-"essere riservate, queste sono contrassegnate dall'icona del lucchetto):"
+"Facendo clic sul pulsante \"<i>Attiva un'app</i>\" si apre una finestra "
+"modale con l'elenco delle applicazioni web che puoi attivare (alcune app "
+"potrebbero essere riservate, queste sono contrassegnate dall'icona del "
+"lucchetto):"
 
 #: juggler/templates/pages/about.html:32
 #, python-format
@@ -395,11 +400,12 @@ msgid ""
 "own reserved instance of the chosen app. If the app allows it, you can also "
 "freely share links to your instance with your colleagues."
 msgstr ""
-"Dopo un po', lo spinner scompare e il browser cambia posizione spostandosi su "
-"qualcosa come <code>https://saas.example.com/47edfce2-e838-46cd-8bbf-"
-"81a01e49457c</code> (indirizzo di esempio), dove puoi utilizzare la tua "
-"istanza riservata dell'app scelta. Se l'app lo consente, puoi anche "
-"condividere liberamente i collegamenti alla tua istanza con i tuoi colleghi."
+"Dopo un po', lo spinner scompare e il browser cambia posizione spostandosi "
+"su qualcosa come <code>https://saas.example.com/47edfce2-"
+"e838-46cd-8bbf-81a01e49457c</code> (indirizzo di esempio), dove puoi "
+"utilizzare la tua istanza riservata dell'app scelta. Se l'app lo consente, "
+"puoi anche condividere liberamente i collegamenti alla tua istanza con i "
+"tuoi colleghi."
 
 #: juggler/templates/pages/about.html:45
 #, python-format
@@ -408,8 +414,7 @@ msgid ""
 "the list of deployed web applications, and can be reopened at will:"
 msgstr ""
 "Ora, se torni alla home page di %(site_name)s, la nuova app viene mostrata "
-"nell'elenco delle applicazioni web attive e può essere riaperta a "
-"piacimento:"
+"nell'elenco delle applicazioni web attive e può essere riaperta a piacimento:"
 
 #: juggler/templates/pages/about.html:53
 msgid ""
@@ -417,9 +422,9 @@ msgid ""
 "app; each user gets an independent instance of each app she deploys "
 "(”<i>multi-instance Software-as-a-Service</i>”)."
 msgstr ""
-"Ogni utente può attivare più app e persino più istanze della stessa app; ogni "
-"utente riceve un'istanza indipendente di ciascuna app attivata (\"<i>Software-"
-"as-a-Service multi-istanza</i>\")."
+"Ogni utente può attivare più app e persino più istanze della stessa app; "
+"ogni utente riceve un'istanza indipendente di ciascuna app attivata "
+"(\"<i>Software-as-a-Service multi-istanza</i>\")."
 
 #: juggler/templates/pages/about.html:58
 msgid ""
@@ -431,7 +436,8 @@ msgstr ""
 "Le app attive saranno disponibili per un periodo di tempo predefinito, "
 "dopodiché verranno automaticamente eliminate. Se successivamente provi ad "
 "aprire un'app non più attiva, il collegamento restituirà \"<i>502 Bad "
-"Gateway</i>\". Fortunatamente puoi iniziare da zero e implementarne uno nuovo!"
+"Gateway</i>\". Fortunatamente puoi iniziare da zero e implementarne uno "
+"nuovo!"
 
 #: juggler/templates/pages/home.html:11
 msgid "Your deployed apps:"
@@ -509,7 +515,7 @@ msgstr "Questo nome utente è già stato assegnato"
 msgid "Name of User"
 msgstr "Nome dell'utente"
 
-#: juggler/users/views.py:25 views.py:25
+#: juggler/users/views.py:38 views.py:25
 msgid "Information successfully updated"
 msgstr "Dati aggiornati"
 

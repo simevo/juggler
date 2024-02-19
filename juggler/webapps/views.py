@@ -31,6 +31,14 @@ from .models import (
 )
 
 
+def is_valid_uuid(val):
+    try:
+        uuid.UUID(str(val))
+        return True
+    except ValueError:
+        return False
+
+
 class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
         return self.request.user.is_superuser
@@ -87,7 +95,28 @@ class StartView(TemplateView):
             return redirect("/accounts/login/?next=%s" % request.path)
 
         app_id = pk
+        if not is_valid_uuid(app_id):
+            return redirect("/")
+        if not Webapp.objects.filter(id=app_id).exists():
+            return redirect("/")
+
         requested_app = Webapp.objects.all().get(id=app_id)
+        if not requested_app.public_boolean:
+            reserved_userapp = Userapp.objects.filter(
+                user_id=request.user.id, webapp_id=app_id
+            )
+            if not reserved_userapp.exists():
+                reserved_app_list = []
+                groups = [group for group in request.user.groups.all()]
+                for group in groups:
+                    reserved_groupapp = Groupapp.objects.filter(
+                        group_id=group.id, webapp_id=app_id
+                    )
+                    if reserved_groupapp.exists():
+                        reserved_app_list.append(reserved_groupapp)
+                if len(reserved_app_list) == 0:
+                    return redirect("/")
+
         app_template = requested_app.template
         proxy_template = requested_app.proxy_template
         user_id = request.user.id

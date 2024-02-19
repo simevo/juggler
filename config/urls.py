@@ -5,6 +5,7 @@ from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 from django.urls import include, path
 from django.views import defaults as default_views
 
+from juggler.users.views import JugglerLoginView
 from juggler.webapps.views import (
     AboutPageView,
     CompletelyDeleteView,
@@ -46,6 +47,7 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     # User management
     path("users/", include("juggler.users.urls", namespace="users")),
+    path("accounts/login/", JugglerLoginView.as_view(), name="juggler_login"),
     path("accounts/", include("allauth.urls")),
     # Your stuff: custom urls includes go here
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

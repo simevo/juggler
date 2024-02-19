@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-17 16:18+0000\n"
+"POT-Creation-Date: 2024-02-19 10:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,25 +132,29 @@ msgstr ""
 "href=\"%(email_url)s\">fordern Sie eine neue E-Mail-Bestätigung an</a>."
 
 #: juggler/templates/account/login.html:7
-#: juggler/templates/account/login.html:11
-#: juggler/templates/account/login.html:64 juggler/templates/base.html:106
+#: juggler/templates/account/login.html:37
+#: juggler/templates/account/login.html:91 juggler/templates/base.html:106
 msgid "Sign In"
 msgstr "Anmelden"
 
-#: juggler/templates/account/login.html:17
+#: juggler/templates/account/login.html:12
+msgid "Sign In to start: "
+msgstr "Anmelden und starten: "
+
+#: juggler/templates/account/login.html:44
 msgid "Please sign in with one of your existing third party accounts:"
 msgstr ""
 "Bitte melden Sie sich mit einem Ihrer bestehenden Drittanbieterkonten an:"
 
-#: juggler/templates/account/login.html:23
-#: juggler/templates/account/login.html:26
-#: juggler/templates/account/login.html:29
-#: juggler/templates/account/login.html:32
+#: juggler/templates/account/login.html:50
+#: juggler/templates/account/login.html:53
+#: juggler/templates/account/login.html:56
+#: juggler/templates/account/login.html:59
 #, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Anmelden mit %(provider)s an"
 
-#: juggler/templates/account/login.html:38
+#: juggler/templates/account/login.html:65
 #, python-format
 msgid ""
 "or using your %(site_name)s account below (no account yet? <a "
@@ -159,7 +163,7 @@ msgstr ""
 "oder melden Sie sich mit Ihrem %(site_name)s Konto an (noch kein Konto? <a "
 "href=\"%(signup_url)s\">registrieren Sie sich zuerst an</a>):"
 
-#: juggler/templates/account/login.html:51
+#: juggler/templates/account/login.html:78
 #, python-format
 msgid ""
 "If you have not created an account yet, then please <a "
@@ -402,8 +406,8 @@ msgid ""
 "own reserved instance of the chosen app. If the app allows it, you can also "
 "freely share links to your instance with your colleagues."
 msgstr ""
-"Nach einer Weile verschwindet der Spinner und der Browser ändert die "
-"Adresse in etwas wie <code>https://saas.example.com/47edfce2-"
+"Nach einer Weile verschwindet der Spinner und der Browser ändert die Adresse "
+"in etwas wie <code>https://saas.example.com/47edfce2-"
 "e838-46cd-8bbf-81a01e49457c</code> (Beispieladresse), wo Sie Ihre eigene "
 "reservierte Instanz der ausgewählten App verwenden können. Wenn die App es "
 "zulässt, können Sie Links zu Ihrer Instanz auch frei mit Ihren Kollegen "
@@ -520,7 +524,7 @@ msgstr "Dieser Benutzername ist bereits vergeben."
 msgid "Name of User"
 msgstr "Benutzername"
 
-#: juggler/users/views.py:25 views.py:25
+#: juggler/users/views.py:38 views.py:25
 msgid "Information successfully updated"
 msgstr "Informationen erfolgreich aktualisiert"
 

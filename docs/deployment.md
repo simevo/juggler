@@ -78,24 +78,6 @@ sudo pg_ctlcluster 13 mywebapp start
 pg_lsclusters
 ```
 
-Configure Postgres to listen to the control plane IP address by editing the `/etc/postgresql/13/mywebapp/postgresql.conf` file so that this line is present:
-
-```
-listen_addresses = 'localhost,10.42.0.1'
-```
-
-Configure Postgres to allow connections coming from the pods by editing the `/etc/postgresql/13/mywebapp/pg_hba.conf` file so that this line is present:
-
-```
-host    all             all             10.42.0.0/24            md5
-```
-
-finally restart Postgres:
-
-```sh
-sudo systemctl restart postgresql
-```
-
 To make the DB accessible from the pods, we'll now configure `Endpoint` and `Service` for it.
 
 Apply this deployment with the command `kubectl apply -f postgres-mywebapp-server-endpoint.yaml`:
@@ -124,6 +106,42 @@ spec:
     - port: 12121
       targetPort: 12121
 ```
+
+Configure Postgres to listen to the control plane IP address where the service is listening (`kubectl get svc postgres-mywebapp-server`) by editing the `/etc/postgresql/13/mywebapp/postgresql.conf` file so that this line is present:
+
+```
+listen_addresses = 'localhost,10.43.33.25'
+```
+
+or better yet a range:
+```
+listen_addresses = 'localhost,10.43.0.0/16'
+```
+
+Configure Postgres to allow connections coming from the pods by editing the `/etc/postgresql/13/mywebapp/pg_hba.conf` file so that this line is present:
+
+```
+host    all             all             10.42.0.0/24            md5
+```
+
+finally restart Postgres:
+
+```sh
+sudo systemctl restart postgresql
+```
+
+Test the connection as follows:
+
+```sh
+kubectl run -it --rm --restart=Never debian --image=debian:bookworm-slim bash
+apt update && apt install -y postgresql-client iproute2 iputils-ping nmap
+ping postgres-webapp-server
+nmap -Pn postgres-webapp-server
+# replace password, username and database with your actual values
+PGPASSWORD=password psql -U username -h postgres-webapp-server -p 12121 database
+```
+
+In the webapp template, use a connection string similar to: `postgres://username:password@postgres-webapp-server:12121/database`.
 
 ## Manual steps
 
