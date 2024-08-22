@@ -122,6 +122,7 @@ Configure Postgres to allow connections coming from the pods by editing the `/et
 
 ```
 host    all             all             10.42.0.0/24            md5
+host    all             all             10.43.0.0/24            md5
 ```
 
 finally restart Postgres:
