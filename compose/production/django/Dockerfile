@@ -1,4 +1,4 @@
-ARG PYTHON_VERSION=3.11.6-slim-bookworm
+ARG PYTHON_VERSION=3.12.7-slim-bookworm
 
 
 
