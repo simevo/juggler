@@ -8,8 +8,8 @@
   "license": "AGPL-3.0-or-later",
   "private": false,
   "dependencies": {
-    "@fortawesome/fontawesome-free": "^6.7.1",
-    "alpinejs": "^3.14.6",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "alpinejs": "^3.14.7",
     "bootstrap": "^5.3.3"
   },
   "devDependencies": {
