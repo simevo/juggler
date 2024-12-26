@@ -6,7 +6,7 @@ volumes:
 
 services:
   django:
-    image: registry.gitlab.com/simevo/juggler/backend:${TAG:-latest}
+    image: registry.gitlab.com/simevo/juggler/backend_test:${TAG:-latest}
     depends_on:
       - postgres
     volumes:

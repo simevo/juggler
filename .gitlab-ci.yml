@@ -102,8 +102,18 @@ build-docker-image-deps:
   extends: .build-docker-image
   stage: build deps images
   variables:
-    DOCKERFILE: ./compose/local/django/Dockerfile
+    DOCKERFILE: ./compose/production/django/Dockerfile
     REPO: $CI_REGISTRY_IMAGE/deps
+    JOB_TAG: $DEPS_TAG
+    ARGS:
+      --target python-run-stage
+
+build-docker-image-deps-test:
+  extends: .build-docker-image
+  stage: build deps images
+  variables:
+    DOCKERFILE: ./compose/local/django/Dockerfile
+    REPO: $CI_REGISTRY_IMAGE/deps_test
     JOB_TAG: $DEPS_TAG
     ARGS:
       --target python-run-stage
@@ -112,11 +122,28 @@ build-docker-image-backend:
   extends: .build-docker-image
   stage: build final images
   variables:
-    DOCKERFILE: ./compose/local/django/Dockerfile
+    DOCKERFILE: ./compose/production/django/Dockerfile
     REPO: $CI_REGISTRY_IMAGE/backend
     ARGS:
       --target backend
       --build-arg BASE_IMAGE=$CI_REGISTRY_IMAGE/deps:$DEPS_TAG
+
+build-docker-image-backend-test:
+  extends: .build-docker-image
+  stage: build final images
+  variables:
+    DOCKERFILE: ./compose/local/django/Dockerfile
+    REPO: $CI_REGISTRY_IMAGE/backend_test
+    ARGS:
+      --target backend
+      --build-arg BASE_IMAGE=$CI_REGISTRY_IMAGE/deps_test:$DEPS_TAG
+
+build-docker-image-frontend:
+  extends: .build-docker-image
+  stage: build final images
+  variables:
+    DOCKERFILE: ./compose/local/front/Dockerfile
+    REPO: $CI_REGISTRY_IMAGE/frontend
 
 pytest:
   stage: test

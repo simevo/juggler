@@ -1,8 +1,7 @@
+ARG BASE_IMAGE=python-run-stage
 ARG PYTHON_VERSION=3.12.7-slim-bookworm
 
-
-
-# define an alias for the specfic python version used in this file.
+# define an alias for the specific python version used in this file.
 FROM python:${PYTHON_VERSION} as python
 
 # Python build stage
@@ -67,6 +66,8 @@ RUN sed -i 's/\r$//g' /entrypoint && chmod +x /entrypoint
 COPY --chown=django:django ./compose/production/django/start /start
 RUN sed -i 's/\r$//g' /start && chmod +x /start
 
+FROM ${BASE_IMAGE} AS backend
+ARG APP_HOME=/app
 
 # copy application code to WORKDIR
 COPY --chown=django:django . ${APP_HOME}
