@@ -38,13 +38,13 @@ Running type checks with mypy:
 
 To run the tests, check your test coverage, and generate an HTML coverage report:
 
-    docker-compose -f local.yml run --rm django coverage run -m pytest
+    docker-compose -f local.yml run --rm django coverage run -m pytest --ignore=ansible
     docker-compose -f local.yml run --rm django coverage html
     open htmlcov/index.html
 
 #### Running tests with pytest
 
-    docker-compose -f local.yml run --rm django pytest
+    docker-compose -f local.yml run --rm django pytest --ignore=ansible
 
 ### Live reloading and Sass CSS compilation
 

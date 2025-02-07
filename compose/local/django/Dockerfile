@@ -1,7 +1,7 @@
 ARG BASE_IMAGE=python-run-stage
-ARG PYTHON_VERSION=3.11.6-slim-bookworm
+ARG PYTHON_VERSION=3.12.7-slim-bookworm
 
-# define an alias for the specfic python version used in this file.
+# define an alias for the specific python version used in this file.
 FROM python:${PYTHON_VERSION} as python
 
 # Python build stage
@@ -58,7 +58,7 @@ COPY --from=python-build-stage /secrets/oidc.key /secrets/oidc.key
 
 # use wheels to install python dependencies
 RUN pip install --no-cache-dir --no-index --find-links=/wheels/ /wheels/* \
-	&& rm -rf /wheels/
+  && rm -rf /wheels/
 
 COPY ./compose/production/django/entrypoint /entrypoint
 RUN sed -i 's/\r$//g' /entrypoint && chmod +x /entrypoint
