@@ -6,7 +6,8 @@ from kubernetes import client, config, utils
 
 from juggler.webapps.models import Instance, Status
 
-config.load_kube_config()
+if os.path.exists(os.path.expanduser("~/.kube/config")):
+    config.load_kube_config()
 k8s_client = client.ApiClient()
 core_v1_api = client.CoreV1Api()
 apps_v1_api = client.AppsV1Api()

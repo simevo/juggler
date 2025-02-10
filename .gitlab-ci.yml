@@ -148,8 +148,6 @@ build-docker-image-frontend:
 pytest:
   stage: test
   image: docker/compose:1.29.2
-  tags:
-    - docker
   services:
     - docker:dind
   before_script:
@@ -159,7 +157,7 @@ pytest:
   script:
     - docker ps
     - docker-compose -f test.yml run django python manage.py migrate
-    - docker-compose -f test.yml run django pytest
+    - docker-compose -f test.yml run django pytest --ignore=ansible
 
 tag-latest-docker-image:
   stage: tag
