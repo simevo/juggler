@@ -4,7 +4,8 @@ After=multi-user.target
 
 [Service]
 Type=idle
-ExecStart=/bin/sh -a -c '. "$0" && exec "$@"' /srv/juggler/.env /srv/juggler/venv/bin/gunicorn config.asgi --bind 127.0.0.1:8000 -k uvicorn.workers.UvicornWorker
+ExecStart=/bin/sh -a -c '. "$0" && exec "$@"' /srv/juggler/.env /srv/juggler/venv/bin/gunicorn config.wsgi --bind 127.0.0.1:8000 -k gthread
+
 User=juggler
 WorkingDirectory=/srv/juggler
 

@@ -10,8 +10,6 @@ services:
     depends_on:
       - postgres
     volumes:
-      - ~/.kube:/root/.kube
-      - ~/.minikube:/root/.minikube
       - ./webapps:/webapps
     env_file:
       - ./.envs/.local/.django
@@ -19,6 +17,6 @@ services:
     command: /start
 
   postgres:
-    image: postgres:13.6
+    image: postgres:15
     env_file:
       - ./.envs/.local/.postgres
