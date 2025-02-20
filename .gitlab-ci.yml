@@ -156,7 +156,6 @@ pytest:
     - docker-compose -f test.yml up -d
   script:
     - docker ps
-    - docker-compose -f test.yml run django python manage.py migrate
     - docker-compose -f test.yml run django pytest --ignore=ansible
 
 tag-latest-docker-image:
