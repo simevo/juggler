@@ -33,6 +33,7 @@ services:
       - ~/.minikube:/root/.minikube
       - ./webapps:/webapps
       - ./secrets:/secrets
+      - ./.cache:/root/.cache:z
     env_file:
       - ./.envs/.local/.django
       - ./.envs/.local/.postgres
