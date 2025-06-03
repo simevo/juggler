@@ -9,8 +9,8 @@
   "private": false,
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "alpinejs": "^3.14.7",
-    "bootstrap": "^5.3.3"
+    "alpinejs": "^3.14.9",
+    "bootstrap": "^5.3.6"
   },
   "devDependencies": {
     "eslint": "^8.57.1"
