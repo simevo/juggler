@@ -5,7 +5,7 @@
 
 {% block head_title %}
   {% translate "Sign Up" %}
-{% endblock %}
+{% endblock head_title %}
 {% block inner %}
   <h1>{% translate "Sign Up" %}</h1>
   <p>
@@ -22,6 +22,6 @@
              name="{{ redirect_field_name }}"
              value="{{ redirect_field_value }}" />
     {% endif %}
-    <button class="btn btn-primary" type="submit">{% translate "Sign Up" %} &raquo;</button>
+    <button class="btn btn-primary" type="submit">{% translate "Sign Up" %} »</button>
   </form>
-{% endblock %}
+{% endblock inner %}

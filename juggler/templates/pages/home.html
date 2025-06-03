@@ -5,7 +5,7 @@
 {% block content %}
   {% if request.user.is_authenticated %}
     <div class="container">
-      <div class="d-flex flex-column" style="margin-top: 50px;">
+      <div class="d-flex flex-column mt-50">
         {% if instance_list %}
           <h1>{% translate "Your deployed apps:" %}</h1>
         {% else %}
@@ -13,12 +13,13 @@
         {% endif %}
         <div id="instance_list">
           {% for item in instance_list %}
-            <a class="text-decoration-none text-reset" href="/{{ item.id }}/">
+            <a class="text-decoration-none text-reset"
+               href="{% url 'home' %}{{ item.id }}/">
               <div class="card mt-2">
                 <div class="card-body">
                   <div class="d-flex">
                     <div class="pe-3">
-                      <img src="static{{ item.webapp.icon.url }}"
+                      <img src="{% static item.webapp.icon.url %}"
                            alt="app logo"
                            width="100"
                            height="100" />
@@ -33,9 +34,7 @@
                     </div>
                     {% if not item.webapp.public_boolean %}
                       <span title="this app instance is reserved for you"
-                            class="fa fa-lock"
-                            style="position: absolute;
-                                   right: 1.5em"></span>
+                            class="fa fa-lock webapp-lock"></span>
                     {% endif %}
                   </div>
                 </div>
@@ -45,14 +44,10 @@
         </div>
       </div>
       <div class="d-flex">
-        <button class="btn mb-5"
+        <button class="btn mb-5 simevo-background my-button"
                 data-bs-toggle="modal"
-                data-bs-target="#myModal"
-                style="margin-top: 20px;
-                       background-color: #2f7878;
-                       width: 180px;
-                       color: white">
-          <i class="fa fa-plus" style="color: black;"></i>
+                data-bs-target="#myModal">
+          <i class="fa fa-plus black"></i>
           {% translate "Deploy a new app" %}
         </button>
       </div>
@@ -72,7 +67,7 @@
             <!-- Modal body -->
             <div class="modal-body">
               <div class="row">
-                <div class="d-flex flex-column" style="margin-top: 0px;">
+                <div class="d-flex flex-column mt-0">
                   {% for item in reserved_app_list %}
                     {% include "snippets/webapp.html" %}
                   {% endfor %}
@@ -111,19 +106,19 @@
       {% if not request.user.is_authenticated %}
         <div class="container">
           <div class="row">
-            <div class="d-flex flex-column" style="margin-top: 0px;">
+            <div class="d-flex flex-column mt-0">
               {% for item in public_app_list %}
                 <div class="d-flex justify-content-between">
                   <div class="d-flex m-3">
                     <div class="d-flex pe-3 d-none d-sm-inline">
-                      <img src="static{{ item.icon.url }}"
+                      <img src="{% static item.icon.url %}"
                            alt="app logo"
                            width="100"
                            height="100" />
                     </div>
                     <div class="d-flex flex-column">
                       <img class="d-flex d-sm-none"
-                           src="static{{ item.icon.url }}"
+                           src="{% static item.icon.url %}"
                            alt="app logo"
                            width="100"
                            height="100" />
@@ -148,4 +143,4 @@
       {% endif %}
     </div>
   {% endif %}
-{% endblock %}
+{% endblock content %}

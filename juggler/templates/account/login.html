@@ -1,28 +1,27 @@
 {% extends "account/base.html" %}
 
-{% load i18n %}
+{% load static i18n %}
 {% load account socialaccount %}
 {% load crispy_forms_tags %}
 
 {% block head_title %}
   {% translate "Sign In" %}
-{% endblock %}
+{% endblock head_title %}
 {% block inner %}
   {% if webapp %}
     <h1>{% translate "Sign In to start: " %}{{ webapp.name }}</h1>
-    <div class="d-flex flex-column" style="margin-top: 0px;">
+    <div class="d-flex flex-column mt-0">
       <div class="d-flex justify-content-between border mb-3 bg-body-tertiary">
         <div class="d-flex justify-content-between">
           <div class="d-flex m-3">
             <div class="d-flex pe-3 d-none d-sm-inline">
-              <img src="/static{{ webapp.icon.url }}"
+              <img src="{% static webapp.icon.url %}"
                    alt="app logo"
                    width="100"
                    height="100" />
             </div>
             <div class="d-flex flex-column">
-              <img class="d-flex d-sm-none"
-                   src="static{{ webapp.icon.url }}"
+              <img src="{% static webapp.icon.url %}"
                    alt="app logo"
                    width="100"
                    height="100" />
@@ -52,22 +51,22 @@
       <div class="d-grid d-lg-block">
         <a class="btn btn-secondary mb-2"
            role="button"
-           href="/accounts/google/login/?process=login">
+           href="{% url 'google_login' %}?process=login">
           <span class="fa-brands fa-google"></span> {% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}
         </a>
         <a class="btn btn-secondary mb-2"
            role="button"
-           href="/accounts/openid_connect/login/?process=login">
+           href="{% url 'openid_connect_login' %}?process=login">
           <span class="fa-brands fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
         </a>
         <a class="btn btn-secondary mb-2"
            role="button"
-           href="/accounts/github/login/?process=login">
+           href="{% url 'github_login' %}?process=login">
           <span class="fa-brands fa-github"></span> {% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}
         </a>
         <a class="btn btn-secondary mb-2"
            role="button"
-           href="/accounts/gitlab/login/?process=login">
+           href="{% url 'gitlab_login' %}?process=login">
           <span class="fa-brands fa-gitlab"></span> {% blocktranslate with provider="GitLab" %}Sign in with {{ provider }}{% endblocktranslate %}
         </a>
       </div>
@@ -89,7 +88,7 @@
       </p>
     {% endif %}
   {% endif %}
-  <form class="login" method="POST" action="{% url 'account_login' %}">
+  <form class="login" method="post" action="{% url 'account_login' %}">
     {% csrf_token %}
     {{ form|crispy }}
     {% if redirect_field_value %}
@@ -99,4 +98,4 @@
     {% endif %}
     <button class="primaryAction btn btn-primary" type="submit">{% translate "Sign In" %}</button>
   </form>
-{% endblock %}
+{% endblock inner %}

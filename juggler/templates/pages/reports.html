@@ -4,7 +4,7 @@
 
 {% block page_specific_js %}
   <script defer src="{% static 'js/alpine.js' %}"></script>
-{% endblock %}
+{% endblock page_specific_js %}
 {% block content %}
   {{ users | json_script:"users" }}
   {{ groups | json_script:"groups" }}
@@ -61,4 +61,4 @@
       }))
     })
   </script>
-{% endblock %}
+{% endblock content %}

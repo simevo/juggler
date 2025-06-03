@@ -311,7 +311,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 
-with open("/secrets/oidc.key") as secret_file:
+with Path("/secrets/oidc.key").open() as secret_file:
     OIDC_RSA_PRIVATE_KEY = secret_file.read()
 private_key = serialization.load_pem_private_key(
     OIDC_RSA_PRIVATE_KEY.encode(),

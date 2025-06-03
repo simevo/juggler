@@ -5,7 +5,7 @@
 
 {% block head_title %}
   {% translate "Account" %}
-{% endblock %}
+{% endblock head_title %}
 {% block inner %}
   <h1>{% translate "E-mail Addresses" %}</h1>
   {% if user.emailaddress_set.all %}
@@ -58,7 +58,7 @@
     {{ form|crispy }}
     <button class="btn btn-primary" name="action_add" type="submit">{% translate "Add E-mail" %}</button>
   </form>
-{% endblock %}
+{% endblock inner %}
 {% block inline_javascript %}
   {{ block.super }}
   <script type="text/javascript">
@@ -75,4 +75,4 @@
       Array.from(document.getElementsByClassName('form-group')).forEach(x => x.classList.remove('row'));
     });
   </script>
-{% endblock %}
+{% endblock inline_javascript %}

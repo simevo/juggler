@@ -1,4 +1,5 @@
-import os
+import logging
+from pathlib import Path
 
 import polling2
 from django import template
@@ -9,7 +10,9 @@ from kubernetes import utils
 from juggler.webapps.models import Instance
 from juggler.webapps.models import Status
 
-if os.path.exists(os.path.expanduser("~/.kube/config")):
+logger = logging.getLogger(__name__)
+
+if Path("~/.kube/config").expanduser().exists():
     config.load_kube_config()
 k8s_client = client.ApiClient()
 core_v1_api = client.CoreV1Api()
@@ -21,25 +24,26 @@ def create_deployment(deployment):
     apps_v1_api.create_namespaced_deployment(body=deployment, namespace="default")
 
 
-def delete_deployment(DEPLOYMENT_NAME):
+def delete_deployment(deployment_name):
     try:
         apps_v1_api.delete_namespaced_deployment(
-            name=DEPLOYMENT_NAME,
+            name=deployment_name,
             namespace="default",
             body=client.V1DeleteOptions(
                 propagation_policy="Foreground",
                 grace_period_seconds=5,
             ),
         )
-    except Exception:
-        print("exception while deleting deployment")
+    except client.ApiException:
+        logger.exception("exception while deleting deployment")
 
 
 def delete_nginx_file(instance_id):
     try:
-        os.remove("webapps/" + instance_id)
-    except Exception:
-        print(instance_id + " file doesn't exist")
+        Path("webapps/" + instance_id).unlink()
+    except FileNotFoundError:
+        msg = f"{instance_id} file doesn't exist"
+        logger.exception(msg)
 
 
 def delete_service(appname):
@@ -49,8 +53,8 @@ def delete_service(appname):
             namespace="default",
             body=delete_apps_v1_api,
         )
-    except Exception:
-        print("exception while deleting service")
+    except client.ApiException:
+        logger.exception("exception while deleting service")
 
 
 def create_nginx_file(instance_proxy, instance_id, minikube_ip, instance_port):
@@ -64,7 +68,7 @@ def create_nginx_file(instance_proxy, instance_id, minikube_ip, instance_port):
             },
         ),
     )
-    with open("webapps/" + instance_id, "w") as f:
+    with Path("webapps/" + instance_id).open("w") as f:
         f.write(nginx_text)
 
 
@@ -78,7 +82,7 @@ def get_nodeports():
         return [
             x.spec.ports[0].node_port for x in ret.items if x.spec.ports[0].node_port
         ]
-    except Exception:
+    except client.ApiException:
         return []
 
 
@@ -115,5 +119,5 @@ def get_external_ips():
             if external_addresses:
                 nodes[external_addresses[0].address] = node.metadata.creation_timestamp
         return sorted(nodes.keys(), key=nodes.get, reverse=True)
-    except Exception:
+    except client.ApiException:
         return []

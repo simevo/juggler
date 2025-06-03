@@ -8,7 +8,8 @@ from juggler.webapps.models import Status
 from juggler.webapps.models import Userapp
 from juggler.webapps.models import Webapp
 
-# Register your models to admin site, then you can add, edit, delete and search your models in Django admin site.
+# Register your models to admin site, then you can add, edit, delete and search your
+# models in Django admin site.
 
 
 @admin.register(Groupapp, Userapp)

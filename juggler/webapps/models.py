@@ -19,14 +19,14 @@ class Webapp(models.Model):
     description = models.TextField()
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
-    # this function will be invoked when this model object is foreign key of other model(for example Employee model.).
-
-    def __str__(self):
-        ret = self.name
-        return ret
+    # this function will be invoked when this model object is foreign key of other
+    # model(for example Employee model.).
 
     class Meta:
         unique_together = ["name"]
+
+    def __str__(self):
+        return self.name
 
 
 class Userapp(models.Model):
@@ -36,12 +36,11 @@ class Userapp(models.Model):
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
-        ret = self.user.name + "<->" + self.webapp.name
-        return ret
-
     class Meta:
         unique_together = ["user", "webapp"]
+
+    def __str__(self):
+        return self.user.name + "<->" + self.webapp.name
 
 
 class Groupapp(models.Model):
@@ -51,12 +50,11 @@ class Groupapp(models.Model):
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
-        ret = self.group.name + "<->" + self.webapp.name
-        return ret
-
     class Meta:
         unique_together = ["group", "webapp"]
+
+    def __str__(self):
+        return self.group.name + "<->" + self.webapp.name
 
 
 class Status(models.Model):
@@ -64,8 +62,7 @@ class Status(models.Model):
     description = models.TextField()
 
     def __str__(self):
-        ret = self.id
-        return ret
+        return self.id
 
 
 class Instance(models.Model):
@@ -80,6 +77,9 @@ class Instance(models.Model):
     ctime = models.DateTimeField(auto_now_add=True, null=True)
     mtime = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.id
+
 
 class ReportsUserapps(models.Model):
     id = models.TextField(primary_key=True)
@@ -91,6 +91,9 @@ class ReportsUserapps(models.Model):
     class Meta:
         managed = False
         db_table = "webapps_reports_userapps"
+
+    def __str__(self):
+        return self.id
 
 
 class ReportsLiveapps(models.Model):
@@ -104,6 +107,9 @@ class ReportsLiveapps(models.Model):
         managed = False
         db_table = "webapps_reports_liveapps"
 
+    def __str__(self):
+        return self.id
+
 
 class ReportsGroupapps(models.Model):
     id = models.TextField(primary_key=True)
@@ -115,3 +121,6 @@ class ReportsGroupapps(models.Model):
     class Meta:
         managed = False
         db_table = "webapps_reports_groupapps"
+
+    def __str__(self):
+        return self.id

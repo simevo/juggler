@@ -1,4 +1,5 @@
 # from: https://gist.github.com/manfre/1264432
+# ruff: noqa: C901, PLR2004, UP030, S324, SLF001
 
 import hashlib
 import logging
@@ -16,7 +17,7 @@ class TimeThrottledFilter(logging.Filter):
         quantity=10,
         interval=60,
         ignore_lines=None,
-        throttle_users=False,
+        throttle_users=False,  # noqa: FBT002
     ):
         """
         Throttle logging of a message after encountering 'quantity' within

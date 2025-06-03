@@ -1,9 +1,11 @@
+# ruff: noqa: C901, PLR0915, S311, S506
 import os
 import random
 import time
 import uuid
 from datetime import datetime
 from datetime import timedelta
+from pathlib import Path
 
 import pytz
 import yaml
@@ -36,9 +38,10 @@ from .models import Webapp
 def is_valid_uuid(val):
     try:
         uuid.UUID(str(val))
-        return True
     except ValueError:
         return False
+    else:
+        return True
 
 
 class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -67,7 +70,7 @@ class IndexPageView(TemplateView):
             webapp = Webapp.objects.get(id=reserved_userapp.webapp_id)
             if not webapp.public_boolean:
                 reserved_app_list.append(webapp)
-        groups = [group for group in request.user.groups.all()]
+        groups = list(request.user.groups.all())
         for group in groups:
             reserved_groupapps = Groupapp.objects.filter(group_id=group.id)
             for reserved_groupapp in reserved_groupapps:
@@ -91,7 +94,7 @@ class StartView(TemplateView):
 
     def get(self, request, pk):
         if not request.user.is_authenticated:
-            return redirect("/accounts/login/?next=%s" % request.path)
+            return redirect(f"/accounts/login/?next={request.path}")
 
         app_id = pk
         if not is_valid_uuid(app_id):
@@ -107,7 +110,7 @@ class StartView(TemplateView):
             )
             if not reserved_userapp.exists():
                 reserved_app_list = []
-                groups = [group for group in request.user.groups.all()]
+                groups = list(request.user.groups.all())
                 for group in groups:
                     reserved_groupapp = Groupapp.objects.filter(
                         group_id=group.id,
@@ -154,12 +157,12 @@ class StartView(TemplateView):
         )
         user_webapp_name = requested_app.name.lower() + "-" + random_app_id
         path = "juggler/media/deployments"
-        if os.path.isdir(path):
+        if Path(path).is_dir():
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         else:
-            os.makedirs(path)
+            Path.mkdir(parent=True)
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
-        with open(yaml_file, "w") as fout:
+        with Path(yaml_file).open("w") as fout:
             fout.write(result)
 
         helpers.deploy(yaml_file)
@@ -167,13 +170,13 @@ class StartView(TemplateView):
         ip = ips[0]
         helpers.create_nginx_file(proxy_template, random_app_id, ip, nodeport)
 
-        # os.remove(yaml_file)
-
         url = "/" + random_app_id + "/"
 
         user = User.objects.all().get(id=user_id)
 
-        curr_time = datetime.utcnow().replace(tzinfo=pytz.utc)
+        curr_time = datetime.datetime.now(tz=datetime.timezone.utc).replace(
+            tzinfo=pytz.utc,
+        )
 
         valid_time = requested_app.duration_hour
         valid_until = curr_time + timedelta(hours=valid_time)
@@ -279,7 +282,6 @@ class RestoreView(TemplateView):
                 },
             ),
         )
-        print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)
         helpers.create_deployment(result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}

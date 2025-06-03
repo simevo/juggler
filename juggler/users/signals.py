@@ -1,9 +1,13 @@
+import logging
+
 import requests
 from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 from juggler.users.models import User
+
+logger = logging.getLogger(__name__)
 
 
 def get_url(path):
@@ -18,13 +22,14 @@ def get_url(path):
 def post_person_to_pipedrive(name, email):
     url = get_url("/persons")
     data = {"name": name, "email": email, "label": 15}
-    response = requests.post(url, data=data)
+    response = requests.post(url, data=data, timeout=60)
     data = response.json()
     if data["success"]:
         return data["data"]
-    print("error posting person to pipedrive")
-    print("status code = ", response.status_code)
-    print("error message: ", data["error"])
+    msg = f"""error posting person to pipedrive,
+status code = {response.status_code},
+error message: {data["error"]}"""
+    logger.error(msg)
     return None
 
 
