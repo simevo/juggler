@@ -67,4 +67,4 @@ If you are a developer or sysadmin, read the **technical docs**:
 
 [AGPL-3.0-or-later](LICENSE)
 
-Copyright (C) 2022-2024 [simevo s.r.l.](https://simevo.com)
+Copyright (C) 2022-2025 [simevo s.r.l.](https://simevo.com)
