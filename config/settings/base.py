@@ -1,13 +1,11 @@
 # ruff: noqa: ERA001, E501
 """Base settings to build other settings files upon."""
 
-
 from pathlib import Path
 
 import environ
 from cryptography.hazmat.primitives import serialization
 from django.utils.translation import gettext_lazy as _
-
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # juggler/
@@ -130,7 +128,7 @@ PASSWORD_HASHERS = [
 # https://docs.djangoproject.com/en/dev/ref/settings/#auth-password-validators
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
@@ -257,8 +255,8 @@ LOGGING = {
     "formatters": {
         "verbose": {
             "format": "%(levelname)s %(asctime)s %(module)s "
-            "%(process)d %(thread)d %(message)s"
-        }
+            "%(process)d %(thread)d %(message)s",
+        },
     },
     "handlers": {
         "console": {
@@ -313,10 +311,11 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 
-with open("/secrets/oidc.key", "r") as secret_file:
+with open("/secrets/oidc.key") as secret_file:
     OIDC_RSA_PRIVATE_KEY = secret_file.read()
 private_key = serialization.load_pem_private_key(
-    OIDC_RSA_PRIVATE_KEY.encode(), password=None
+    OIDC_RSA_PRIVATE_KEY.encode(),
+    password=None,
 )
 public_key = private_key.public_key()
 pem = public_key.public_bytes(
@@ -338,8 +337,10 @@ OAUTH2_PROVIDER = {
 
 
 PIPEDRIVE_API_TOKEN = env.str(
-    "PIPEDRIVE_API_TOKEN", default="0123456789abcdef0123456789abcdef01234567"
+    "PIPEDRIVE_API_TOKEN",
+    default="0123456789abcdef0123456789abcdef01234567",
 )
 PIPEDRIVE_BASE_URL = env.str(
-    "PIPEDRIVE_BASE_URL", default="https://company.pipedrive.com/api/v1"
+    "PIPEDRIVE_BASE_URL",
+    default="https://company.pipedrive.com/api/v1",
 )

@@ -1,4 +1,5 @@
-from modeltranslation.translator import TranslationOptions, translator
+from modeltranslation.translator import TranslationOptions
+from modeltranslation.translator import translator
 
 from .models import Webapp
 

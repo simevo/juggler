@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# coding=utf-8
 
 import os
 import shutil
@@ -11,7 +10,8 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.local")
 django.setup()
 
 try:
-    from juggler.webapps.models import Status, Webapp
+    from juggler.webapps.models import Status
+    from juggler.webapps.models import Webapp
 except ImportError:
     # The above import may fail for some other reason. Ensure that the
     # issue is really that Django is missing to avoid masking other
@@ -19,7 +19,7 @@ except ImportError:
     raise ImportError(
         "Couldn't import Django. Are you sure it's installed and "
         "available on your PYTHONPATH environment variable? Did you "
-        "forget to activate a virtual environment?"
+        "forget to activate a virtual environment?",
     )
 
 
@@ -36,10 +36,12 @@ if os.path.isdir("staticfiles/media/icons"):
 else:
     os.mkdir(os.path.join("staticfiles/media", "icons"))
 shutil.copyfile(
-    "juggler/static/images/demo-react.ico", "staticfiles/media/icons/demo-react.ico"
+    "juggler/static/images/demo-react.ico",
+    "staticfiles/media/icons/demo-react.ico",
 )
 shutil.copyfile(
-    "juggler/static/images/vue_app2.ico", "staticfiles/media/icons/vue_app2.ico"
+    "juggler/static/images/vue_app2.ico",
+    "staticfiles/media/icons/vue_app2.ico",
 )
 
 demo_react_deployment = """apiVersion: v1

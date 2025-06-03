@@ -2,11 +2,16 @@
 from django.contrib import admin
 
 # the module name is app_name.models
-from juggler.webapps.models import Groupapp, Instance, Status, Userapp, Webapp
+from juggler.webapps.models import Groupapp
+from juggler.webapps.models import Instance
+from juggler.webapps.models import Status
+from juggler.webapps.models import Userapp
+from juggler.webapps.models import Webapp
 
 # Register your models to admin site, then you can add, edit, delete and search your models in Django admin site.
 
 
+@admin.register(Groupapp, Userapp)
 class MyModelAdmin(admin.ModelAdmin):
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == "webapp":
@@ -16,6 +21,4 @@ class MyModelAdmin(admin.ModelAdmin):
 
 admin.site.register(Webapp)
 admin.site.register(Status)
-admin.site.register(Userapp, MyModelAdmin)
-admin.site.register(Groupapp, MyModelAdmin)
 admin.site.register(Instance)

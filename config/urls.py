@@ -2,19 +2,18 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.staticfiles.urls import staticfiles_urlpatterns
-from django.urls import include, path
+from django.urls import include
+from django.urls import path
 from django.views import defaults as default_views
 
 from juggler.users.views import JugglerLoginView
-from juggler.webapps.views import (
-    AboutPageView,
-    CompletelyDeleteView,
-    DeleteView,
-    IndexPageView,
-    ReportsPageView,
-    RestoreView,
-    StartView,
-)
+from juggler.webapps.views import AboutPageView
+from juggler.webapps.views import CompletelyDeleteView
+from juggler.webapps.views import DeleteView
+from juggler.webapps.views import IndexPageView
+from juggler.webapps.views import ReportsPageView
+from juggler.webapps.views import RestoreView
+from juggler.webapps.views import StartView
 
 urlpatterns = [
     path("", IndexPageView.as_view(template_name="pages/home.html"), name="home"),
@@ -40,7 +39,9 @@ urlpatterns = [
         name="restore",
     ),
     path(
-        "about/", AboutPageView.as_view(template_name="pages/about.html"), name="about"
+        "about/",
+        AboutPageView.as_view(template_name="pages/about.html"),
+        name="about",
     ),
     path("reports/", ReportsPageView.as_view(), name="reports"),
     # Django Admin, use {% url 'admin:index' %}

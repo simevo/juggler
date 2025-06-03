@@ -3,14 +3,14 @@ from django.contrib.auth import admin as auth_admin
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 
-from juggler.users.forms import UserAdminChangeForm, UserAdminCreationForm
+from juggler.users.forms import UserAdminChangeForm
+from juggler.users.forms import UserAdminCreationForm
 
 User = get_user_model()
 
 
 @admin.register(User)
 class UserAdmin(auth_admin.UserAdmin):
-
     form = UserAdminChangeForm
     add_form = UserAdminCreationForm
     fieldsets = (

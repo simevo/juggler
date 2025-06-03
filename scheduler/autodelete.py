@@ -9,7 +9,7 @@ def auto_delete():
     instances = Instance.objects.exclude(status_id="DEAD")
     for instance in instances:
         if datetime.timestamp(instance.valid_until) <= datetime.timestamp(
-            datetime.now()
+            datetime.now(),
         ):
             helpers.delete_nginx_file(instance.id)
             helpers.delete_deployment(instance.appname)

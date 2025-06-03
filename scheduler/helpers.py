@@ -2,9 +2,12 @@ import os
 
 import polling2
 from django import template
-from kubernetes import client, config, utils
+from kubernetes import client
+from kubernetes import config
+from kubernetes import utils
 
-from juggler.webapps.models import Instance, Status
+from juggler.webapps.models import Instance
+from juggler.webapps.models import Status
 
 if os.path.exists(os.path.expanduser("~/.kube/config")):
     config.load_kube_config()
@@ -24,7 +27,8 @@ def delete_deployment(DEPLOYMENT_NAME):
             name=DEPLOYMENT_NAME,
             namespace="default",
             body=client.V1DeleteOptions(
-                propagation_policy="Foreground", grace_period_seconds=5
+                propagation_policy="Foreground",
+                grace_period_seconds=5,
             ),
         )
     except Exception:
@@ -41,7 +45,9 @@ def delete_nginx_file(instance_id):
 def delete_service(appname):
     try:
         core_v1_api.delete_namespaced_service(
-            appname, namespace="default", body=delete_apps_v1_api
+            appname,
+            namespace="default",
+            body=delete_apps_v1_api,
         )
     except Exception:
         print("exception while deleting service")
@@ -55,8 +61,8 @@ def create_nginx_file(instance_proxy, instance_id, minikube_ip, instance_port):
                 "random_app_id": instance_id,
                 "minikube_ip": minikube_ip,
                 "nodeport": instance_port,
-            }
-        )
+            },
+        ),
     )
     with open("webapps/" + instance_id, "w") as f:
         f.write(nginx_text)
@@ -104,8 +110,7 @@ def get_external_ips():
         nodes = {}
         for node in ret.items:
             external_addresses = [
-                addr for addr in node.status.addresses
-                if addr.type == "ExternalIP"
+                addr for addr in node.status.addresses if addr.type == "ExternalIP"
             ]
             if external_addresses:
                 nodes[external_addresses[0].address] = node.metadata.creation_timestamp

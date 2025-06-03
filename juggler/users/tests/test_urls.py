@@ -1,5 +1,6 @@
 import pytest
-from django.urls import resolve, reverse
+from django.urls import resolve
+from django.urls import reverse
 
 from juggler.users.models import User
 

@@ -22,11 +22,10 @@ def post_person_to_pipedrive(name, email):
     data = response.json()
     if data["success"]:
         return data["data"]
-    else:
-        print("error posting person to pipedrive")
-        print("status code = ", response.status_code)
-        print("error message: ", data["error"])
-        return None
+    print("error posting person to pipedrive")
+    print("status code = ", response.status_code)
+    print("error message: ", data["error"])
+    return None
 
 
 @receiver(post_save, sender=User)
