@@ -1,4 +1,4 @@
-version: '3'
+---
 
 volumes:
   juggler_local_postgres_data: {}

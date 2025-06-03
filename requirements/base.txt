@@ -1,27 +1,29 @@
-pytz==2024.2  # https://github.com/stub42/pytz
 python-slugify==8.0.4  # https://github.com/un33k/python-slugify
-Pillow==11.0.0  # https://github.com/python-pillow/Pillow
+Pillow==11.2.1 # pyup: != 11.2.0  # https://github.com/python-pillow/Pillow
 argon2-cffi==23.1.0  # https://github.com/hynek/argon2_cffi
-whitenoise==6.7.0  # https://github.com/evansd/whitenoise
-redis==5.1.1  # https://github.com/redis/redis-py
-hiredis==3.0.0  # https://github.com/redis/hiredis-py
-requests==2.32.3  # https://github.com/psf/requests
-PyJWT==2.10.1  # https://github.com/jpadilla/pyjwt
+whitenoise==6.9.0  # https://github.com/evansd/whitenoise
+redis==6.2.0  # https://github.com/redis/redis-py
+hiredis==3.2.1  # https://github.com/redis/hiredis-py
+uvicorn[standard]==0.34.3  # https://github.com/encode/uvicorn
+uvicorn-worker==0.3.0  # https://github.com/Kludex/uvicorn-worker
 
 # Django
 # ------------------------------------------------------------------------------
-django==5.0.9  # pyup: < 5.1  # https://www.djangoproject.com/
-django-environ==0.11.2  # https://github.com/joke2k/django-environ
+django==5.1.9  # pyup: < 5.2 # https://www.djangoproject.com/
+django-environ==0.12.0  # https://github.com/joke2k/django-environ
 django-model-utils==5.0.0  # https://github.com/jazzband/django-model-utils
-django-allauth==65.0.2  # https://github.com/pennersr/django-allauth
-django-crispy-forms==2.3  # https://github.com/django-crispy-forms/django-crispy-forms
-crispy-bootstrap5==2024.10  # https://github.com/django-crispy-forms/crispy-bootstrap5
+django-allauth[mfa]==65.9.0  # https://github.com/pennersr/django-allauth
+django-crispy-forms==2.4  # https://github.com/django-crispy-forms/django-crispy-forms
+crispy-bootstrap5==2025.4  # https://github.com/django-crispy-forms/crispy-bootstrap5
 django-redis==5.4.0  # https://github.com/jazzband/django-redis
-django-oauth-toolkit==3.0.1  # https://github.com/jazzband/django-oauth-toolkit
-django-cors-headers==4.6.0  # https://github.com/adamchainz/django-cors-headers
-django-modeltranslation==0.19.11  # https://github.com/deschler/django-modeltranslation
 
 # Juggler
 apscheduler == 3.11.0  # https://github.com/agronholm/apscheduler
+django-oauth-toolkit==3.0.1  # https://github.com/jazzband/django-oauth-toolkit
+django-cors-headers==4.6.0  # https://github.com/adamchainz/django-cors-headers
+django-modeltranslation==0.19.11  # https://github.com/deschler/django-modeltranslation
 kubernetes==31.0.0  # https://github.com/kubernetes-client/python
 polling2==0.5.0  # https://github.com/ddmee/polling2
+PyJWT==2.10.1  # https://github.com/jpadilla/pyjwt
+pytz==2024.2  # https://github.com/stub42/pytz
+requests==2.32.3  # https://github.com/psf/requests

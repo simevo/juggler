@@ -1,0 +1,18 @@
+---
+
+services:
+  docs:
+    image: juggler_local_docs
+    container_name: juggler_local_docs
+    build:
+      context: .
+      dockerfile: ./compose/local/docs/Dockerfile
+    env_file:
+      - ./.envs/.local/.django
+    volumes:
+      - ./docs:/docs:z
+      - ./config:/app/config:z
+      - ./juggler:/app/juggler:z
+    ports:
+      - '9000:9000'
+    command: /start-docs

@@ -1,14 +1,12 @@
-"""
-Base settings to build other settings files upon.
-"""
+# ruff: noqa: ERA001, E501
+"""Base settings to build other settings files upon."""
+
+
 from pathlib import Path
 
 import environ
 from cryptography.hazmat.primitives import serialization
-
-
-def gettext_noop(s):
-    return s
+from django.utils.translation import gettext_lazy as _
 
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
@@ -32,17 +30,19 @@ DEBUG = env.bool("DJANGO_DEBUG", False)
 TIME_ZONE = "UTC"
 # https://docs.djangoproject.com/en/dev/ref/settings/#language-code
 LANGUAGE_CODE = "en-us"
+# https://docs.djangoproject.com/en/dev/ref/settings/#languages
+LANGUAGES = [
+    ("de", _("German")),
+    ("en", _("English")),
+    ("fr", _("French")),
+    ("it", _("Italian")),
+]
+# https://django-modeltranslation.readthedocs.io/en/latest/usage.html
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "it")}
 # https://docs.djangoproject.com/en/dev/ref/settings/#site-id
 SITE_ID = 1
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = True
-LANGUAGES = [
-    ("de", gettext_noop("German")),
-    ("en", gettext_noop("English")),
-    ("fr", gettext_noop("French")),
-    ("it", gettext_noop("Italian")),
-]
-MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "it")}
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True
 # https://docs.djangoproject.com/en/dev/ref/settings/#locale-paths
@@ -200,7 +200,7 @@ TEMPLATES = [
                 "juggler.context_processors.add_variables_to_context",
             ],
         },
-    }
+    },
 ]
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#form-renderer
@@ -242,6 +242,9 @@ ADMIN_URL = "admin/"
 ADMINS = [("""simevo s.r.l.""", "info@simevo.com")]
 # https://docs.djangoproject.com/en/dev/ref/settings/#managers
 MANAGERS = ADMINS
+# https://cookiecutter-django.readthedocs.io/en/latest/settings.html#other-environment-settings
+# Force the `admin` sign in process to go through the `django-allauth` workflow
+DJANGO_ADMIN_FORCE_ALLAUTH = env.bool("DJANGO_ADMIN_FORCE_ALLAUTH", default=False)
 
 # LOGGING
 # ------------------------------------------------------------------------------
@@ -262,10 +265,13 @@ LOGGING = {
             "level": "DEBUG",
             "class": "logging.StreamHandler",
             "formatter": "verbose",
-        }
+        },
     },
     "root": {"level": "INFO", "handlers": ["console"]},
 }
+
+REDIS_URL = env("REDIS_URL", default="redis://redis:6379/0")
+REDIS_SSL = REDIS_URL.startswith("rediss://")
 
 
 # django-allauth
