@@ -96,13 +96,19 @@ def detect_status():
 
 @polling2.poll_decorator(check_success=lambda x: len(x) > 0, step=5, timeout=360)
 def get_external_ips():
-    # poll k8s API for the list of nodes and return a non-empty list of external IPs, sorted by decreasing creation time
+    # poll k8s API for the list of nodes and return a non-empty list of external IPs,
+    # sorted by decreasing creation time
     try:
         ret = core_v1_api.list_node(watch=False)
-        nodes = {
-            x.status.addresses[0].address: x.metadata.creation_timestamp
-            for x in ret.items
-        }
-        return sorted(nodes, key=nodes.get, reverse=True)
+        # Filter addresses to only include ExternalIP types
+        nodes = {}
+        for node in ret.items:
+            external_addresses = [
+                addr for addr in node.status.addresses
+                if addr.type == "ExternalIP"
+            ]
+            if external_addresses:
+                nodes[external_addresses[0].address] = node.metadata.creation_timestamp
+        return sorted(nodes.keys(), key=nodes.get, reverse=True)
     except Exception:
         return []
