@@ -1,5 +1,5 @@
 ARG BASE_IMAGE=python-run-stage
-ARG PYTHON_VERSION=3.12.7-slim-bookworm
+ARG PYTHON_VERSION=3.12.10-slim-bookworm
 
 # define an alias for the specific python version used in this file.
 FROM python:${PYTHON_VERSION} AS python
