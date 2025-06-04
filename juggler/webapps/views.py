@@ -1,10 +1,9 @@
 # ruff: noqa: C901, PLR0915, S311, S506
+import datetime
 import os
 import random
 import time
 import uuid
-from datetime import datetime
-from datetime import timedelta
 from pathlib import Path
 
 import pytz
@@ -174,12 +173,12 @@ class StartView(TemplateView):
 
         user = User.objects.all().get(id=user_id)
 
-        curr_time = datetime.datetime.now(tz=datetime.timezone.utc).replace(
+        curr_time = datetime.datetime.now(tz=datetime.UTC).replace(
             tzinfo=pytz.utc,
         )
 
         valid_time = requested_app.duration_hour
-        valid_until = curr_time + timedelta(hours=valid_time)
+        valid_until = curr_time + datetime.timedelta(hours=valid_time)
 
         status_starting = helpers.get_status("STARTING")
         Instance.objects.create(
@@ -211,7 +210,7 @@ class StartView(TemplateView):
             application=curr_application,
             redirect_uri=url,
             claims={},
-            expires=curr_time + timedelta(hours=10),
+            expires=curr_time + datetime.timedelta(hours=10),
             scope="openid",
         )
         data = {
