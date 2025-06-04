@@ -22,11 +22,11 @@ Now you can:
 
 - Open the Django administration Site (use superuser account credentials, see below): [http://localhost:8000/admin/](http://localhost:8000/admin/)
 
-- Open the project documentation: [http://localhost:9000/](http://localhost:9000/)
-
 - Browse the database schema and tables with [Adminer](https://www.adminer.org/): [http://localhost:8090](http://localhost:8090/?pgsql=postgres&username=KKwSIxdDqCvoiQSrDfXGOqIBApCddGfr&db=juggler&ns=public) (use credentials from `.envs/.local/.postgres`)
 
 - Access the PostgreSQL database with `PGPASSWORD=1jhwmhpM192HgVkdcC9r4oqe1uPhc2NJOrsQdQtThxEe1byN0hFd2XGluDBk9JoO psql -p 5433 -h localhost -U KKwSIxdDqCvoiQSrDfXGOqIBApCddGfr juggler`.
+
+To open the project documentation start sphinx with `docker-compose -f local.yml up` then vist the docs at: [http://localhost:9000/](http://localhost:9000/).
 
 ### Type checks
 
