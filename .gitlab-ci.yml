@@ -1,3 +1,5 @@
+---
+
 stages:
   - prepare and lint
   - build deps images
@@ -54,13 +56,18 @@ lint-dockerfile:
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/postgres/Dockerfile
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/traefik/Dockerfile
 
-lint-python:
+precommit:
   stage: prepare and lint
-  image: registry.gitlab.com/simevo/juggler/lint-python
+  image: python:3.12.10
+  variables:
+    PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
+  cache:
+    paths:
+      - ${PRE_COMMIT_HOME}
+  before_script:
+    - pip install -q pre-commit
   script:
-    - black . --check --diff --exclude ansible
-    - flake8 --config=setup.cfg
-    - isort . --check-only --diff --profile black
+    - pre-commit run --show-diff-on-failure --color=always --all-files
 
 .build-docker-image:
   image:
