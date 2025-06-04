@@ -4,7 +4,9 @@
 from pathlib import Path
 
 import environ
+from cryptography.hazmat.backends import default_backend as crypto_default_backend
 from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
@@ -311,12 +313,25 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 
-with Path("/secrets/oidc.key").open() as secret_file:
-    OIDC_RSA_PRIVATE_KEY = secret_file.read()
-private_key = serialization.load_pem_private_key(
-    OIDC_RSA_PRIVATE_KEY.encode(),
-    password=None,
-)
+try:
+    with Path("/secrets/oidc.key").open() as secret_file:
+        OIDC_RSA_PRIVATE_KEY = secret_file.read()
+        private_key = serialization.load_pem_private_key(
+            OIDC_RSA_PRIVATE_KEY.encode(),
+            password=None,
+        )
+except FileNotFoundError:
+    private_key = rsa.generate_private_key(
+        backend=crypto_default_backend(),
+        public_exponent=65537,
+        key_size=1024,  # noqa: S505
+    )
+    OIDC_RSA_PRIVATE_KEY = private_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+
 public_key = private_key.public_key()
 pem = public_key.public_bytes(
     encoding=serialization.Encoding.PEM,
