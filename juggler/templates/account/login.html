@@ -56,7 +56,7 @@
         </a>
         <a class="btn btn-secondary mb-2"
            role="button"
-           href="{% url 'openid_connect_login' %}?process=login">
+           href="{% url 'openid_connect_login' 'linkedin_openid_connect' %}?process=login">
           <span class="fa-brands fa-linkedin"></span> {% blocktranslate with provider="LinkedIn" %}Sign in with {{ provider }}{% endblocktranslate %}
         </a>
         <a class="btn btn-secondary mb-2"
