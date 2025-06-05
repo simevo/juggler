@@ -159,7 +159,7 @@ class StartView(TemplateView):
         if Path(path).is_dir():
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         else:
-            Path.mkdir(parent=True)
+            Path(path).mkdir(parents=True)
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         with Path(yaml_file).open("w") as fout:
             fout.write(result)
