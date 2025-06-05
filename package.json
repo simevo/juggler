@@ -1,6 +1,6 @@
 {
   "name": "juggler",
-  "version": "1.0.87+16eb44a",
+  "version": "1.0.125+a42f9fb",
   "description": "Manages multi-instance apps hosted on a Kubernetes cluster",
   "main": "index.js",
   "repository": "git@gitlab.com:simevo/juggler.git",
