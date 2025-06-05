@@ -8,10 +8,6 @@ stages:
   - tag
 
 variables:
-  POSTGRES_USER: 'juggler'
-  POSTGRES_PASSWORD: ''
-  POSTGRES_DB: 'test_juggler'
-  POSTGRES_HOST_AUTH_METHOD: trust
   # bump this if you want to force rebuilding the deps images;
   # they get rebuilt automatically when touching files under `compose/` or `requirements/`
   # or `package.json` or `yarn.lock`
@@ -164,6 +160,31 @@ pytest:
   script:
     - docker ps
     - docker-compose -f test.yml run django pytest --ignore=ansible
+
+backend-test:
+  stage: test
+  image:
+    name: $CI_REGISTRY_IMAGE/backend_test:$TAG
+  variables:
+    POSTGRES_USER: juggler
+    POSTGRES_PASSWORD: juggler
+    POSTGRES_HOST: db
+    POSTGRES_DB: juggler
+    POSTGRES_PORT: 5432
+    DATABASE_URL: postgres://juggler:juggler@db:5432/juggler
+    CELERY_BROKER_URL: redis://redis:6379/0
+    USE_DOCKER: "yes"
+  services:
+    - name: postgres:15
+      alias: db
+      variables:
+        POSTGRES_DB: test_flash
+    - name: docker.io/redis:6
+      alias: redis
+  before_script:
+    - wait-for-it "${POSTGRES_HOST}:${POSTGRES_PORT}" -t 30
+  script:
+    - /usr/local/bin/pytest --ignore=ansible
 
 tag-latest-docker-image:
   stage: tag

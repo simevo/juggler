@@ -44,6 +44,8 @@ To run the tests, check your test coverage, and generate an HTML coverage report
 
 #### Running tests with pytest
 
+Start Juggler locally with `docker-compose -f local.yml up` then launch the tests with:
+
     docker-compose -f local.yml run --rm django pytest --ignore=ansible
 
 ### Live reloading and Sass CSS compilation
