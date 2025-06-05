@@ -17,7 +17,7 @@ Project home: https://gitlab.com/simevo/juggler
 
 - Authenticates users
 
-- Lets superusers and staff users publish and manage the available secondary web-apps 
+- Lets superusers and staff users publish and manage the available secondary web-apps
 
 - Using the [k8s API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/) via the [Python client library](https://github.com/kubernetes-client/python/):
 
@@ -67,4 +67,4 @@ If you are a developer or sysadmin, read the **technical docs**:
 
 [AGPL-3.0-or-later](LICENSE)
 
-Copyright (C) 2022-2024 [simevo s.r.l.](https://simevo.com)
+Copyright (C) 2022-2025 [simevo s.r.l.](https://simevo.com)

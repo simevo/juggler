@@ -1,3 +1,5 @@
+---
+
 version: '3'
 
 volumes:
@@ -33,6 +35,7 @@ services:
       - ~/.minikube:/root/.minikube
       - ./webapps:/webapps
       - ./secrets:/secrets
+      - ./.cache:/root/.cache:z
     env_file:
       - ./.envs/.local/.django
       - ./.envs/.local/.postgres
@@ -48,26 +51,6 @@ services:
       - ./.envs/.local/.postgres
     ports:
       - "5433:5432"
-
-  docs:
-    image: juggler_local_docs
-    container_name: juggler_local_docs
-    build:
-      context: .
-      dockerfile: ./compose/local/docs/Dockerfile
-    env_file:
-      - ./.envs/.local/.django
-    volumes:
-      - ./docs:/docs:z
-      - ~/.kube:/root/.kube
-      - ~/.minikube:/root/.minikube
-      - ./config:/app/config:z
-      - ./juggler:/app/juggler:z
-      - ./scheduler:/app/scheduler:z
-      - ./secrets:/secrets
-    ports:
-      - "9000:9000"
-    command: /start-docs
 
   adminer:
     image: adminer

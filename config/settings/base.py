@@ -1,15 +1,13 @@
-"""
-Base settings to build other settings files upon.
-"""
+# ruff: noqa: ERA001, E501
+"""Base settings to build other settings files upon."""
+
 from pathlib import Path
 
 import environ
+from cryptography.hazmat.backends import default_backend as crypto_default_backend
 from cryptography.hazmat.primitives import serialization
-
-
-def gettext_noop(s):
-    return s
-
+from cryptography.hazmat.primitives.asymmetric import rsa
+from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # juggler/
@@ -32,17 +30,19 @@ DEBUG = env.bool("DJANGO_DEBUG", False)
 TIME_ZONE = "UTC"
 # https://docs.djangoproject.com/en/dev/ref/settings/#language-code
 LANGUAGE_CODE = "en-us"
+# https://docs.djangoproject.com/en/dev/ref/settings/#languages
+LANGUAGES = [
+    ("de", _("German")),
+    ("en", _("English")),
+    ("fr", _("French")),
+    ("it", _("Italian")),
+]
+# https://django-modeltranslation.readthedocs.io/en/latest/usage.html
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "it")}
 # https://docs.djangoproject.com/en/dev/ref/settings/#site-id
 SITE_ID = 1
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
 USE_I18N = True
-LANGUAGES = [
-    ("de", gettext_noop("German")),
-    ("en", gettext_noop("English")),
-    ("fr", gettext_noop("French")),
-    ("it", gettext_noop("Italian")),
-]
-MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "it")}
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-tz
 USE_TZ = True
 # https://docs.djangoproject.com/en/dev/ref/settings/#locale-paths
@@ -130,7 +130,7 @@ PASSWORD_HASHERS = [
 # https://docs.djangoproject.com/en/dev/ref/settings/#auth-password-validators
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
@@ -200,7 +200,7 @@ TEMPLATES = [
                 "juggler.context_processors.add_variables_to_context",
             ],
         },
-    }
+    },
 ]
 
 # https://docs.djangoproject.com/en/dev/ref/settings/#form-renderer
@@ -242,6 +242,9 @@ ADMIN_URL = "admin/"
 ADMINS = [("""simevo s.r.l.""", "info@simevo.com")]
 # https://docs.djangoproject.com/en/dev/ref/settings/#managers
 MANAGERS = ADMINS
+# https://cookiecutter-django.readthedocs.io/en/latest/settings.html#other-environment-settings
+# Force the `admin` sign in process to go through the `django-allauth` workflow
+DJANGO_ADMIN_FORCE_ALLAUTH = env.bool("DJANGO_ADMIN_FORCE_ALLAUTH", default=False)
 
 # LOGGING
 # ------------------------------------------------------------------------------
@@ -254,34 +257,37 @@ LOGGING = {
     "formatters": {
         "verbose": {
             "format": "%(levelname)s %(asctime)s %(module)s "
-            "%(process)d %(thread)d %(message)s"
-        }
+            "%(process)d %(thread)d %(message)s",
+        },
     },
     "handlers": {
         "console": {
             "level": "DEBUG",
             "class": "logging.StreamHandler",
             "formatter": "verbose",
-        }
+        },
     },
     "root": {"level": "INFO", "handlers": ["console"]},
 }
+
+REDIS_URL = env("REDIS_URL", default="redis://redis:6379/0")
+REDIS_SSL = REDIS_URL.startswith("rediss://")
 
 
 # django-allauth
 # ------------------------------------------------------------------------------
 ACCOUNT_ALLOW_REGISTRATION = env.bool("DJANGO_ACCOUNT_ALLOW_REGISTRATION", True)
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_AUTHENTICATION_METHOD = "username"
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_EMAIL_REQUIRED = True
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
+# https://docs.allauth.org/en/latest/account/configuration.html
+ACCOUNT_LOGIN_METHODS = {"username"}
+# https://docs.allauth.org/en/latest/account/configuration.html
+ACCOUNT_SIGNUP_FIELDS = ["username*", "email*", "password1*", "password2*"]
+# https://docs.allauth.org/en/latest/account/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
+# https://docs.allauth.org/en/latest/account/configuration.html
 ACCOUNT_ADAPTER = "juggler.users.adapters.AccountAdapter"
 # https://django-allauth.readthedocs.io/en/latest/forms.html
 ACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSignupForm"}
-# https://django-allauth.readthedocs.io/en/latest/configuration.html
+# https://docs.allauth.org/en/latest/account/configuration.html
 SOCIALACCOUNT_ADAPTER = "juggler.users.adapters.SocialAccountAdapter"
 # https://django-allauth.readthedocs.io/en/latest/forms.html
 SOCIALACCOUNT_FORMS = {"signup": "juggler.users.forms.UserSocialSignupForm"}
@@ -307,11 +313,25 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 
-with open("/secrets/oidc.key", "r") as secret_file:
-    OIDC_RSA_PRIVATE_KEY = secret_file.read()
-private_key = serialization.load_pem_private_key(
-    OIDC_RSA_PRIVATE_KEY.encode(), password=None
-)
+try:
+    with Path("/secrets/oidc.key").open() as secret_file:
+        OIDC_RSA_PRIVATE_KEY = secret_file.read()
+        private_key = serialization.load_pem_private_key(
+            OIDC_RSA_PRIVATE_KEY.encode(),
+            password=None,
+        )
+except FileNotFoundError:
+    private_key = rsa.generate_private_key(
+        backend=crypto_default_backend(),
+        public_exponent=65537,
+        key_size=1024,  # noqa: S505
+    )
+    OIDC_RSA_PRIVATE_KEY = private_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+
 public_key = private_key.public_key()
 pem = public_key.public_bytes(
     encoding=serialization.Encoding.PEM,
@@ -332,8 +352,10 @@ OAUTH2_PROVIDER = {
 
 
 PIPEDRIVE_API_TOKEN = env.str(
-    "PIPEDRIVE_API_TOKEN", default="0123456789abcdef0123456789abcdef01234567"
+    "PIPEDRIVE_API_TOKEN",
+    default="0123456789abcdef0123456789abcdef01234567",
 )
 PIPEDRIVE_BASE_URL = env.str(
-    "PIPEDRIVE_BASE_URL", default="https://company.pipedrive.com/api/v1"
+    "PIPEDRIVE_BASE_URL",
+    default="https://company.pipedrive.com/api/v1",
 )

@@ -1,3 +1,5 @@
+---
+
 stages:
   - prepare and lint
   - build deps images
@@ -6,10 +8,6 @@ stages:
   - tag
 
 variables:
-  POSTGRES_USER: 'juggler'
-  POSTGRES_PASSWORD: ''
-  POSTGRES_DB: 'test_juggler'
-  POSTGRES_HOST_AUTH_METHOD: trust
   # bump this if you want to force rebuilding the deps images;
   # they get rebuilt automatically when touching files under `compose/` or `requirements/`
   # or `package.json` or `yarn.lock`
@@ -54,13 +52,18 @@ lint-dockerfile:
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/postgres/Dockerfile
     - hadolint --ignore DL3008 --ignore DL3006 compose/production/traefik/Dockerfile
 
-lint-python:
+precommit:
   stage: prepare and lint
-  image: registry.gitlab.com/simevo/juggler/lint-python
+  image: python:3.12.10
+  variables:
+    PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
+  cache:
+    paths:
+      - ${PRE_COMMIT_HOME}
+  before_script:
+    - pip install -q pre-commit
   script:
-    - black . --check --diff --exclude ansible
-    - flake8 --config=setup.cfg
-    - isort . --check-only --diff --profile black
+    - pre-commit run --show-diff-on-failure --color=always --all-files
 
 .build-docker-image:
   image:
@@ -157,6 +160,31 @@ pytest:
   script:
     - docker ps
     - docker-compose -f test.yml run django pytest --ignore=ansible
+
+backend-test:
+  stage: test
+  image:
+    name: $CI_REGISTRY_IMAGE/backend_test:$TAG
+  variables:
+    POSTGRES_USER: juggler
+    POSTGRES_PASSWORD: juggler
+    POSTGRES_HOST: db
+    POSTGRES_DB: juggler
+    POSTGRES_PORT: 5432
+    DATABASE_URL: postgres://juggler:juggler@db:5432/juggler
+    CELERY_BROKER_URL: redis://redis:6379/0
+    USE_DOCKER: "yes"
+  services:
+    - name: postgres:15
+      alias: db
+      variables:
+        POSTGRES_DB: test_flash
+    - name: docker.io/redis:6
+      alias: redis
+  before_script:
+    - wait-for-it "${POSTGRES_HOST}:${POSTGRES_PORT}" -t 30
+  script:
+    - /usr/local/bin/pytest --ignore=ansible
 
 tag-latest-docker-image:
   stage: tag

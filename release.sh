@@ -10,7 +10,7 @@
 # To increment the mayor.minor part, tag a commit as in:
 #   git tag -a -m 'start of 1.0 version' 1.0 HEAD
 #
-# Copyright (C) 2022-2024 simevo s.r.l.
+# Copyright (C) 2022-2025 simevo s.r.l.
 
 set -e
 

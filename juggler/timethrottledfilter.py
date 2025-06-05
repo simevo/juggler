@@ -1,4 +1,5 @@
 # from: https://gist.github.com/manfre/1264432
+# ruff: noqa: C901, PLR2004, UP030, S324, SLF001
 
 import hashlib
 import logging
@@ -12,7 +13,11 @@ class TimeThrottledFilter(logging.Filter):
     """
 
     def __init__(
-        self, quantity=10, interval=60, ignore_lines=None, throttle_users=False
+        self,
+        quantity=10,
+        interval=60,
+        ignore_lines=None,
+        throttle_users=False,  # noqa: FBT002
     ):
         """
         Throttle logging of a message after encountering 'quantity' within
@@ -43,9 +48,7 @@ class TimeThrottledFilter(logging.Filter):
                 name = repr(record.exc_info[1])
 
             keys.append(
-                "{name}".format(
-                    name=name,
-                )
+                f"{name}",
             )
 
         # specific line of code
@@ -59,11 +62,7 @@ class TimeThrottledFilter(logging.Filter):
 
         if not skip_line_key:
             keys.append(
-                "{name}:{func}:{lineno}".format(
-                    name=record.name,
-                    func=record.funcName,
-                    lineno=record.lineno,
-                )
+                f"{record.name}:{record.funcName}:{record.lineno}",
             )
 
         if self.throttle_users and hasattr(record, "request"):
@@ -78,16 +77,15 @@ class TimeThrottledFilter(logging.Filter):
 
             if user:
                 keys.append(
-                    "{user}".format(
-                        user=user,
-                    )
+                    f"{user}",
                 )
 
         time_bucket = int(time.time() // self.interval) & 0xFFFF
 
         return [
             "throttle-{0}:{1}".format(
-                time_bucket, hashlib.md5(str(k).encode("utf-8")).hexdigest()
+                time_bucket,
+                hashlib.md5(str(k).encode("utf-8")).hexdigest(),
             )
             for k in keys
         ]

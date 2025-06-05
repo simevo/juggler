@@ -3,11 +3,5 @@
 {% load i18n %}
 
 {% block content %}
-    {% if request.user.is_authenticated %}
-        <div class="main">
-            Deployment Successfully Deleted!
-        </div>
-
-    {% endif %}
-
-{% endblock %}
+  {% if request.user.is_authenticated %}<div class="main">Deployment Successfully Deleted!</div>{% endif %}
+{% endblock content %}

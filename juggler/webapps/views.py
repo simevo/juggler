@@ -1,42 +1,46 @@
+# ruff: noqa: C901, PLR0915, S311, S506
+import datetime
 import os
 import random
 import time
 import uuid
-from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytz
 import yaml
 from django import template
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib.auth.models import Group
 from django.core import serializers
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.template import Template
 from django.views.generic import TemplateView
-from oauth2_provider.models import Application, Grant
+from oauth2_provider.models import Application
+from oauth2_provider.models import Grant
 from oauthlib.common import generate_token
 
 from config.settings.base import OIDC_RSA_PUBLIC_KEY
 from juggler.users.models import User
 from scheduler import helpers
 
-from .models import (
-    Groupapp,
-    Instance,
-    ReportsGroupapps,
-    ReportsLiveapps,
-    ReportsUserapps,
-    Userapp,
-    Webapp,
-)
+from .models import Groupapp
+from .models import Instance
+from .models import ReportsGroupapps
+from .models import ReportsLiveapps
+from .models import ReportsUserapps
+from .models import Userapp
+from .models import Webapp
 
 
 def is_valid_uuid(val):
     try:
         uuid.UUID(str(val))
-        return True
     except ValueError:
         return False
+    else:
+        return True
 
 
 class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -45,7 +49,6 @@ class SuperUserRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
 
 
 class AboutPageView(TemplateView):
-
     template_name = "pages/about.html"
 
     def get(self, request):
@@ -56,7 +59,6 @@ class AboutPageView(TemplateView):
 
 
 class IndexPageView(TemplateView):
-
     template_name = "pages/home.html"
 
     def get(self, request):
@@ -67,7 +69,7 @@ class IndexPageView(TemplateView):
             webapp = Webapp.objects.get(id=reserved_userapp.webapp_id)
             if not webapp.public_boolean:
                 reserved_app_list.append(webapp)
-        groups = [group for group in request.user.groups.all()]
+        groups = list(request.user.groups.all())
         for group in groups:
             reserved_groupapps = Groupapp.objects.filter(group_id=group.id)
             for reserved_groupapp in reserved_groupapps:
@@ -76,7 +78,7 @@ class IndexPageView(TemplateView):
                     reserved_app_list.append(webapp)
 
         instance_list = Instance.objects.filter(user_id=request.user.id).exclude(
-            status_id="DEAD"
+            status_id="DEAD",
         )
         data = {
             "public_app_list": public_app_list,
@@ -87,12 +89,11 @@ class IndexPageView(TemplateView):
 
 
 class StartView(TemplateView):
-
     template_name = "pages/start.html"
 
     def get(self, request, pk):
         if not request.user.is_authenticated:
-            return redirect("/accounts/login/?next=%s" % request.path)
+            return redirect(f"/accounts/login/?next={request.path}")
 
         app_id = pk
         if not is_valid_uuid(app_id):
@@ -103,14 +104,16 @@ class StartView(TemplateView):
         requested_app = Webapp.objects.all().get(id=app_id)
         if not requested_app.public_boolean:
             reserved_userapp = Userapp.objects.filter(
-                user_id=request.user.id, webapp_id=app_id
+                user_id=request.user.id,
+                webapp_id=app_id,
             )
             if not reserved_userapp.exists():
                 reserved_app_list = []
-                groups = [group for group in request.user.groups.all()]
+                groups = list(request.user.groups.all())
                 for group in groups:
                     reserved_groupapp = Groupapp.objects.filter(
-                        group_id=group.id, webapp_id=app_id
+                        group_id=group.id,
+                        webapp_id=app_id,
                     )
                     if reserved_groupapp.exists():
                         reserved_app_list.append(reserved_groupapp)
@@ -148,17 +151,17 @@ class StartView(TemplateView):
                     "nodeport": nodeport,
                     "public_key": OIDC_RSA_PUBLIC_KEY,
                     "server_address": server_address,
-                }
-            )
+                },
+            ),
         )
         user_webapp_name = requested_app.name.lower() + "-" + random_app_id
         path = "juggler/media/deployments"
-        if os.path.isdir(path):
+        if Path(path).is_dir():
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
         else:
-            os.makedirs(path)
+            Path.mkdir(parent=True)
             yaml_file = path + "/deployment" + random_app_id + ".yaml"
-        with open(yaml_file, "w") as fout:
+        with Path(yaml_file).open("w") as fout:
             fout.write(result)
 
         helpers.deploy(yaml_file)
@@ -166,16 +169,16 @@ class StartView(TemplateView):
         ip = ips[0]
         helpers.create_nginx_file(proxy_template, random_app_id, ip, nodeport)
 
-        # os.remove(yaml_file)
-
         url = "/" + random_app_id + "/"
 
         user = User.objects.all().get(id=user_id)
 
-        curr_time = datetime.utcnow().replace(tzinfo=pytz.utc)
+        curr_time = datetime.datetime.now(tz=datetime.UTC).replace(
+            tzinfo=pytz.utc,
+        )
 
         valid_time = requested_app.duration_hour
-        valid_until = curr_time + timedelta(hours=valid_time)
+        valid_until = curr_time + datetime.timedelta(hours=valid_time)
 
         status_starting = helpers.get_status("STARTING")
         Instance.objects.create(
@@ -207,7 +210,7 @@ class StartView(TemplateView):
             application=curr_application,
             redirect_uri=url,
             claims={},
-            expires=curr_time + timedelta(hours=10),
+            expires=curr_time + datetime.timedelta(hours=10),
             scope="openid",
         )
         data = {
@@ -275,10 +278,9 @@ class RestoreView(TemplateView):
                     "webapp_id": app_id,
                     "public_key": OIDC_RSA_PUBLIC_KEY,
                     "server_address": server_address,
-                }
-            )
+                },
+            ),
         )
-        print(result)
         result_1 = yaml.load(result, Loader=yaml.FullLoader)
         helpers.create_deployment(result_1)
         data = {"id": requested_app.id, "appname": requested_app.appname, "url": url}
@@ -295,7 +297,6 @@ def rearrange(array, allowed_fields):
 
 
 class ReportsPageView(SuperUserRequiredMixin, TemplateView):
-
     template_name = "pages/reports.html"
 
     def get_context_data(self, **kwargs):
@@ -303,7 +304,8 @@ class ReportsPageView(SuperUserRequiredMixin, TemplateView):
 
         users = User.objects.filter(is_active=True)
         context["users"] = rearrange(
-            serializers.serialize("python", users), ["username", "email"]
+            serializers.serialize("python", users),
+            ["username", "email"],
         )
         groups = Group.objects.all()
         context["groups"] = rearrange(serializers.serialize("python", groups), ["name"])
@@ -318,7 +320,8 @@ class ReportsPageView(SuperUserRequiredMixin, TemplateView):
         context["reports_liveapps"] = serializers.serialize("python", reports_liveapps)
         reports_groupapps = ReportsGroupapps.objects.all()
         context["reports_groupapps"] = serializers.serialize(
-            "python", reports_groupapps
+            "python",
+            reports_groupapps,
         )
 
         return context

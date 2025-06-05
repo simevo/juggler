@@ -1,20 +1,26 @@
-from datetime import datetime
+import datetime
+import logging
 
 from juggler.webapps.models import Instance
 from scheduler import helpers
 
+logger = logging.getLogger(__name__)
+
 
 def auto_delete():
-    print("loading scheduled job...")
+    logger.info("loading scheduled job...")
     instances = Instance.objects.exclude(status_id="DEAD")
     for instance in instances:
-        if datetime.timestamp(instance.valid_until) <= datetime.timestamp(
-            datetime.now()
+        if datetime.datetime.timestamp(
+            instance.valid_until,
+        ) <= datetime.datetime.timestamp(
+            datetime.datetime.now(datetime.UTC),
         ):
             helpers.delete_nginx_file(instance.id)
             helpers.delete_deployment(instance.appname)
             helpers.delete_service(instance.appname)
             instance.status = helpers.get_status("DEAD")
             instance.save()
-            print(instance.appname + " has been deleted automatically")
+            msg = f"{instance.appname} has been deleted automatically"
+            logger.info(msg)
     helpers.detect_status()

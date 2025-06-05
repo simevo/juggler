@@ -1,45 +1,50 @@
 #!/usr/bin/env python3
-# coding=utf-8
+# ruff: noqa: E501
 
+import logging
 import os
 import shutil
 import uuid
+from pathlib import Path
 
 import django
 
+logger = logging.getLogger(__name__)
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.local")
 django.setup()
 
 try:
-    from juggler.webapps.models import Status, Webapp
-except ImportError:
+    from juggler.webapps.models import Status
+    from juggler.webapps.models import Webapp
+except ImportError as err:
     # The above import may fail for some other reason. Ensure that the
     # issue is really that Django is missing to avoid masking other
     # exceptions on Python 2.
-    raise ImportError(
-        "Couldn't import Django. Are you sure it's installed and "
-        "available on your PYTHONPATH environment variable? Did you "
-        "forget to activate a virtual environment?"
-    )
+    msg = "Couldn't import Django. Are you sure it's installed and "
+    "available on your PYTHONPATH environment variable? Did you "
+    "forget to activate a virtual environment?"
+    raise ImportError(msg) from err
 
 
-if os.path.isdir("staticfiles"):
-    print("`staticfiles` directory already exist")
+if Path("staticfiles").is_dir():
+    logger.info("`staticfiles` directory already exist")
 else:
-    os.mkdir("staticfiles")
-if os.path.isdir("staticfiles/media"):
-    print("`staticfiles/media` directory already exist")
+    Path("staticfiles").mkdir()
+if Path("staticfiles/media").is_dir():
+    logger.info("`staticfiles/media` directory already exist")
 else:
-    os.mkdir(os.path.join("staticfiles", "media"))
-if os.path.isdir("staticfiles/media/icons"):
-    print("`staticfiles/media/icons` directory already exist")
+    (Path("staticfiles") / "media").mkdir()
+if Path("staticfiles/media/icons").is_dir():
+    logger.info("`staticfiles/media/icons` directory already exist")
 else:
-    os.mkdir(os.path.join("staticfiles/media", "icons"))
+    (Path("staticfiles/media") / "icons").mkdir()
 shutil.copyfile(
-    "juggler/static/images/demo-react.ico", "staticfiles/media/icons/demo-react.ico"
+    "juggler/static/images/demo-react.ico",
+    "staticfiles/media/icons/demo-react.ico",
 )
 shutil.copyfile(
-    "juggler/static/images/vue_app2.ico", "staticfiles/media/icons/vue_app2.ico"
+    "juggler/static/images/vue_app2.ico",
+    "staticfiles/media/icons/vue_app2.ico",
 )
 
 demo_react_deployment = """apiVersion: v1

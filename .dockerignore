@@ -9,5 +9,7 @@
 .travis.yml
 venv
 .git
+.envs/
 ansible
 node_modules
+secrets
