@@ -100,6 +100,7 @@ double-check that`~/.kube/config` does not contain absolute paths only valid on 
 ### Connection to the server localhost:8080 refused
 
 If you get the error `The connection to the server localhost:8080 was refused - did you specify the right host or port?` it means that Juggler is not aware of your kube config.
+Alternatively, you can use the `KUBECONFIG` environment variable to point to a specific configuration file.
 
 Do not use `sudo` to start `docker-compose`.
 

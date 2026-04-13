@@ -12,8 +12,14 @@ from juggler.webapps.models import Status
 
 logger = logging.getLogger(__name__)
 
-if Path("~/.kube/config").expanduser().exists():
-    config.load_kube_config()
+try:
+    config.load_incluster_config()
+except config.ConfigException:
+    try:
+        config.load_kube_config()
+    except config.ConfigException:
+        logger.exception("Could not load Kubernetes configuration")
+
 k8s_client = client.ApiClient()
 core_v1_api = client.CoreV1Api()
 apps_v1_api = client.AppsV1Api()
