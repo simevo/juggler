@@ -43,9 +43,25 @@ Launch the install with:
 
 To run Juggler in production, you need access to a real kubernetes cluster (ideally billed on a pay-per-pod fashion) or for a small deployment, a single-host [k3s](https://k3s.io/) cluster.
 
-You'll need to:
+### Authentication and Permissions
 
-- on the Juggler host, install `kubectl` and configure access to the kubernetes cluster for the `juggler` user
+Juggler requires permissions to manage Deployments, Services, and Pods, and to list Nodes. Instead of providing full cluster access via a `kubeconfig` file, it is highly recommended to use a restricted **ServiceAccount**.
+
+1.  **Create a restricted ServiceAccount:**
+    Apply the provided RBAC manifest to create a `juggler` ServiceAccount with minimal permissions:
+    ```bash
+    kubectl apply -f juggler-rbac.yaml
+    ```
+
+2.  **Configure Juggler to use the ServiceAccount:**
+    *   **In-cluster:** If Juggler is running as a pod within the same cluster, it will automatically detect and use the ServiceAccount token.
+    *   **External:** If Juggler is running outside the cluster, you can export the ServiceAccount's token and CA certificate to a `kubeconfig` file and point to it using the `KUBECONFIG` environment variable.
+
+Alternatively, you can still use a standard `~/.kube/config` for the `juggler` user on the host, but ensure it is restricted to the necessary namespaces.
+
+### Preparation
+
+You'll also need to:
 
 - upload credentials required to pull images from your private registry, for example:
 
