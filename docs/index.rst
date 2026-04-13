@@ -15,6 +15,7 @@ Welcome to Juggler's documentation!
    development.md
    usage.md
    deployment.md
+   related_projects.md
 
 
 
